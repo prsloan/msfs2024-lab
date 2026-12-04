@@ -85,8 +85,15 @@ write run63-mergefix 9e1b32ec 0b681129 b122bde0 2ddbf4ca msfs2024-launch-options
 Measured with HB_MVK_NO_GPU_TIMESTAMPS=1 (run 62b): clean 640 s, 46.9-63.8 fps (mean 54.5), GPU median 14.3 ms.
 With this exact line (timestamps on), run 63: 67.0 / 63.0 / 61.0 fps, GPU 12.2-12.8 ms, interval 14.9-16.4 ms; clean 624 s."
 
-write current 9e1b32ec 0b681129 b122bde0 2ddbf4ca msfs2024-launch-options-run59-barriermerge.txt \
-"run63-mergefix + XInput rumble from a worker thread (Wine 0011; HB_XINPUT_SYNC=1 turns it off). Recommended.
+write current ea5cb303 0b681129 b122bde0 f884df7b msfs2024-launch-options-current-2026-12-04.txt \
+"Recommended, since 2026-12-04: run74-gs-fastfail with MVK_CONFIG_LOG_LEVEL back at 1. On top of the previous current
+(now current-2026-12-03): the fault fast path (Wine 0012, HB_FAULT_FASTPATH=1), the MAP_JIT fallback fix (Wine 0013),
+MoltenVK 0025 and 0028-0030 (hb-framestat, three Highball fixes, HB_MVK_LENIENT_INTERFACES=1), and
+HB_VKD3D_GS_FASTFAIL=1. Run 74: no failed pipeline builds, 38.5 fps on an A320 climb out of LAX at FSR Balanced.
+The line still has the HUD and the once-a-second counters (B-02 is the release line)." async
+
+write current-2026-12-03 9e1b32ec 0b681129 b122bde0 2ddbf4ca msfs2024-launch-options-run59-barriermerge.txt \
+"run63-mergefix + XInput rumble from a worker thread (Wine 0011; HB_XINPUT_SYNC=1 turns it off). current until 2026-12-04 (stacks named \"current + ...\" below mean this one).
 Measured as run65-xinput-async (the same files plus the HB_IOCTLSTAT counter): 75.1 fps, GPU 13.2 ms, interval 13.3 ms
 at the KMMH runway 27 hold with the controller rumbling (run 64 there: 55.2 fps, interval 18.1 ms)." async
 
@@ -131,3 +138,21 @@ writable, copy-on-write, guard or write-watched is answered as an access violati
 writes into its own read-only code 14-17k times a second while activating packages and its loading threads queued on
 that mutex in the signal handler (run 51 sample). HB_FAULTSTAT=1 adds faultstat-fast: lines. The ntdll.so also has
 HB_IOCTLSTAT (off)." async
+
+write run73-mvk-fixes cd7ae8c8 0b681129 b122bde0 f884df7b msfs2024-launch-options-run73-mvk-fixes.txt \
+"run71-fault-fastpath + MoltenVK f884df7b (0028-0030): the HB_MVK_TS_ENCODER_END code removed, and three fixes from
+Highball 6d12171: the draw ID written at its allocation's offset, present tells the swapchain before releasing the
+image, the pipeline cache size computed for both call forms. The build also has HB_MVK_LENIENT_INTERFACES, off on
+this line, so the existing pipeline cache file is used." async
+
+write run73-mvk-lenient cd7ae8c8 0b681129 b122bde0 f884df7b msfs2024-launch-options-run73-mvk-lenient.txt \
+"run73-mvk-fixes with HB_MVK_LENIENT_INTERFACES=1: a color attachment whose integer or float kind differs from the
+fragment output takes a format of the output's kind (the 25 'float4 ... R32Uint' failures), and vertex attributes the
+pipeline does not describe get a placeholder. The variable changes the pipeline cache's name, so the first launch with
+it converts every shader again; the cache without it is kept." async
+
+write run74-gs-fastfail ea5cb303 0b681129 b122bde0 f884df7b msfs2024-launch-options-run74-gs-fastfail.txt \
+"run73-mvk-lenient + ntdll.so ea5cb303 (Wine 0013: hb_remap_jit's fallback never maps over foreign memory, B-03) and
+two changes to the line: HB_VKD3D_GS_FASTFAIL=1 (B-07: pipelines with a geometry shader fail before they are compiled;
+the only ones that compiled in run 73 have no render target, so they draw nothing) and MVK_CONFIG_LOG_LEVEL=2 for this
+run, so MoltenVK's warnings show each lenient-interfaces format replacement." async

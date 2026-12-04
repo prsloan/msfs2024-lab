@@ -43,12 +43,15 @@ The launch options are part of a stack: paste the line `install` prints into Ste
 | `run63-mergefix` | + the merge self-wait fix (MoltenVK 2ddbf4ca); `current` until run 65 | run 63: 61–67 fps, GPU 12.2–12.8 ms |
 | `run64-ioctlstat` | `current` + ntdll `HB_IOCTLSTAT` counter (diagnostic) | found 62 ms/s of XInput rumble writes on the hot thread |
 | `run65-xinput-async` | `run64-ioctlstat` + XInput rumble from a worker thread (Wine 0011; `HB_XINPUT_SYNC=1` turns it off) | 75.1 fps, interval 13.3 ms at the KMMH hold (run 64: 55.2, 18.1) |
-| `current` | `run63-mergefix` + XInput rumble from a worker thread (run 65 without the counter). **Recommended** | as run 65 |
+| `current-2026-12-03` | `run63-mergefix` + XInput rumble from a worker thread (run 65 without the counter). `current` until 2026-12-04; the "`current` +" rows below mean this one | as run 65 |
 | `run67-no-gpu-ts` | `current` files, `HB_MVK_NO_GPU_TIMESTAMPS=1` (timestamps reach the game stale: not faithful) | mixed, see findings |
 | `run68-framestat` | `current` + MoltenVK 0025: `hb-framestat:` fps line a second (with `HB_MVK_BARRIERSTAT=1`) | |
 | `run69-ts-encoder-end` | `run68-framestat` + MoltenVK 0026, `HB_MVK_TS_ENCODER_END=1`. Ring was refused (Metal limits), so not a test | 43.1 fps vs run 68's 47.4 |
 | `run70-ts-ring` | run69 + MoltenVK 0027: ring made early (4096 samples). Dead end: a sample on every encoder drains each boundary; one game pool falls back to CPU timestamps | ~37-40 fps vs run 68's ~59 at the same point; GPU busy 52% vs 69% |
 | `run71-fault-fastpath` | `run68-framestat` + ntdll Wine 0012, `HB_FAULT_FASTPATH=1`: plain write faults on read-only pages answered without the memory lock. `run71-fault-base` is the same files without the variable | Heaviest flight-load burst 21 s at 42 fps vs 35 s at 6 fps; start-up unchanged (one pair of runs) |
+| `run73-mvk-lenient` | `run71-fault-fastpath` + MoltenVK 0028-0030: three fixes from Highball `6d12171` and `HB_MVK_LENIENT_INTERFACES=1`. `run73-mvk-fixes` is the same files without the variable | 0 "float4 ... R32Uint" pipeline failures (25 before); resolution change and fullscreen toggle clean |
+| `run74-gs-fastfail` | `run73-mvk-lenient` + ntdll Wine 0013 (the `MAP_JIT` fallback never maps over foreign memory), `HB_VKD3D_GS_FASTFAIL=1`, and `MVK_CONFIG_LOG_LEVEL=2` for that run | 0 failed pipeline builds (19,167 in run 73); 38.5 fps A320 climb out of LAX; footprint 31 GB, graphics 2.4 GB |
+| `current` | `run74-gs-fastfail` with `MVK_CONFIG_LOG_LEVEL=1`. **Recommended, installed** | as run 74 |
 
 Each `stacks/*.stack` lists every managed file with the `bin/` file that goes there, the MoltenVK cache format, and
 the launch line. `tools/make-stacks.sh` writes them; edit the definitions there, not the outputs. Game settings for
@@ -64,12 +67,13 @@ bin/            built binaries, named <sha1 first 8>-<file>; bin.sha256 has thei
 symbols/        unstripped builds of stripped bin/ files, same name, for symbolizing samples (atos, nm)
 stacks/         one file per rollback point
 patches/        our source changes, as git format-patch series (see Sources for what they apply to)
-  wine-27.0.0.41303-arm64/  0001-0012
-  moltenvk/                 0018-0027, after Highball's 0001-0017
+  wine-27.0.0.41303-arm64/  0001-0013
+  moltenvk/                 0018-0030, after Highball's 0001-0017
   spirv-cross/              0005-0006, after Highball's 0001-0004
   vkd3d-proton/             0011, after Highball's 0001-0010
 tools/stack.sh  status / install / stock
 tools/history/  the one-off scripts that built the patch series from the scratch trees (record only; paths are gone)
+tools/tests/    stand-alone tests (mapjit-race.c)
 tools/probes/   in-flight probes and Metal System Trace analysis (flight-probe.sh, gpu-trace.sh, load-timeline.py, an55*.py, ...)
 notes/          findings log (runs 1-62), every launch line used, the 2026-12-02 backup README
 ```

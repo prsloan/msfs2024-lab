@@ -1336,3 +1336,56 @@ sample point however they are placed, so the remaining lever is fewer copies/sam
   - Not known: whether the game waits two vblanks at 120 Hz (its own design, same on Windows), or one vblank of a
     mode DXVK believes is 60 Hz (ours to fix). Test: set the Mac's display to 60 Hz and launch. 30 fps in the
     start-up phase means the former, 60 fps the latter.
+
+## Run 73: Highball 6d12171 in MoltenVK (three fixes, HB_MVK_LENIENT_INTERFACES), 2026-12-04 13:45
+- MoltenVK f884df7b = series 0028 (HB_MVK_TS_ENCODER_END removed), 0029 (draw ID at its allocation's offset; present
+  tells the swapchain before releasing the image; pipeline cache size for both call forms), 0030
+  (HB_MVK_LENIENT_INTERFACES). Stack run73-mvk-lenient (the variable set); run73-mvk-fixes is the same files without it.
+- One launch, 1,121 s: start-up, a Cessna at KMMH, reload as the A320 at LAX, a resolution change and a fullscreen
+  toggle in flight, then circling.
+- "output of type float4 is not compatible with a MTLPixelFormatR32Uint color attachment": 0 (25 in the 2026-12-03
+  A320 flight from LAX). Not proof that the switch replaced the format: each replacement is logged as a warning and
+  the line has MVK_CONFIG_LOG_LEVEL=1 (errors only). Next launch: level 2 once.
+- Other failed pipelines unchanged: 19,134 geometry-shader (`locn1`; 1,542 in start-up, exactly as run 72, the rest
+  while the world map was up) and 33 `locn10..20`. The switch covers neither.
+- Resolution change and fullscreen toggle: no error, no lost device, 32-35 fps after (A320 circling LAX, FSR Balanced).
+- Load: same shape as run 72 (first frame 19 s; start-up failures ended about a minute later).
+- Pipeline cache: the switch gave a second file (UUID word 80000001 instead of 00000001), written once at 3.5 min
+  and exactly the size of the old one (227,439,278 bytes; contents differ). So the libraries are the same set with the
+  same MSL: no vertex shader here reads an undescribed attribute, and only the color-attachment half of the switch
+  matters for this game. Both files stay (same hb5 tag).
+- Not done: seeing what the seven-target pass holds. The probes here record timing, not target contents; it needs a
+  Metal frame capture or the user's eye.
+- User's eye (A320 at LAX, day; yesterday's flight was at night): nothing visibly different, felt the same. So the
+  25 pipelines draw nothing obvious in daylight, and the switch broke nothing visible. A night comparison is open.
+
+## Run 74: geometry-shader fast-fail, MAP_JIT fallback fix, memory probe, MoltenVK warnings, 2026-12-04 14:14
+- Stack run74-gs-fastfail: run73-mvk-lenient + ntdll.so ea5cb303 (Wine 0013); line adds HB_VKD3D_GS_FASTFAIL=1 and
+  MVK_CONFIG_LOG_LEVEL=2. One launch, 949 s: start-up, A320 at LAX, take-off, climb to 16,000 ft over cloud.
+- B-07, decided from run 73's log before the launch: the two geometry-shader pipelines that "compiled" there
+  (VS 98bbdcdb / PS a108aeba and VS b6b92cb0 / PS 6f422ce8, both GS 973aeb89, line lists) have no render target in
+  their logged state; b6b92cb0 / 6f422ce8 with a target is the pair that fails. A pipeline without a target draws
+  nothing, so fast-fail loses nothing visible. This is the pipeline run 53 kept fast-fail off for.
+- Result: 0 "Render pipeline compile failed" lines in the whole run (19,167 in run 73). vkd3d refused between 1,024
+  and 2,047 geometry-shader pipelines (it prints every 1,024). The 33 `locn10..20` failures did not appear either;
+  not known whether those pipelines carry a geometry shader or were not built on this route.
+- No world-map fps figure: this run did not stay on the map, and run 73 held 54-58 fps on it while failing about
+  225 builds a second, so the gain there is a few fps at most. The saving is the CPU of the failed compiles.
+- B-15, proven: 50 warnings, 25 for fragment output 0 and 25 for output 1, "does not match the kind of color
+  attachment format VK_FORMAT_R32_UINT; using MTLPixelFormatR32Float". So the 25 pipelines write float into two
+  R32_UINT targets of the seven. What they draw is still not identified.
+- Other warnings seen at level 2 (there before, hidden at level 1): 6,455 "Blending is enabled for attachment with
+  format VK_FORMAT_R32_UINT, which does not support it" (2 for R8_UINT) and 4,668 "Metal does not support disabling
+  primitive restart". Not looked into; level 2 is too noisy to keep.
+- B-03: hb-mapjit never printed (the fallback did not run). tools/tests/mapjit-race.c, six threads mapping and
+  unmapping against a loop of remaps, 8 s each: old fallback, hole taken 1,973 times, 1,966 foreign mappings
+  overwritten; new fallback, taken 2,583 times, all refused, 0 overwritten. In ntdll the refusal stops the process.
+- B-16, first numbers (tools/probes/mem-probe.sh, mem-run74.tsv; settings as flown, FSR Balanced): DXVK's device
+  report says heap 48.0 GiB, budget 37.44 GiB. Footprint 5-6 GB in start-up, 30-31.7 GB from flight load on, flat
+  for 10 minutes of flight; graphics memory (IOAccelerator + IOSurface) 2.1-2.4 GB; the Mac's free memory 22-28%;
+  swap unchanged at 1.87 GB. So about 29 GB of the footprint is not graphics memory. What it is (the game's own
+  heaps, FEX code caches, Wine) is the next thing to find before any cap: a device-memory cap acts on 2.4 GB of it.
+- Image softness the user saw at the start of the flight: the swapchain was 1352x878 stretched to the 1512x982
+  screen, from FullScreenResolution 1352 878 / FullscreenBorderless 1 left in UserCfg.opt by run 73's resolution
+  and fullscreen test. Set back to 1512x982 in the game; sharp again. Not the build. fps before the fix is not
+  comparable with other runs. After it: mean 38.5 fps over the last 435 s (take-off and climb).
