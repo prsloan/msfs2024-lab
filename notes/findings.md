@@ -1218,3 +1218,27 @@ Verdict: drop HB_MVK_EARLY_COMMIT (N=1). A larger N might balance, but GPU-side 
   fence waits. Upper bound on the gain: run 67 trace B (no sample blits) 43.2 vs 34.7 fps under trace.
 - Measurement problem: single HUD screenshots did not separate runs 66 and 67. Before the rewrite, add presents per
   second (and timestamps per second) to the hb-barrierstat line, so an A/B compares the mean fps of a whole leg.
+
+## Run 69 setup: timestamps from end-of-encoder samples (MoltenVK 0026, 3f6702ec), built 2026-12-03 ~20:45
+
+`HB_MVK_TS_ENCODER_END=1` (stack run69-ts-encoder-end), the faithful replacement for `HB_MVK_NO_GPU_TIMESTAMPS`:
+
+- One device-wide `MTLCounterSampleBuffer` ring (up to 32768 samples; `hb-tsring:` at start-up). In a command buffer with
+  timestamps, every render, compute and blit encoder MoltenVK opens samples the GPU timestamp at its end into its own
+  ring slot (render: end of fragment; compute and blit: end of encoder).
+- `vkCmdWriteTimestamp` inside an open encoder takes that encoder's slot; between encoders, the slot of the encoder that
+  just ended. Default MoltenVK samples at the next encoder boundary too, so the value means the same thing: GPU time
+  when the work recorded before it is done. Only a timestamp with no sampled encoder before it (start of a command
+  buffer, or after a transfer command's own render encoder) still gets its own sample blit encoder.
+- A query copy ends the open encoder first if a query it copies maps to that encoder's slot or still waits for a sample
+  blit, then resolves the ring slots from a blit encoder that waits on the stage-counters fence (the encoders that took
+  the samples update it when they end). This also closes default MoltenVK's latent case where a copy could share a blit
+  encoder with, and resolve before, the sample blit of the query it copies.
+- Host reads (`vkGetQueryPoolResults`) get the ring value captured at command-buffer completion, before the query is
+  marked available.
+- `hb-framestat:` now ends with `(encoder-end N, sample-blit N, copy-ended-encoder N)`: how many timestamps mapped, fell
+  back, and how many copies had to end an encoder.
+
+Expected from run 66's trace: most of the 147 timestamp and copy encoders a frame at Medium go away, with their fence
+waits. Risk: a copy that ends the open encoder splits it, which costs an encoder boundary of its own; the counter shows
+how often. Check in the run: no `hb-tsring: 0`, timestamps mostly encoder-end, fps vs run68-framestat over the leg.

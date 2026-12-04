@@ -109,3 +109,9 @@ one Metal counter-sample blit encoder per vkCmdWriteTimestamp. Run 66 (Medium): 
 write run68-framestat 9e1b32ec 0b681129 b122bde0 bd50a306 msfs2024-launch-options-run59-barriermerge.txt \
 "current + MoltenVK bd50a306 (patch 0025): with HB_MVK_BARRIERSTAT=1 (in this line) an hb-framestat: line a second
 in notproton-wine.log with presents, fps, longest frame and timestamp queries, for A/B over a whole leg." async
+
+write run69-ts-encoder-end 9e1b32ec 0b681129 b122bde0 3f6702ec msfs2024-launch-options-run69-ts-encoder-end.txt \
+"run68-framestat + MoltenVK 0026 with HB_MVK_TS_ENCODER_END=1: each vkCmdWriteTimestamp takes the end-of-encoder sample of
+the encoder it follows (one device-wide counter ring) instead of its own sample blit encoder and stage-counters fence wait;
+query copies resolve from the ring after that fence. Still GPU time, so faithful. hb-framestat counts encoder-end /
+sample-blit / copy-ended-encoder timestamps. Without the variable the build behaves as run68's." async
