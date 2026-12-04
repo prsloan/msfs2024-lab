@@ -1389,3 +1389,64 @@ sample point however they are placed, so the remaining lever is fewer copies/sam
   screen, from FullScreenResolution 1352 878 / FullscreenBorderless 1 left in UserCfg.opt by run 73's resolution
   and fullscreen test. Set back to 1512x982 in the game; sharp again. Not the build. fps before the fix is not
   comparable with other runs. After it: mean 38.5 fps over the last 435 s (take-off and climb).
+
+## Run 75: where the 31 GB is (B-16), JFK at night, 2026-12-04 14:52
+- Stack current (run 74's files, MVK_CONFIG_LOG_LEVEL=1). 1,220 s; 0 failed pipeline builds. FSRMode was PERFORMANCE
+  in UserCfg.opt for this run (BALANCED before).
+- tools/probes/mem-breakdown.sh in flight (memb-run75-footprint.txt, memb-run75-vmmap.txt), footprint 31.0 GB:
+  - 19 GB "Owned physical footprint (unmapped) (graphics)", 599 regions (about 32 MB each): GPU memory that is not
+    mapped into the process;
+  - 2.3 GB IOAccelerator (graphics), 8,518 regions;
+  - 7.4 GB Untagged: the game's own memory and the emulator's (vmmap: 2.8 GB resident, 4.5 GB compressed or swapped);
+  - 1.6 GB other owned unmapped, 0.8 GB malloc, mapped files 14 MB dirty / 157 MB clean.
+- So graphics memory is about 21.3 GB of 31, not 2.4 GB: run 74's probe summed only the IOAccelerator and IOSurface
+  lines. mem-probe.sh now adds every "(graphics)" line; mem-run74.tsv and mem-run75.tsv have the old, low column.
+- ROLLINGCACHE.CCC (declared 16 GiB, 4.9 GB on disk) is not held in memory: cleared as a suspect.
+- The line tells the game a video memory budget of 18 GB (dxgi.maxVideoMemoryBudget=18432; the device itself reports
+  heap 48 GiB, budget 37.44 GiB) and the process holds about 21 GB of graphics memory. The Mac is at 21% free with
+  5.5 GB of the game compressed or swapped. Not yet known: how much of the 19 GB is in use by the game and how much
+  is allocation granularity (32 MB blocks) in vkd3d-proton or MoltenVK.
+- Flight load-in: from 640 s to 740 s the frame rate was 1-4 fps while the footprint went from 9 GB to 32 GB, then
+  44.0 fps mean for the remaining 387 s. The user took the stall for the recorders; they sample every 30 s.
+- Next: the same flight with a smaller budget (12 GB) to see whether graphics memory follows it, and what happens
+  to the load-in stall and to flight fps. A smaller budget is what a PC with a smaller card would report.
+- Night look at the 25 lenient pipelines (JFK): asked, no answer recorded yet.
+- Night look, user (JFK): the lights looked good all around; screenshots taken. FSR Performance was the user's
+  experiment. With run 73's day check this closes the visual side of B-15: nothing looks wrong with the switch on.
+  The user's hunch: the game ignores the budget and 12 GB will change nothing.
+
+## Run 76: video memory budget 12 GB instead of 18 GB (B-16), JFK again, 2026-12-04 15:25
+- current's files; line msfs2024-launch-options-run76-budget-12g.txt (dxgi.maxVideoMemoryBudget=12288, logged as
+  read). Same flight as run 75, FSR Performance. The game was quit at 576 s; no crash report, 0 failed pipelines.
+- Memory did not follow the budget: footprint 32.8 GB, graphics 22-23 GB (mem-run76.tsv, the corrected column),
+  the Mac at 19-23% free. Run 75 at 18 GB: 31-32.8 GB and about 21.3 GB. The user's hunch was right.
+- Frame rate: 57-62 fps in the menus, then 1-2 fps from 300 s (flight load-in) until the game was quit 270 s later.
+  Run 75 at 18 GB: 1-4 fps for about 100 s, then 44 fps. So the smaller budget made the stall at least 2.7 times
+  longer; whether it would have ended is not known. No memory snapshot was taken.
+- sample-run76-slow.txt, 5 s during the stall: busiest are the game's own threads in translated code (an unnamed
+  thread 93%, ACE: LongWorkerThread 12 90%, another 66%, LongWorkerThread 5 59%, WinMain_Z 43%); vkd3d_queue 42%;
+  35 submits a second. Not a translation-layer hot spot.
+- Reading: the game holds what its content needs (about 21-23 GB here) whatever budget it is told, and a budget
+  below that makes it work harder, most likely evicting and reloading. Then 18 GB is already below what it holds, and
+  run 75's 100 s stall may be the same effect. Test that follows: a budget above what it holds (24 GB or more), and
+  see whether the stall shrinks and whether the memory held grows. The 18432 came with Highball's recipe.
+- A warm cache did not help: this was the second visit to JFK and the stall was longer, so the stall in run 75 was
+  not mainly first-visit streaming.
+
+## Run 77: video memory budget 28 GB (B-16), JFK again, 2026-12-04 15:45
+- current's files; line msfs2024-launch-options-run77-budget-28g.txt (dxgi.maxVideoMemoryBudget=28672). 928 s,
+  0 failed pipelines, FSR Performance.
+- Memory unchanged again: footprint 32.8 GB, graphics 21.8-23 GB, free memory 24-29%. Snapshot
+  (memb-run77-*.txt): 19 GB unmapped graphics in 600 regions (run 75 at 18 GB: 599), 2.3 GB IOAccelerator,
+  8.1 GB Untagged, 1,641 MB other unmapped in 3,294 regions (run 75: 1,641 MB, 3,294).
+- Load-in stall: 3 fps from 300 s to 390 s, about 90 s (18 GB: about 100 s; 12 GB: over 270 s and not ended).
+  39.1 fps mean for the 516 s after 400 s.
+- So across 12, 18 and 28 GB the memory held is the same, and the stall is the same at 18 and 28. The budget is not
+  what sizes the pool, and 18 GB is not too low. Only a budget far under what is held (12 GB) hurts.
+- 600 blocks of about 32 MB, the same count at every budget, is a pool sized once. Suspect (not tested): the
+  adapter's reported video memory. The device reports one heap of 48.0 GiB, the whole Mac; 19.2 GB is 40% of it.
+  DXVK's dxgi has dxgi.maxDeviceMemory (and maxSharedMemory) for what the adapter reports. Test: 16 GB there and
+  count the blocks. If the pool follows, the rule for other Macs is a share of the Mac's memory (the user's idea),
+  which is what a PC with a separate card looks like to the game.
+- Decision for run 78 (user): report half the Mac's memory as video memory, half as RAM: dxgi.maxDeviceMemory=24576
+  on this 48 GB machine, budget left at 18432.
