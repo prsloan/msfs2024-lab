@@ -99,3 +99,9 @@ write run65-xinput-async fd22ecee 0b681129 b122bde0 2ddbf4ca msfs2024-launch-opt
 "run64-ioctlstat + XInput rumble from a worker thread (Wine 0011; HB_XINPUT_SYNC=1 turns it off).
 Run 64 had the frame-limiting game thread wait 62 ms a second on HID output reports to the Xbox controller.
 Expect: no 000b0195 calls on the hot thread in hb-ioctlstat (they move to wine_xinput_output)." async
+
+write run67-no-gpu-ts 9e1b32ec 0b681129 b122bde0 2ddbf4ca msfs2024-launch-options-run62-no-gpu-ts.txt \
+"current (same files) with HB_MVK_NO_GPU_TIMESTAMPS=1: timestamps from the CPU at command-buffer completion instead of
+one Metal counter-sample blit encoder per vkCmdWriteTimestamp. Run 66 (Medium): those blits and their query copies are
+147 of 342 encoders a frame and border most of the GPU's idle gaps; the game's GPU timings from them are wrong anyway
+(end < start, run 47)." async

@@ -1160,3 +1160,21 @@ Verdict: drop HB_MVK_EARLY_COMMIT (N=1). A larger N might balance, but GPU-side 
 - Late in run 65 the user tried the Medium preset: about 41 fps (user's reading, no screenshot), against about 75 on
   Low. Back to Low for the next measurements.
 - 19:26: installed `current` (= run 65 without the counter).
+
+## Run 66: Metal System Trace at the Medium preset (stack current), KMMH downwind, 2026-12-03 19:55
+- HUD (19:52, Medium): 36.6 fps, GPU 17.6 ms, interval 27.3 ms; 41.4 fps, GPU 16.3 ms, interval 24.2 ms. Frame
+  interval is 8-10 ms above GPU time: not GPU-bound on shader work.
+- Trace (5.45 s, scratch run66-medium/): 189 frames = 34.7 fps (28.8 ms). GPU busy (union) 53% = 15.2 ms/frame;
+  idle 13.7 ms/frame. Fragment 214, Compute 214, Vertex 103 ms/s, adding up to the union again: stages never overlap.
+- 342 encoders a frame: 98 "Record GPU Counter Sample" blits + 49 CopyQueryPoolResults blits (timestamp queries,
+  43% of all encoders), 83 render passes, 16 dispatch encoders, 17 CopyBuffer.
+- Idle gaps (2.59 s): >1 ms command-buffer boundaries 0.98 s (5.2 ms/frame, GPU waiting for the next submit);
+  100-1000 us 1.35 s. By neighbours: render->render 691 ms (avg 170 us); CopyQueryPoolResults->render 572 ms
+  (avg 2.5 ms, the boundaries); CopyQueryPoolResults->counter sample 557 ms (avg 471 us); counter sample->render
+  175 ms. Gaps touching timestamp encoders ~1.5 s of 2.59 s.
+- Encoding on the vkd3d_queue thread: 562 ms/s, of which counter-sample blits 137 and query copies 48 (a third).
+- Reading: at Medium the timestamp machinery (one fenced blit per vkCmdWriteTimestamp, MoltenVK's only way on
+  Apple GPUs) is the largest single cause of GPU idle time, and its values reach the game wrong (run 47: end < start).
+  Run 56/62b found no gain from HB_MVK_NO_GPU_TIMESTAMPS on Low, but the game thread (rumble stall) limited those
+  runs. Next: run 67 = same files, HB_MVK_NO_GPU_TIMESTAMPS=1, Medium, same spot.
+- Clean exit (status 0), healthy after 750 s.
