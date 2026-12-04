@@ -1080,3 +1080,21 @@ Verdict: drop HB_MVK_EARLY_COMMIT (N=1). A larger N might balance, but GPU-side 
   patch series on recorded bases, the 26 binaries by checksum, five stacks (run49-msync, run51-mapjit,
   run54-mvk-tail-v2, run61-barrier-merge, current) and tools/stack.sh status / install <stack> [-n] / stock.
 - From here on its notes/findings.md is the log; this file stops here.
+
+## Run 63: CPU probe on KMMH downwind (stack current, run 61 line), 2026-12-03 18:33
+- New probe: tools/probes/cpu-probe.sh (10 s `sample` + `vmmap -wide`, sample-threads.py maps "<unknown binary>"
+  frames to PE images or FEX's code cache by address). Game process = the one whose args start `S:\steamapps\...`
+  (the launcher sh and NotProton's steam.exe bridge also name the exe).
+- Process 477% CPU, 132 threads: not short of cores.
+- Critical path: one unnamed game thread (2836092) 90.4% busy; 95% of that is translated x86 code (FEX code cache,
+  697 distinct leaf addresses in 889 samples, hottest 2.9%: real work, not a spin), 3% FEX dispatcher/compiler
+  (xtajit64.dll). Its other 7%: blocked in wineserver round trips from NtDeviceIoControlFile (server_ioctl_file;
+  1/3 then wait in server_wait_for_object). Device not identified (sample cannot unwind past the syscall).
+- Never reaches d3d12/dxgi/MoltenVK in its stacks: game-side work (simulation / frame preparation), not submission.
+- vkd3d_queue 51.9% busy (AGX encoding 42%, MoltenVK 24%): has headroom, not the limit.
+- LongWorkerThreads 0-4: 43-58% busy; their blocking reads are wineserver calls for registry lookups
+  (NtOpenKeyEx, NtQueryValueKey) during flight.
+- Second unnamed thread (2836178) 45% busy, 28% of it inside FEX (xtajit64.dll): likely translation work.
+- Highball FEX 0018 (hardware TSO per thread) is in the installed FEX, so translated code carries no ordering barriers.
+- Reading: frames are bound by one game thread running at emulated speed (busy + server round trips ~97%), which is
+  why the frame interval exceeds GPU time by 2-7 ms.
