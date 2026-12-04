@@ -115,3 +115,8 @@ write run69-ts-encoder-end 9e1b32ec 0b681129 b122bde0 3f6702ec msfs2024-launch-o
 the encoder it follows (one device-wide counter ring) instead of its own sample blit encoder and stage-counters fence wait;
 query copies resolve from the ring after that fence. Still GPU time, so faithful. hb-framestat counts encoder-end /
 sample-blit / copy-ended-encoder timestamps. Without the variable the build behaves as run68's." async
+
+write run70-ts-ring 9e1b32ec 0b681129 b122bde0 9c809379 msfs2024-launch-options-run69-ts-encoder-end.txt \
+"run69-ts-encoder-end with the ring fix (MoltenVK 0027): the 4096-sample ring is made with the first timestamp pool,
+before Metal's 32-buffer limit runs out; with no ring the mode is off. hb-tspool: lines show each pool's sample buffer
+and how many are live." async

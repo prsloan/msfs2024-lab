@@ -46,7 +46,8 @@ The launch options are part of a stack: paste the line `install` prints into Ste
 | `current` | `run63-mergefix` + XInput rumble from a worker thread (run 65 without the counter). **Recommended** | as run 65 |
 | `run67-no-gpu-ts` | `current` files, `HB_MVK_NO_GPU_TIMESTAMPS=1` (timestamps reach the game stale: not faithful) | mixed, see findings |
 | `run68-framestat` | `current` + MoltenVK 0025: `hb-framestat:` fps line a second (with `HB_MVK_BARRIERSTAT=1`) | |
-| `run69-ts-encoder-end` | `run68-framestat` + MoltenVK 0026, `HB_MVK_TS_ENCODER_END=1`: timestamps from end-of-encoder samples in one counter ring, no sample blit per timestamp (still GPU time) | |
+| `run69-ts-encoder-end` | `run68-framestat` + MoltenVK 0026, `HB_MVK_TS_ENCODER_END=1`. Ring was refused (Metal limits), so not a test | 43.1 fps vs run 68's 47.4 |
+| `run70-ts-ring` | run69 + MoltenVK 0027: ring made early, at most 4096 samples; `hb-tspool:` lines | |
 
 Each `stacks/*.stack` lists every managed file with the `bin/` file that goes there, the MoltenVK cache format, and
 the launch line. `tools/make-stacks.sh` writes them; edit the definitions there, not the outputs. Game settings for
@@ -63,7 +64,7 @@ symbols/        unstripped builds of stripped bin/ files, same name, for symboli
 stacks/         one file per rollback point
 patches/        our source changes, as git format-patch series (see Sources for what they apply to)
   wine-27.0.0.41303-arm64/  0001-0011
-  moltenvk/                 0018-0026, after Highball's 0001-0017
+  moltenvk/                 0018-0027, after Highball's 0001-0017
   spirv-cross/              0005-0006, after Highball's 0001-0004
   vkd3d-proton/             0011, after Highball's 0001-0010
 tools/stack.sh  status / install / stock
