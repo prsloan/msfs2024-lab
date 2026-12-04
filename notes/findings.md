@@ -1287,3 +1287,25 @@ timestamps, which a later build should avoid by sub-allocating pools from shared
 Verdict: sampling on every encoder costs more than the sample blits it saves. HB_MVK_TS_ENCODER_END stays in the
 series as a recorded dead end (off unless set); do not use run69/run70. Timestamps on Apple GPUs cost a drain per
 sample point however they are placed, so the remaining lever is fewer copies/samples, not cheaper ones.
+
+## Run 71: HB_FAULT_FASTPATH=1 (Wine 0012, ntdll.so cd7ae8c8), load-time A/B, 2026-12-04
+- Why: B-20 (direct continue) was checked first against the run 51 activation sample: `raise` is about 1% of busy
+  samples, so it was not ported. The same sample has the two loading workers at 50-85% of their busy time in the
+  signal path, mostly pthread mutex wait/drop under the SEGV handler (virtual_mutex in virtual_handle_fault).
+- Fix: a write fault on committed pages that are not writable, copy-on-write, guard or write-watched is an access
+  violation in every branch of the handler, so it is answered from the page protection bytes without the lock.
+- Method: one installed build (stack run71-fault-fastpath), two launches that differ by HB_FAULT_FASTPATH only
+  (lines run71-fault-base / run71-fault-fastpath), both with HB_FAULTSTAT=1. tools/probes/load-timeline.py follows
+  the log and writes a row a second (timeline-run71-base.tsv, timeline-run71-fast.tsv). Launch to takeoff at KMMH,
+  C172. Menu time differs between the runs, so only the fault bursts are compared.
+- Result: 5.16 M of 5.32 M faults (97%) took the fast path.
+  - Start-up burst: 17,972 faults/s without, 17,874/s with. No gain: the lock does not set the pace there.
+  - Flight load, heaviest burst: 1.01 M faults in 35 s at 6 fps without (741-776 s); 0.98 M in 21 s at 42 fps with
+    (295-316 s). Same work, 40% less time, and the picture keeps moving.
+  - First to last flight-load burst: 110 s without, 50 s with, but the menu path differed; not a clean number.
+  - One pair of runs. Repeat before quoting the 14 s.
+- Side finding: the geometry-shader pipeline failures are not a loading cost. Without the fast path they ran at
+  about 160/s for three minutes at about 80 fps while the world map was on screen: about two failed builds a
+  frame, retried every frame (28,363 in the baseline run, 2,067 in the shorter second run). HB_VKD3D_GS_FASTFAIL
+  would save CPU on that screen, not load time. This corrects the 2026-12-04 brief (3.6, 5).
+- Open: what sets the pace of the start-up phase (about 3.5 minutes at a steady 18k faults/s, 60 fps).

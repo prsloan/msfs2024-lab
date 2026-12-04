@@ -120,3 +120,14 @@ write run70-ts-ring 9e1b32ec 0b681129 b122bde0 9c809379 msfs2024-launch-options-
 "run69-ts-encoder-end with the ring fix (MoltenVK 0027): the 4096-sample ring is made with the first timestamp pool,
 before Metal's 32-buffer limit runs out; with no ring the mode is off. hb-tspool: lines show each pool's sample buffer
 and how many are live." async
+
+write run71-fault-base cd7ae8c8 0b681129 b122bde0 bd50a306 msfs2024-launch-options-run71-fault-base.txt \
+"The baseline for run71-fault-fastpath's load-time comparison: the same files, and the same line without
+HB_FAULT_FASTPATH, so the two runs differ by that variable only." async
+
+write run71-fault-fastpath cd7ae8c8 0b681129 b122bde0 bd50a306 msfs2024-launch-options-run71-fault-fastpath.txt \
+"run68-framestat + ntdll.so cd7ae8c8 (Wine 0012) with HB_FAULT_FASTPATH=1: a write fault on committed pages that are not
+writable, copy-on-write, guard or write-watched is answered as an access violation without virtual_mutex. The game
+writes into its own read-only code 14-17k times a second while activating packages and its loading threads queued on
+that mutex in the signal handler (run 51 sample). HB_FAULTSTAT=1 adds faultstat-fast: lines. The ntdll.so also has
+HB_IOCTLSTAT (off)." async

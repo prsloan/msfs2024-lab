@@ -48,6 +48,7 @@ The launch options are part of a stack: paste the line `install` prints into Ste
 | `run68-framestat` | `current` + MoltenVK 0025: `hb-framestat:` fps line a second (with `HB_MVK_BARRIERSTAT=1`) | |
 | `run69-ts-encoder-end` | `run68-framestat` + MoltenVK 0026, `HB_MVK_TS_ENCODER_END=1`. Ring was refused (Metal limits), so not a test | 43.1 fps vs run 68's 47.4 |
 | `run70-ts-ring` | run69 + MoltenVK 0027: ring made early (4096 samples). Dead end: a sample on every encoder drains each boundary; one game pool falls back to CPU timestamps | ~37-40 fps vs run 68's ~59 at the same point; GPU busy 52% vs 69% |
+| `run71-fault-fastpath` | `run68-framestat` + ntdll Wine 0012, `HB_FAULT_FASTPATH=1`: plain write faults on read-only pages answered without the memory lock. `run71-fault-base` is the same files without the variable | Heaviest flight-load burst 21 s at 42 fps vs 35 s at 6 fps; start-up unchanged (one pair of runs) |
 
 Each `stacks/*.stack` lists every managed file with the `bin/` file that goes there, the MoltenVK cache format, and
 the launch line. `tools/make-stacks.sh` writes them; edit the definitions there, not the outputs. Game settings for
@@ -63,13 +64,13 @@ bin/            built binaries, named <sha1 first 8>-<file>; bin.sha256 has thei
 symbols/        unstripped builds of stripped bin/ files, same name, for symbolizing samples (atos, nm)
 stacks/         one file per rollback point
 patches/        our source changes, as git format-patch series (see Sources for what they apply to)
-  wine-27.0.0.41303-arm64/  0001-0011
+  wine-27.0.0.41303-arm64/  0001-0012
   moltenvk/                 0018-0027, after Highball's 0001-0017
   spirv-cross/              0005-0006, after Highball's 0001-0004
   vkd3d-proton/             0011, after Highball's 0001-0010
 tools/stack.sh  status / install / stock
 tools/history/  the one-off scripts that built the patch series from the scratch trees (record only; paths are gone)
-tools/probes/   in-flight probes and Metal System Trace analysis (flight-probe.sh, gpu-trace.sh, an55*.py, ...)
+tools/probes/   in-flight probes and Metal System Trace analysis (flight-probe.sh, gpu-trace.sh, load-timeline.py, an55*.py, ...)
 notes/          findings log (runs 1-62), every launch line used, the 2026-12-02 backup README
 ```
 
