@@ -44,6 +44,8 @@ The launch options are part of a stack: paste the line `install` prints into Ste
 | `run64-ioctlstat` | `current` + ntdll `HB_IOCTLSTAT` counter (diagnostic) | found 62 ms/s of XInput rumble writes on the hot thread |
 | `run65-xinput-async` | `run64-ioctlstat` + XInput rumble from a worker thread (Wine 0011; `HB_XINPUT_SYNC=1` turns it off) | 75.1 fps, interval 13.3 ms at the KMMH hold (run 64: 55.2, 18.1) |
 | `current` | `run63-mergefix` + XInput rumble from a worker thread (run 65 without the counter). **Recommended** | as run 65 |
+| `run67-no-gpu-ts` | `current` files, `HB_MVK_NO_GPU_TIMESTAMPS=1` (timestamps reach the game stale: not faithful) | mixed, see findings |
+| `run68-framestat` | `current` + MoltenVK 0025: `hb-framestat:` fps line a second (with `HB_MVK_BARRIERSTAT=1`) | |
 
 Each `stacks/*.stack` lists every managed file with the `bin/` file that goes there, the MoltenVK cache format, and
 the launch line. `tools/make-stacks.sh` writes them; edit the definitions there, not the outputs. Game settings for
@@ -60,7 +62,7 @@ symbols/        unstripped builds of stripped bin/ files, same name, for symboli
 stacks/         one file per rollback point
 patches/        our source changes, as git format-patch series (see Sources for what they apply to)
   wine-27.0.0.41303-arm64/  0001-0011
-  moltenvk/                 0018-0024, after Highball's 0001-0017
+  moltenvk/                 0018-0025, after Highball's 0001-0017
   spirv-cross/              0005-0006, after Highball's 0001-0004
   vkd3d-proton/             0011, after Highball's 0001-0010
 tools/stack.sh  status / install / stock

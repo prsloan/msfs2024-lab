@@ -105,3 +105,7 @@ write run67-no-gpu-ts 9e1b32ec 0b681129 b122bde0 2ddbf4ca msfs2024-launch-option
 one Metal counter-sample blit encoder per vkCmdWriteTimestamp. Run 66 (Medium): those blits and their query copies are
 147 of 342 encoders a frame and border most of the GPU's idle gaps; the game's GPU timings from them are wrong anyway
 (end < start, run 47)." async
+
+write run68-framestat 9e1b32ec 0b681129 b122bde0 bd50a306 msfs2024-launch-options-run59-barriermerge.txt \
+"current + MoltenVK bd50a306 (patch 0025): with HB_MVK_BARRIERSTAT=1 (in this line) an hb-framestat: line a second
+in notproton-wine.log with presents, fps, longest frame and timestamp queries, for A/B over a whole leg." async
