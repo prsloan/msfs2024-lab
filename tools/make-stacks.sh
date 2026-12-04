@@ -80,10 +80,15 @@ write run61-barrier-merge 9e1b32ec 0b681129 b122bde0 354323a3 msfs2024-launch-op
 Measured: 57.3 fps, GPU 15.1 ms, interval 17.4 ms on KMMH downwind (VSync and Dynamic Settings off); clean 791 s.
 Do not add HB_MVK_NO_GPU_TIMESTAMPS=1 to this build: it hangs (fixed in the current stack's MoltenVK)."
 
-write current 9e1b32ec 0b681129 b122bde0 2ddbf4ca msfs2024-launch-options-run59-barriermerge.txt \
-"run61 with the merge self-wait fix (MoltenVK 2ddbf4ca). Recommended.
+write run63-mergefix 9e1b32ec 0b681129 b122bde0 2ddbf4ca msfs2024-launch-options-run59-barriermerge.txt \
+"run61 with the merge self-wait fix (MoltenVK 2ddbf4ca). Was current until 2026-12-03 19:20.
 Measured with HB_MVK_NO_GPU_TIMESTAMPS=1 (run 62b): clean 640 s, 46.9-63.8 fps (mean 54.5), GPU median 14.3 ms.
 With this exact line (timestamps on), run 63: 67.0 / 63.0 / 61.0 fps, GPU 12.2-12.8 ms, interval 14.9-16.4 ms; clean 624 s."
+
+write current 9e1b32ec 0b681129 b122bde0 2ddbf4ca msfs2024-launch-options-run59-barriermerge.txt \
+"run63-mergefix + XInput rumble from a worker thread (Wine 0011; HB_XINPUT_SYNC=1 turns it off). Recommended.
+Measured as run65-xinput-async (the same files plus the HB_IOCTLSTAT counter): 75.1 fps, GPU 13.2 ms, interval 13.3 ms
+at the KMMH runway 27 hold with the controller rumbling (run 64 there: 55.2 fps, interval 18.1 ms)." async
 
 write run64-ioctlstat fd22ecee 0b681129 b122bde0 2ddbf4ca msfs2024-launch-options-run64-ioctlstat.txt \
 "current + ntdll.so with HB_IOCTLSTAT (Wine 0010, diagnostic): hb-ioctlstat: lines once a second in
