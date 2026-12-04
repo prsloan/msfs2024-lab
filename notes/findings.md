@@ -1178,3 +1178,19 @@ Verdict: drop HB_MVK_EARLY_COMMIT (N=1). A larger N might balance, but GPU-side 
   Run 56/62b found no gain from HB_MVK_NO_GPU_TIMESTAMPS on Low, but the game thread (rumble stall) limited those
   runs. Next: run 67 = same files, HB_MVK_NO_GPU_TIMESTAMPS=1, Medium, same spot.
 - Clean exit (status 0), healthy after 750 s.
+
+## Run 67: Medium, HB_MVK_NO_GPU_TIMESTAMPS=1 (stack run67-no-gpu-ts), KMMH downwind, 2026-12-03 20:07
+- Switch active: no "Record GPU Counter Sample" encoders in either trace.
+- HUD (20:07, before the traces): 38.5 fps, GPU 21.2 ms, interval 26.0 ms; 40.6 fps, GPU 19.1 ms, interval 24.6 ms.
+  Run 66: 36.6 / 41.4 fps, GPU 17.6 / 16.3 ms, interval 27.3 / 24.2 ms. Within noise on the HUD; HUD GPU time higher.
+- Trace A (~20:07:30): a stall, 34 frames in 5.0 s (6.8 fps), GPU busy 7%; 22 gaps of ~208 ms each between
+  consecutive vkCmdCopyQueryPoolResults encoders across command buffers. CPU sample right after: hot game thread 93%
+  busy, LongWorkerThreads 1-3 at 79-82% (run 65: 51-58%), so the game was also loading. Cause not separated:
+  scenery streaming, or query copies waiting for CPU timestamps (available only at command-buffer completion).
+- Trace B (20:08:19): 241 frames in 5.58 s = 43.2 fps (run 66 under trace: 34.7), GPU busy 60% (53%),
+  215 encoders/frame (342), command-buffer boundary gaps 3.1 ms/frame (5.2). Gaps now: render->render 765 ms
+  (avg 172 us), CopyQueryPoolResults->render 670 ms (avg 921 us, ~3/frame), CopyQueryPoolResults->CopyQueryPoolResults
+  294 ms.
+- Reading: under trace +24% fps and fewer bubbles, but the HUD readings do not show a clear gain and trace A caught a
+  200 ms-per-frame stall bordered by query copies. Not promoted. Query copies are now the timestamp-related gap.
+- Clean exit (status 0), healthy after 668 s.
