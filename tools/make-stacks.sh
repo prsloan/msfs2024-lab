@@ -67,3 +67,8 @@ write current 9e1b32ec 0b681129 b122bde0 2ddbf4ca msfs2024-launch-options-run59-
 "run61 with the merge self-wait fix (MoltenVK 2ddbf4ca). Recommended.
 Measured with HB_MVK_NO_GPU_TIMESTAMPS=1 (run 62b): clean 640 s, 46.9-63.8 fps (mean 54.5), GPU median 14.3 ms.
 With this exact line (timestamps on), run 63: 67.0 / 63.0 / 61.0 fps, GPU 12.2-12.8 ms, interval 14.9-16.4 ms; clean 624 s."
+
+write run64-ioctlstat fd22ecee 0b681129 b122bde0 2ddbf4ca msfs2024-launch-options-run64-ioctlstat.txt \
+"current + ntdll.so with HB_IOCTLSTAT (Wine 0010, diagnostic): hb-ioctlstat: lines once a second in
+notproton-wine.log, NtDeviceIoControlFile/NtFsControlFile calls per code, wineserver time, calling threads.
+Built to find the 7% of the busiest game thread spent in server_ioctl_file (run 63)."

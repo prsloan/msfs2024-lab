@@ -41,6 +41,7 @@ The launch options are part of a stack: paste the line `install` prints into Ste
 | `run54-mvk-tail-v2` | + MoltenVK argument-buffer tail arrays v2 (hb5); vkd3d-proton negative cache | 47–59 fps, GPU 15–17 ms (VSync on) |
 | `run61-barrier-merge` | + MoltenVK `HB_MVK_SKIP_HOST_WALK`, `HB_MVK_COMPUTE_BARRIER_MERGE` | 57.3 fps, GPU 15.1 ms (VSync off) |
 | `current` | + the merge self-wait fix (MoltenVK 2ddbf4ca). **Recommended** | run 63: 61–67 fps, GPU 12.2–12.8 ms |
+| `run64-ioctlstat` | `current` + ntdll `HB_IOCTLSTAT` counter (diagnostic) | |
 
 Each `stacks/*.stack` lists every managed file with the `bin/` file that goes there, the MoltenVK cache format, and
 the launch line. `tools/make-stacks.sh` writes them; edit the definitions there, not the outputs. Game settings for
@@ -53,9 +54,10 @@ stack files, so `git log stacks/` is the history of what was installed when.
 
 ```
 bin/            built binaries, named <sha1 first 8>-<file>; bin.sha256 has their full SHA-256
+symbols/        unstripped builds of stripped bin/ files, same name, for symbolizing samples (atos, nm)
 stacks/         one file per rollback point
 patches/        our source changes, as git format-patch series (see Sources for what they apply to)
-  wine-27.0.0.41303-arm64/  0001-0009
+  wine-27.0.0.41303-arm64/  0001-0010
   moltenvk/                 0018-0024, after Highball's 0001-0017
   spirv-cross/              0005-0006, after Highball's 0001-0004
   vkd3d-proton/             0011, after Highball's 0001-0010

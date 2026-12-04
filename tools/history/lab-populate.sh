@@ -31,6 +31,7 @@ for f in \
 	"$B/builds-43/ntdll.so" \
 	"$B/builds-52/ntdll.so" \
 	"$B/builds-53/ntdll.so" \
+	"$S/eng/out-64/ntdll.so" \
 	"$B/highball-fex/xtajit64.dll" \
 	"$B/highball-fex/libarm64ecfex.so" \
 	"$B/builds-45/win32u.so" \
@@ -47,6 +48,9 @@ for f in \
 	"$RUN/lib/wine/aarch64-windows/d3d10core.dll" \
 	; do addbin "$f" >/dev/null; done
 (cd "$LAB/bin" && shasum -a 256 * > ../bin.sha256)
+# unstripped builds, for symbolizing samples (named by the sha of the installed, stripped file)
+mkdir -p "$LAB/symbols"
+cp "$S/eng/out-64/ntdll.so.unstripped" "$LAB/symbols/$(shasum "$S/eng/out-64/ntdll.so" | cut -c1-8)-ntdll.so"
 
 # --- patch series
 rm -rf "$LAB/patches"; mkdir -p "$LAB/patches"
@@ -54,15 +58,12 @@ fp() { # repo range outdir [start-number]
 	mkdir -p "$3"
 	git -C "$1" format-patch -q --no-signature --zero-commit --start-number "${4:-1}" -o "$3" "$2"
 }
-fp "$S/series/wine" "HEAD~9..HEAD" "$LAB/patches/wine-27.0.0.41303-arm64"
+fp "$S/series/wine" "HEAD~10..HEAD" "$LAB/patches/wine-27.0.0.41303-arm64"
 fp "$S/series/MoltenVK" "3ec95f4cf98c8955c38bbb936f2d95e524878b62..HEAD" "$LAB/patches/moltenvk" 18
 fp "$S/series/SPIRV-Cross" "HEAD~2..HEAD" "$LAB/patches/spirv-cross" 5
 fp "$S/series/vkd3d-proton" "HEAD~1..HEAD" "$LAB/patches/vkd3d-proton" 11
 
 # --- notes and launch lines
-cp "$N/msfs2024-findings.md" "$LAB/notes/findings.md"
-cp "$N"/msfs2024-launch-options-*.txt "$LAB/notes/launch-options/"
-cp "$B/README.md" "$LAB/notes/backup-fex-20261202-README.md"
 
 # --- probes and trace tools
 for f in flight-probe.sh gpu-trace.sh net-probe.sh tools/xtrows.py tools/an55.py tools/an55b.py tools/an55c.py; do

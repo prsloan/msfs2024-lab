@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: prsloan <prsloan@users.noreply.github.com>
 Date: Thu, 3 Dec 2026 18:18:05 -0800
-Subject: [PATCH 4/9] ntdll arm64ec: the x64 state on an unhandled exception
+Subject: [PATCH 04/10] ntdll arm64ec: the x64 state on an unhandled exception
  (Highball 0041, ported)
 
 With commits 1-4 this is the ntdll of run 43 (ntdll-arm64-highball-port-43.diff).
