@@ -1102,3 +1102,29 @@ Verdict: drop HB_MVK_EARLY_COMMIT (N=1). A larger N might balance, but GPU-side 
   18:33:03 (during the sample) 63.0 / 12.2 / 15.9; 18:34:13 61.0 / 12.6 / 16.4. Best readings so far, but the scene
   varies run to run. Interval still 2-4 ms above GPU time: CPU-bound, as the sample shows.
 - Clean exit (status 0), healthy after 624 s.
+
+## Run 64: where the hot thread's wineserver time goes (stack run64-ioctlstat), 2026-12-03 19:05
+- Stack run64-ioctlstat = current + ntdll.so fd22ecee (wine 0010, `HB_IOCTLSTAT=1`: per-second counts of
+  NtDeviceIoControlFile / NtFsControlFile by control code, with wineserver time and calling threads).
+- Downwind at KMMH, 10 s sample: hot game thread (2863764) 73.1% busy, blocked in `read` (wineserver replies) in 233
+  samples. Second thread (2863833) 69.7% busy, 29% of it FEX/_sigtramp.
+- 30 s of hb-ioctlstat lines over the same downwind leg (wineserver time includes waiting for the async to finish):
+
+  | code | what | calls/s | wineserver ms/s | max ms | threads |
+  |---|---|---|---|---|---|
+  | 000b0195 | IOCTL_HID_SET_OUTPUT_REPORT | 80.9 | 62.3 | 32.5 | all on the hot thread |
+  | 00012024 | IOCTL_AFD_POLL | 137.8 | 38.2 | 47.8 | hot thread 116/s, 2863803 22/s |
+  | 00120490 | Wine AFD code | 34.1 | 3.4 | 16.6 | 2863128 |
+  | 00012087 | AFD event select | 14.9 | 3.4 | 15.3 | 2863803 |
+
+- The HID device: an Xbox Series X controller on USB (hidutil: 045e:0b12; Wine enumerated it as
+  `HID\VID_045E&PID_0B13&IG_00`, the XInput interface). The game has xinput1_4.dll, hid.dll and dinput8.dll loaded.
+  Wine's XInputSetState (dlls/xinput1_3/main.c HID_set_state) already skips unchanged motor speeds, and dinput force
+  feedback goes through WriteFile, not this ioctl, so the game really changes rumble ~81 times a second in flight.
+  Each change is a synchronous HidD_SetOutputReport: wineserver -> winedevice (hidclass -> winebus) -> macOS USB
+  write, and the game's thread waits for the whole trip (mean 0.77 ms, worst 32.5 ms). On Windows XInputSetState
+  does not wait on the device like this.
+- AFD_POLL: the hot thread's socket polls, mean 0.28 ms each, almost all one server round trip.
+- Together ~100 ms of every second on the frame-limiting thread is spent waiting on wineserver for these two.
+- Next: A/B with rumble off (or the controller unplugged), then a Wine change that hands XInput output reports to a
+  worker (latest value wins) so XInputSetState returns at once; then look at AFD_POLL.
