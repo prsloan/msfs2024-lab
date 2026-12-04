@@ -1269,3 +1269,21 @@ Fix (next build): the ring is made when the first timestamp pool is, before that
 most; with no ring the whole mode is off (no copy-side encoder ends or fence waits). `hb-tspool:` lines log each pool's
 sample buffer and how many are live, to see whether the game needs all 32 (then one pool would fall back to emulated
 timestamps, which a later build should avoid by sub-allocating pools from shared buffers).
+
+## Run 70: HB_MVK_TS_ENCODER_END=1 with a working ring (MoltenVK 9c809379), Medium, KMMH downwind, 2026-12-03 21:05 - worse; dropped
+
+- `hb-tsring: 4096 samples`. `hb-tspool:` shows the game makes exactly 32 timestamp pools of 1024 queries, so with the
+  ring the 32nd got no sample buffer and fell back to emulated (CPU, stale) timestamps: not faithful as built.
+- Only ~20% of timestamps mapped to an encoder-end sample (about 800/s of 4000/s); ~80% come before any Metal encoder
+  of their VkCommandBuffer (MoltenVK makes a fresh MVKCommandEncoder per command buffer), so they kept sample blits.
+  ~1480 copies a second ended an open encoder.
+- fps: ~39 at the start of the leg where run 68 had ~59; most of the leg 26-48 (notes/run70-framestat.txt).
+- Trace (tools/probes/trace-run70-medium.trace, 6.9 s, 256 frames = 37 fps): GPU busy 52% (run 68: 69%), 281 encoders a
+  frame (68 sample blits, 43 copies). Idle gaps 3.30 s over the trace (run 68: 1.96 s). The growth is mostly between
+  plain render encoders: render->render 5567 gaps, 1118 ms (run 68: 3527, 600 ms), plus render->sample-blit 233 ms
+  (39 ms). That is the counter sample at the end of every render encoder, not the copies: on the M5 Pro a stage-boundary
+  counter sample costs an encoder-boundary drain of its own, the same thing that makes MoltenVK's sample blits costly.
+
+Verdict: sampling on every encoder costs more than the sample blits it saves. HB_MVK_TS_ENCODER_END stays in the
+series as a recorded dead end (off unless set); do not use run69/run70. Timestamps on Apple GPUs cost a drain per
+sample point however they are placed, so the remaining lever is fewer copies/samples, not cheaper ones.
