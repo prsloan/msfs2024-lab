@@ -1156,3 +1156,4 @@ Verdict: drop HB_MVK_EARLY_COMMIT (N=1). A larger N might balance, but GPU-side 
   in all, max 49.3 ms.
 - Reading: at the hold the frame interval now equals GPU time (13.3 vs 13.2 ms): the GPU is the limit there again,
   not the game thread. The hot thread is still ~94% busy, so CPU headroom is small; AFD_POLL is the next CPU item.
+- Clean exit (status 0), healthy after 909 s.
