@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: prsloan <prsloan@users.noreply.github.com>
 Date: Thu, 3 Dec 2026 18:18:06 -0800
-Subject: [PATCH 06/10] ffmpeg arm64ec: yuv2rgb narrows the blue sums first
+Subject: [PATCH 06/11] ffmpeg arm64ec: yuv2rgb narrows the blue sums first
  (Highball 0037)
 
 Fixes the video colours (run 46); built into colorcnv.dll and msvproc.dll.

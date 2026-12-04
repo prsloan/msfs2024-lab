@@ -41,7 +41,8 @@ The launch options are part of a stack: paste the line `install` prints into Ste
 | `run54-mvk-tail-v2` | + MoltenVK argument-buffer tail arrays v2 (hb5); vkd3d-proton negative cache | 47–59 fps, GPU 15–17 ms (VSync on) |
 | `run61-barrier-merge` | + MoltenVK `HB_MVK_SKIP_HOST_WALK`, `HB_MVK_COMPUTE_BARRIER_MERGE` | 57.3 fps, GPU 15.1 ms (VSync off) |
 | `current` | + the merge self-wait fix (MoltenVK 2ddbf4ca). **Recommended** | run 63: 61–67 fps, GPU 12.2–12.8 ms |
-| `run64-ioctlstat` | `current` + ntdll `HB_IOCTLSTAT` counter (diagnostic) | |
+| `run64-ioctlstat` | `current` + ntdll `HB_IOCTLSTAT` counter (diagnostic) | found 62 ms/s of XInput rumble writes on the hot thread |
+| `run65-xinput-async` | `run64-ioctlstat` + XInput rumble from a worker thread (Wine 0011; `HB_XINPUT_SYNC=1` turns it off) | |
 
 Each `stacks/*.stack` lists every managed file with the `bin/` file that goes there, the MoltenVK cache format, and
 the launch line. `tools/make-stacks.sh` writes them; edit the definitions there, not the outputs. Game settings for
@@ -57,7 +58,7 @@ bin/            built binaries, named <sha1 first 8>-<file>; bin.sha256 has thei
 symbols/        unstripped builds of stripped bin/ files, same name, for symbolizing samples (atos, nm)
 stacks/         one file per rollback point
 patches/        our source changes, as git format-patch series (see Sources for what they apply to)
-  wine-27.0.0.41303-arm64/  0001-0010
+  wine-27.0.0.41303-arm64/  0001-0011
   moltenvk/                 0018-0024, after Highball's 0001-0017
   spirv-cross/              0005-0006, after Highball's 0001-0004
   vkd3d-proton/             0011, after Highball's 0001-0010
@@ -96,8 +97,9 @@ tree's files, and its commits 0001-0004 match the saved diffs of Highball's port
   `xcodebuild build -project MoltenVKPackaging.xcodeproj -scheme "MoltenVK Package (macOS only)" -destination "generic/platform=macOS" -configuration Release ARCHS=arm64 ONLY_ACTIVE_ARCH=NO -quiet`.
   Output: `Package/Release/MoltenVK/dynamic/dylib/macOS/libMoltenVK.dylib`.
 - Wine modules: configure as MacGameFix `engine/build.sh`'s arm64 side, `make dlls/ntdll/all` (and `dlls/win32u`,
-  `dlls/winemac.drv`, `dlls/advapi32`, `dlls/colorcnv`, `dlls/msvproc` in a build dir with Vulkan and FreeType), strip,
-  sign ad hoc; then the bridge detour on `ntdll.dll`. Details: `notes/backup-fex-20261202-README.md` and findings,
+  `dlls/winemac.drv`, `dlls/advapi32`, `dlls/colorcnv`, `dlls/msvproc`, `dlls/xinput1_*`, `dlls/xinputuap` in a build
+  dir with Vulkan and FreeType, llvm-mingw on PATH); PE DLLs (ARM64X) through llvm-mingw's `llvm-strip --strip-debug`,
+  `.so` files `strip -x` and signed ad hoc; then the bridge detour on `ntdll.dll`. Details: `notes/backup-fex-20261202-README.md` and findings,
   runs 43-46.
 - vkd3d-proton: findings, "Run 52 (HB_FAULTSTAT) - what faults" (the negative-cache build).
 

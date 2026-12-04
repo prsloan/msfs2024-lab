@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: prsloan <prsloan@users.noreply.github.com>
 Date: Thu, 3 Dec 2026 18:42:32 -0800
-Subject: [PATCH 10/10] ntdll: HB_IOCTLSTAT=1 counts
+Subject: [PATCH 10/11] ntdll: HB_IOCTLSTAT=1 counts
  NtDeviceIoControlFile/NtFsControlFile calls per code, with wineserver time
  and calling threads (diagnostic)
 

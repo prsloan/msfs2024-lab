@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: prsloan <prsloan@users.noreply.github.com>
 Date: Thu, 3 Dec 2026 18:18:06 -0800
-Subject: [PATCH 05/10] win32u, winemac: Vulkan shared memory through Metal
+Subject: [PATCH 05/11] win32u, winemac: Vulkan shared memory through Metal
  objects (Highball 0036, ported)
 
 MSFS 2024 plays its start-screen and loading videos (run 45).

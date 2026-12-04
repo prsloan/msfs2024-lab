@@ -1129,3 +1129,16 @@ Verdict: drop HB_MVK_EARLY_COMMIT (N=1). A larger N might balance, but GPU-side 
 - Next: A/B with rumble off (or the controller unplugged), then a Wine change that hands XInput output reports to a
   worker (latest value wins) so XInputSetState returns at once; then look at AFD_POLL.
 - Clean exit (status 0), healthy after 695 s.
+
+## Run 65 setup: XInput rumble off the game's thread (Wine 0011), built 2026-12-03 ~19:10
+- dlls/xinput1_3/main.c (shared by xinput1_1/1_2/1_3/1_4/uap): XInputSetState stores the motor speeds, marks the
+  controller pending and wakes a `wine_xinput_output` thread (condition variable on xinput_cs, no server call when
+  the worker is busy), which builds and sends the latest report; values arriving during a send are coalesced.
+  Enable/disable still send on the caller's thread so motors stop before a controller is disabled or closed.
+  output_cs (taken only with xinput_cs held) keeps the device handle and buffers alive during the worker's send.
+  `HB_XINPUT_SYNC=1` keeps the old synchronous path for A/B.
+- Built in build-arm64-gfx, llvm-strip --strip-debug (the recipe that reproduces advapi32 c3b2a458): xinput1_1
+  869b483e, 1_2 e981095f, 1_3 ffc48c44, 1_4 093c56db, uap 57b5ba93. Stock (NotProton, runner = clone = prefix):
+  096320a1, 1bcb4707, b5c663b6, 6f6666d2, 9fba1c0d. Every stack now lists the XInput DLLs (older ones: stock).
+- Stack run65-xinput-async = run64-ioctlstat + these; same launch line as run 64.
+- Expect in hb-ioctlstat: 000b0195 moves from the hot thread to one other thread; fps/interval vs run 63/64.

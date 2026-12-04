@@ -25,7 +25,23 @@ runner lib/wine/aarch64-windows/d3d10core.dll   0bf40cc4-d3d10core.dll
 EOF
 }
 
-write() { # name ntdll.so d3d12 d3d12core moltenvk launch-file summary
+# XInput DLLs (Wine 0011 sends rumble from a worker thread): stock = NotProton's own, async = ours
+xinput() { # stock|async
+	local m h
+	for m in xinput1_1 xinput1_2 xinput1_3 xinput1_4 xinputuap; do
+		case "$1:$m" in
+			stock:xinput1_1) h=096320a1 ;; stock:xinput1_2) h=1bcb4707 ;; stock:xinput1_3) h=b5c663b6 ;;
+			stock:xinput1_4) h=6f6666d2 ;; stock:xinputuap) h=9fba1c0d ;;
+			async:xinput1_1) h=869b483e ;; async:xinput1_2) h=e981095f ;; async:xinput1_3) h=ffc48c44 ;;
+			async:xinput1_4) h=093c56db ;; async:xinputuap) h=57b5ba93 ;;
+			*) echo "unknown xinput set $1" >&2; exit 1 ;;
+		esac
+		printf 'runner %-40s %s\n' "lib/wine/aarch64-windows/$m.dll" "$h-$m.dll"
+		printf 'pfx    %-40s %s\n' "system32/$m.dll" "$h-$m.dll"
+	done
+}
+
+write() { # name ntdll.so d3d12 d3d12core moltenvk launch-file summary [xinput set, default stock]
 	local f="$LAB/stacks/$1.stack"
 	{
 		echo "# $1"
@@ -36,6 +52,7 @@ write() { # name ntdll.so d3d12 d3d12core moltenvk launch-file summary
 		echo "runner lib/wine/aarch64-windows/d3d12.dll     $3-d3d12.dll"
 		echo "runner lib/wine/aarch64-windows/d3d12core.dll $4-d3d12core.dll"
 		echo "runner lib/aarch64/libMoltenVK.dylib         $5-libMoltenVK.dylib"
+		xinput "${8:-stock}"
 		case "$5" in 0207b38c) fmt=hb3 ;; 6d053df0) fmt=hb4 ;; *) fmt=hb5 ;; esac
 		echo "mvkcache $fmt"
 		echo
@@ -72,3 +89,8 @@ write run64-ioctlstat fd22ecee 0b681129 b122bde0 2ddbf4ca msfs2024-launch-option
 "current + ntdll.so with HB_IOCTLSTAT (Wine 0010, diagnostic): hb-ioctlstat: lines once a second in
 notproton-wine.log, NtDeviceIoControlFile/NtFsControlFile calls per code, wineserver time, calling threads.
 Built to find the 7% of the busiest game thread spent in server_ioctl_file (run 63)."
+
+write run65-xinput-async fd22ecee 0b681129 b122bde0 2ddbf4ca msfs2024-launch-options-run64-ioctlstat.txt \
+"run64-ioctlstat + XInput rumble from a worker thread (Wine 0011; HB_XINPUT_SYNC=1 turns it off).
+Run 64 had the frame-limiting game thread wait 62 ms a second on HID output reports to the Xbox controller.
+Expect: no 000b0195 calls on the hot thread in hb-ioctlstat (they move to wine_xinput_output)." async
