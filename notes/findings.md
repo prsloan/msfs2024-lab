@@ -1278,7 +1278,7 @@ timestamps, which a later build should avoid by sub-allocating pools from shared
   of their VkCommandBuffer (MoltenVK makes a fresh MVKCommandEncoder per command buffer), so they kept sample blits.
   ~1480 copies a second ended an open encoder.
 - fps: ~39 at the start of the leg where run 68 had ~59; most of the leg 26-48 (notes/run70-framestat.txt).
-- Trace (tools/probes/trace-run70-medium.trace, 6.9 s, 256 frames = 37 fps): GPU busy 52% (run 68: 69%), 281 encoders a
+- Trace (6.9 s, deleted after analysis, 256 frames = 37 fps): GPU busy 52% (run 68: 69%), 281 encoders a
   frame (68 sample blits, 43 copies). Idle gaps 3.30 s over the trace (run 68: 1.96 s). The growth is mostly between
   plain render encoders: render->render 5567 gaps, 1118 ms (run 68: 3527, 600 ms), plus render->sample-blit 233 ms
   (39 ms). That is the counter sample at the end of every render encoder, not the copies: on the M5 Pro a stage-boundary

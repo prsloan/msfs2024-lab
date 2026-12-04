@@ -1,2 +1,4 @@
 .DS_Store
 *.msfs2024-lab.*
+# Metal System Traces (hundreds of MB each); the numbers from them are in notes/findings.md
+*.trace/
