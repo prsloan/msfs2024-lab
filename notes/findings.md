@@ -1074,3 +1074,9 @@ Verdict: drop HB_MVK_EARLY_COMMIT (N=1). A larger N might balance, but GPU-side 
   fps 52.3 / 59.6 / 48.9 / 63.8 / 46.9 / 55.6 (mean 54.5); GPU ms 14.0 / 14.4 / 20.3 / 13.6 / 14.2 / 17.1 (median 14.3); interval 19.1 / 16.8 / 20.5 / 15.7 / 21.3 / 18.0 (mean 18.6).
   vs run 61 (one reading): 57.3 fps, GPU 15.1, interval 17.4. Verdict: no measurable gain from HB_MVK_NO_GPU_TIMESTAMPS; within noise. Keep timestamps on (faithful).
   Note: interval often exceeds GPU time by 2–7 ms (e.g. GPU 14.2 / interval 21.3), so those frames are limited by the CPU/submit side, not GPU work.
+
+## Lab repo (2026-12-03 ~18:30)
+- Everything above now lives in ~/Workspace/msfs2024-lab (local git, commit 8d884ba, tag current-2026-12-03):
+  patch series on recorded bases, the 26 binaries by checksum, five stacks (run49-msync, run51-mapjit,
+  run54-mvk-tail-v2, run61-barrier-merge, current) and tools/stack.sh status / install <stack> [-n] / stock.
+- From here on its notes/findings.md is the log; this file stops here.
