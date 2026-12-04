@@ -1309,3 +1309,30 @@ sample point however they are placed, so the remaining lever is fewer copies/sam
   frame, retried every frame (28,363 in the baseline run, 2,067 in the shorter second run). HB_VKD3D_GS_FASTFAIL
   would save CPU on that screen, not load time. This corrects the 2026-12-04 brief (3.6, 5).
 - Open: what sets the pace of the start-up phase (about 3.5 minutes at a steady 18k faults/s, 60 fps).
+
+## Run 72: repeat of the fast path, and CPU samples of the start-up phase, 2026-12-04 12:56
+- Same stack and line as run 71's fast run. tools/probes/startup-sample.sh took a 10 s sample at 90 s and at 160 s
+  (each pauses the game: the two gaps in timeline-run72-fast.tsv).
+- Fast path repeat: heaviest flight-load burst 1.00 M faults in 24 s at 36 fps (run 71: 21 s at 42 fps with, 35 s
+  at 6 fps without).
+- Start-up phase (both samples agree): no thread is saturated. Busiest is ACE: WinMain_Z at about 80% of a core;
+  the process uses 4-5 cores. Its time: about 45% in Wine memory calls under the syscall dispatcher (decommit_pages
+  10%, set_protection 6%, allocate_virtual_memory 6%, futex_wait 8%), about 32% translated game code, about 25% at
+  _sigtramp+0 (kernel signal delivery, about 14 us a fault at 18k/s), under 1% in segv_handler/virtual_handle_fault.
+  Other busy threads: a threadpool worker 70% (memmove), Render Thread 60-65%, METhread:4K.mp4 50-55% (the start
+  screen's 4K video).
+- The frame rate is exactly 60 for the whole phase (135-240 before, about 130 after) and the fault rate is the
+  same in every run (16.7k-19k/s, about 300 a frame). Hypothesis, not proven: the game does a fixed slice of loading
+  per frame under a 60 fps cap, so the phase is a fixed number of frames. To test: the game's V-Sync and Frame Rate
+  Limit settings, and the display's refresh rate.
+- Follow-up, read in the code (2026-12-04): what caps the start-up phase at 60.0 fps.
+  - Settings: V-Sync off, no frame-rate limit in the game; the built-in display is ProMotion. macOS reports the
+    current mode as 120 Hz, and winemac passes CGDisplayModeGetRefreshRate through (display.c:163), so Wine reports 120.
+  - vkd3d-proton's frame limiter (SetTargetFrameRate) is never set: no "Set target frame rate" line in the log,
+    though other info lines of that file print.
+  - The log has "DxgiOutput::WaitForVBlank: Inaccurate" once, first at about 26 s. DXVK's dxgi emulates it by
+    sleeping to the next multiple of the display mode's refresh period (upstream dxgi_output.cpp). So the game
+    paces its own start-up loop on vblanks, and the exact 60.0 is that emulation.
+  - Not known: whether the game waits two vblanks at 120 Hz (its own design, same on Windows), or one vblank of a
+    mode DXVK believes is 60 Hz (ours to fix). Test: set the Mac's display to 60 Hz and launch. 30 fps in the
+    start-up phase means the former, 60 fps the latter.
