@@ -1,0 +1,120 @@
+# msfs2024-lab
+
+Microsoft Flight Simulator 2024 (Steam 2537590) on Apple silicon under NotProton's CrossOver 27.0.0.41303 FEX
+runner: the patches, the binaries built from them, and known-good **stacks** to install or roll back to.
+
+This is a lab repo, kept apart from MacGameFix while the work is experimental. Everything here is meant to move into
+MacGameFix later (see [Moving into MacGameFix](#moving-into-macgamefix)).
+
+## Use
+
+```bash
+tools/stack.sh status                  # what is installed, and which stack it matches
+tools/stack.sh install current -n      # dry run: what would change
+tools/stack.sh install current         # install (the game must be closed), then prints the Steam launch options
+tools/stack.sh install run54-mvk-tail-v2
+tools/stack.sh stock                   # NotProton's own files back (the game cannot pass its protection on stock)
+```
+
+`install` changes only the files the stack lists, in NotProton's per-game runner clone
+(`~/Library/Application Support/notproton/launchers/2537590/runner`) and the game prefix's `system32`. It:
+
+- refuses while the game runs, and refuses any path that resolves outside the runner clone or the prefix, so it can
+  never write into NotProton's shared runner;
+- if NotProton has re-cloned the runner (its `lib/aarch64` is a link again), first gives the clone its own copy of
+  `lib/aarch64`, as was done by hand for run 42;
+- checks `bin/` against `bin.sha256`, verifies each file after copying, and saves any replaced file the lab and
+  NotProton do not already have to `launchers/2537590/msfs2024-lab-saved/`;
+- keeps APFS clones of the MoltenVK pipeline cache (`$(getconf DARWIN_USER_CACHE_DIR)highball/FlightSimulator2024.exe`)
+  in `msfs2024-lab-saved/mvk-cache/`, and puts the right format back after a switch. Each MoltenVK build deletes cache
+  files of other formats (hb3, hb4, hb5) at start-up; without this, going back to `current` after `run49-msync`
+  would convert every shader again (minutes).
+
+The launch options are part of a stack: paste the line `install` prints into Steam (Properties > Launch Options).
+
+## Stacks
+
+| Stack | What it adds | Measured |
+|---|---|---|
+| `run49-msync` | First good baseline: debug registers on FEX (ntdll Highball 0027–0043 port + Highball FEX), videos (0036, 0037), sign-in (0034), Highball renderers and MoltenVK, `WINEMSYNC=1`, logging off | 59 fps at the 60 Hz VSync cap, GPU 14.6 ms |
+| `run51-mapjit` | + MAP_JIT (Highball 0052 port, `HB_FEX_MAPJIT=1`) | clean 765 s; heavier view, no like-for-like fps |
+| `run54-mvk-tail-v2` | + MoltenVK argument-buffer tail arrays v2 (hb5); vkd3d-proton negative cache | 47–59 fps, GPU 15–17 ms (VSync on) |
+| `run61-barrier-merge` | + MoltenVK `HB_MVK_SKIP_HOST_WALK`, `HB_MVK_COMPUTE_BARRIER_MERGE` | 57.3 fps, GPU 15.1 ms (VSync off) |
+| `current` | + the merge self-wait fix (MoltenVK 2ddbf4ca). **Recommended** | run 62b: mean 54.5 fps, GPU median 14.3 ms |
+
+Each `stacks/*.stack` lists every managed file with the `bin/` file that goes there, the MoltenVK cache format, and
+the launch line. `tools/make-stacks.sh` writes them; edit the definitions there, not the outputs. Game settings for
+the measurements (Low preset, 1512x982 windowed, TAA) are in `notes/findings.md`.
+
+Each commit that changes what `current` installs gets a tag `current-YYYY-MM-DD[-n]`; older rollback points stay as
+stack files, so `git log stacks/` is the history of what was installed when.
+
+## Layout
+
+```
+bin/            built binaries, named <sha1 first 8>-<file>; bin.sha256 has their full SHA-256
+stacks/         one file per rollback point
+patches/        our source changes, as git format-patch series (see Sources for what they apply to)
+  wine-27.0.0.41303-arm64/  0001-0009
+  moltenvk/                 0018-0024, after Highball's 0001-0017
+  spirv-cross/              0005-0006, after Highball's 0001-0004
+  vkd3d-proton/             0011, after Highball's 0001-0010
+tools/stack.sh  status / install / stock
+tools/history/  the one-off scripts that built the patch series from the scratch trees (record only; paths are gone)
+tools/probes/   in-flight probes and Metal System Trace analysis (flight-probe.sh, gpu-trace.sh, an55*.py, ...)
+notes/          findings log (runs 1-62), every launch line used, the 2026-12-02 backup README
+```
+
+## Sources
+
+Each series applies on top of a base that is not copied here:
+
+| Series | Base |
+|---|---|
+| `patches/wine-27.0.0.41303-arm64` | MacGameFix's arm64 engine tree `engine/.build/tree-27.0.0.41303-ntdll-arm64` (CrossOver 27.0.0.41303 sources with MacGameFix's arm64 patches) |
+| `patches/moltenvk` | KhronosGroup/MoltenVK `db66022` (1.4.2) + Highball engine `moltenvk-arm64/moltenvk/0001-0017` (highball-engine `9f6791b`) |
+| `patches/spirv-cross` | KhronosGroup/SPIRV-Cross `6c09849f` (MoltenVK 1.4.2's pin) + Highball `moltenvk-arm64/spirv-cross/0001-0004` |
+| `patches/vkd3d-proton` | HansKristian-Work/vkd3d-proton `3b10bd7a` (v3.0.1) + Highball `renderers-arm64/vkd3d-proton/0001-0010`; dxil-spirv `62dbb07f` + Highball `renderers-arm64/dxil-spirv/0001` |
+
+Not built here, taken as shipped: Highball's FEX (`xtajit64.dll`, `libarm64ecfex.so`, FEX 2610 + Highball FEX
+patches 0001-0023, needed for patch 0017's x86 debug registers) and Highball's DXVK (`dxgi`, `d3d11`, `d3d10core`).
+
+`ntdll.dll` additionally carries NotProton's Steam-bridge detour, applied after the build with NotProton's own
+`ntdll-patch` tool (resolve.py, build64.sh, apply.py). Without it Steam fails with "CreateSteamPipe failed"
+(findings, "Why Steam broke in runs 38/39").
+
+Every series was checked when it was made: applied to its base, it reproduces exactly the source tree that built
+the binary in `bin/` (MoltenVK, SPIRV-Cross, dxil-spirv, vkd3d-proton). The Wine series ends at exactly the build
+tree's files, and its commits 0001-0004 match the saved diffs of Highball's port and of run 43.
+
+### Rebuilding
+
+- MoltenVK: in a MoltenVK checkout with `fetchDependencies --macos` done, point `External/SPIRV-Cross` at the patched
+  SPIRV-Cross, `git am` the Highball series then ours, and run
+  `xcodebuild build -project MoltenVKPackaging.xcodeproj -scheme "MoltenVK Package (macOS only)" -destination "generic/platform=macOS" -configuration Release ARCHS=arm64 ONLY_ACTIVE_ARCH=NO -quiet`.
+  Output: `Package/Release/MoltenVK/dynamic/dylib/macOS/libMoltenVK.dylib`.
+- Wine modules: configure as MacGameFix `engine/build.sh`'s arm64 side, `make dlls/ntdll/all` (and `dlls/win32u`,
+  `dlls/winemac.drv`, `dlls/advapi32`, `dlls/colorcnv`, `dlls/msvproc` in a build dir with Vulkan and FreeType), strip,
+  sign ad hoc; then the bridge detour on `ntdll.dll`. Details: `notes/backup-fex-20261202-README.md` and findings,
+  runs 43-46.
+- vkd3d-proton: findings, "Run 52 (HB_FAULTSTAT) - what faults" (the negative-cache build).
+
+## Not here
+
+- Highball's own app code, its recipe and its original patch files: they live in the Highball repos, and the series
+  here name the Highball patch each commit ports.
+- Game files, the prefix, Steam data.
+- The MoltenVK pipeline cache (226 MB, machine-specific).
+
+## Licences
+
+Each patch is under the licence of the component it changes: Wine and vkd3d-proton LGPL-2.1-or-later,
+MoltenVK and SPIRV-Cross Apache-2.0, dxil-spirv MIT. The binaries in `bin/` are builds of those components and of
+Highball's FEX (MIT) and DXVK (zlib); see highball-engine's NOTICE.md. Before this repo goes anywhere public, check
+the notes for personal paths, which they contain.
+
+## Moving into MacGameFix
+
+The layout follows MacGameFix's: `patches/wine-27.0.0.41303-arm64` maps onto `engine/patches/`, MoltenVK and
+renderer series onto an engine module, and a stack onto a per-game fix with its launch options. Nothing here has
+been proposed to MacGameFix or NotProton yet.

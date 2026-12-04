@@ -1,0 +1,27 @@
+# run49-msync
+# First good baseline (2026-12-03). Debug registers on FEX (ntdll Highball 0027-0043 port + Highball FEX),
+# videos (0036, 0037), sign-in (0034), Highball renderers and MoltenVK, WINEMSYNC=1, logging off.
+# Measured: 59 fps at the 60 Hz VSync cap, GPU 14.6 ms (KMMH, Low preset, VSync on).
+
+runner lib/wine/aarch64-windows/ntdll.dll       94da5219-ntdll.dll
+runner lib/wine/aarch64-windows/xtajit64.dll    a6e116bc-xtajit64.dll
+pfx    system32/xtajit64.dll                    a6e116bc-xtajit64.dll
+runner lib/wine/aarch64-unix/libarm64ecfex.so   dd84f0c5-libarm64ecfex.so
+runner lib/wine/aarch64-unix/win32u.so          923973cf-win32u.so
+runner lib/wine/aarch64-unix/winemac.so         a48f197c-winemac.so
+runner lib/wine/aarch64-windows/advapi32.dll    c3b2a458-advapi32.dll
+pfx    system32/advapi32.dll                    c3b2a458-advapi32.dll
+runner lib/wine/aarch64-windows/colorcnv.dll    fa942583-colorcnv.dll
+pfx    system32/colorcnv.dll                    fa942583-colorcnv.dll
+runner lib/wine/aarch64-windows/msvproc.dll     3ce1ee29-msvproc.dll
+pfx    system32/msvproc.dll                     3ce1ee29-msvproc.dll
+runner lib/wine/aarch64-windows/dxgi.dll        ba660deb-dxgi.dll
+runner lib/wine/aarch64-windows/d3d11.dll       ed664a7c-d3d11.dll
+runner lib/wine/aarch64-windows/d3d10core.dll   0bf40cc4-d3d10core.dll
+runner lib/wine/aarch64-unix/ntdll.so         5df0476f-ntdll.so
+runner lib/wine/aarch64-windows/d3d12.dll     3c062a69-d3d12.dll
+runner lib/wine/aarch64-windows/d3d12core.dll ef4fa1e1-d3d12core.dll
+runner lib/aarch64/libMoltenVK.dylib         0207b38c-libMoltenVK.dylib
+mvkcache hb3
+
+launch MTL_HUD_ENABLED=1 WINEDLLOVERRIDES="d3d12,d3d12core,dxgi,d3d11,d3d10core=n,b;gameoverlayrenderer64,gameoverlayrenderer=d" DXVK_RELAX_FEATURES=1 VKD3D_DISABLE_EXTENSIONS=VK_KHR_maintenance7 VKD3D_FEATURE_LEVEL=12_1 VKD3D_SHADER_MODEL=6_7 VKD3D_CONFIG=force_native_fp16,no_staggered_submit HB_MVK_TEXTURE_2D_AS_ARRAY=1 HB_MVK_NO_LOSSLESS=1 DXVK_CONFIG=dxgi.maxVideoMemoryBudget=18432 HB_FEX_SMC_SKIP_SAME=1 HB_FEX_SMC_RETIRE=1 HB_FEX_SMC_HOT_MAXINST=64 HB_FEX_VM_FASTPATH=1 HB_FEX_SMC_DEFER_CALLRET=1 FEX_DYNAMICL1CACHE=0 WINEMSYNC=1 MVK_CONFIG_LOG_LEVEL=1 NOTPROTON_ENV_WINEDEBUG=-all %command%
