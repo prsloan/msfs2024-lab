@@ -40,7 +40,7 @@ The launch options are part of a stack: paste the line `install` prints into Ste
 | `run51-mapjit` | + MAP_JIT (Highball 0052 port, `HB_FEX_MAPJIT=1`) | clean 765 s; heavier view, no like-for-like fps |
 | `run54-mvk-tail-v2` | + MoltenVK argument-buffer tail arrays v2 (hb5); vkd3d-proton negative cache | 47–59 fps, GPU 15–17 ms (VSync on) |
 | `run61-barrier-merge` | + MoltenVK `HB_MVK_SKIP_HOST_WALK`, `HB_MVK_COMPUTE_BARRIER_MERGE` | 57.3 fps, GPU 15.1 ms (VSync off) |
-| `current` | + the merge self-wait fix (MoltenVK 2ddbf4ca). **Recommended** | run 62b: mean 54.5 fps, GPU median 14.3 ms |
+| `current` | + the merge self-wait fix (MoltenVK 2ddbf4ca). **Recommended** | run 63: 61–67 fps, GPU 12.2–12.8 ms |
 
 Each `stacks/*.stack` lists every managed file with the `bin/` file that goes there, the MoltenVK cache format, and
 the launch line. `tools/make-stacks.sh` writes them; edit the definitions there, not the outputs. Game settings for

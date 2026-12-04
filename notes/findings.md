@@ -1098,3 +1098,7 @@ Verdict: drop HB_MVK_EARLY_COMMIT (N=1). A larger N might balance, but GPU-side 
 - Highball FEX 0018 (hardware TSO per thread) is in the installed FEX, so translated code carries no ordering barriers.
 - Reading: frames are bound by one game thread running at emulated speed (busy + server round trips ~97%), which is
   why the frame interval exceeds GPU time by 2-7 ms.
+- HUD screenshots (run 63, current stack, timestamps on): 18:32:43 67.0 fps, GPU 12.8 ms, interval 14.9;
+  18:33:03 (during the sample) 63.0 / 12.2 / 15.9; 18:34:13 61.0 / 12.6 / 16.4. Best readings so far, but the scene
+  varies run to run. Interval still 2-4 ms above GPU time: CPU-bound, as the sample shows.
+- Clean exit (status 0), healthy after 624 s.

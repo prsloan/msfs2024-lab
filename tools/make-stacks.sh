@@ -66,4 +66,4 @@ Do not add HB_MVK_NO_GPU_TIMESTAMPS=1 to this build: it hangs (fixed in the curr
 write current 9e1b32ec 0b681129 b122bde0 2ddbf4ca msfs2024-launch-options-run59-barriermerge.txt \
 "run61 with the merge self-wait fix (MoltenVK 2ddbf4ca). Recommended.
 Measured with HB_MVK_NO_GPU_TIMESTAMPS=1 (run 62b): clean 640 s, 46.9-63.8 fps (mean 54.5), GPU median 14.3 ms.
-This exact line (timestamps on) has not had its own run; it is run 61's line on a build that only adds the fix."
+With this exact line (timestamps on), run 63: 67.0 / 63.0 / 61.0 fps, GPU 12.2-12.8 ms, interval 14.9-16.4 ms; clean 624 s."
