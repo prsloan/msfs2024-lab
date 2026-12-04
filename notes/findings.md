@@ -1194,3 +1194,27 @@ Verdict: drop HB_MVK_EARLY_COMMIT (N=1). A larger N might balance, but GPU-side 
 - Reading: under trace +24% fps and fewer bubbles, but the HUD readings do not show a clear gain and trace A caught a
   200 ms-per-frame stall bordered by query copies. Not promoted. Query copies are now the timestamp-related gap.
 - Clean exit (status 0), healthy after 668 s.
+
+## Timestamp queries, read in the code (2026-12-03 ~20:30): what the game gets, and what it costs
+- vkd3d-proton (command.c): D3D12 EndQuery(TIMESTAMP) = vkCmdResetQueryPool(1) + vkCmdWriteTimestamp2(ALL_COMMANDS);
+  ResolveQueryData = vkCmdCopyQueryPoolResults(64_BIT | WAIT). Run 66's encoder order shows the game resolves right
+  after each timestamp: 13,139 sample boundaries in the trace (~70 a frame), 1 or 2 samples each, followed by the
+  resolve blit 70% of the time.
+- MoltenVK default (GPU counters): Apple GPUs only sample at encoder boundaries, so each timestamp is queued and, when
+  the current encoder ends, gets its own blit encoder (one sample attachment) that waits on a fence for the previous
+  encoder and fills 1 byte; the copy adds a resolveCounters blit. Values are taken after the preceding encoder, so
+  their order is right; the cost is 2 extra encoders and a fence wait per timestamp (run 66: ~1.5 s of 2.6 s of GPU
+  idle in 5.45 s touched these encoders).
+- HB_MVK_NO_GPU_TIMESTAMPS=1 (CPU timestamps): the value is written by the command buffer's completion handler, but
+  vkCmdCopyQueryPoolResults copies _timestamps[] into the command buffer when it is ENCODED (getResultBuffer memcpy /
+  setComputeBytes), i.e. before that command buffer runs. The game therefore receives the slot's previous value
+  (an earlier frame's, or 0), and every timestamp of one command buffer has the same value. Not faithful; run 67's
+  premise ("start <= end") was wrong. Drop it as a default candidate.
+- A faithful, cheaper design for the GPU path: sample at the END of the encoder that precedes the timestamp, instead of
+  in a fenced dummy blit after it. Every encoder in a command buffer with timestamp commands carries an
+  endOfEncoder (render: endOfFragment) sample into a MoltenVK-owned counter ring; vkCmdWriteTimestamp maps its query
+  to the last ended encoder's slot (dummy blit only when no encoder precedes it in the command buffer); the copy's
+  blit resolves from the ring. Same values as today (end of the previous encoder), without the extra encoders and
+  fence waits. Upper bound on the gain: run 67 trace B (no sample blits) 43.2 vs 34.7 fps under trace.
+- Measurement problem: single HUD screenshots did not separate runs 66 and 67. Before the rewrite, add presents per
+  second (and timestamps per second) to the hb-barrierstat line, so an A/B compares the mean fps of a whole leg.
