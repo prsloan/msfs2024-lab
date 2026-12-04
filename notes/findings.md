@@ -1242,3 +1242,12 @@ Verdict: drop HB_MVK_EARLY_COMMIT (N=1). A larger N might balance, but GPU-side 
 Expected from run 66's trace: most of the 147 timestamp and copy encoders a frame at Medium go away, with their fence
 waits. Risk: a copy that ends the open encoder splits it, which costs an encoder boundary of its own; the counter shows
 how often. Check in the run: no `hb-tsring: 0`, timestamps mostly encoder-end, fps vs run68-framestat over the leg.
+
+## Run 68: baseline at Medium (stack run68-framestat, run59 line), KMMH downwind, 2026-12-03 20:38
+
+hb-framestat over the leg (145 s, from 30 s before the trace until the user left the flight): mean 47.4 fps, first 60 s
+52.9 fps; fps fell steadily from ~59 to ~35 over the leg as the view got heavier, so compare legs second by second, not
+only by mean. About 100 timestamp queries a frame.
+Metal trace (tools/probes/trace-run68-medium.trace, 6.3 s, 319 frames): 314 encoders a frame, of which 91.7 sample
+blits and 45.2 query-copy blits; GPU busy 69% (union). Biggest idle gaps by neighbour: render->render 600 ms,
+copy->sample-blit 305 ms, sample-blit->render 181 ms, sample-blit->copy 75 ms over the trace.
