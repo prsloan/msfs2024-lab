@@ -1142,3 +1142,17 @@ Verdict: drop HB_MVK_EARLY_COMMIT (N=1). A larger N might balance, but GPU-side 
   096320a1, 1bcb4707, b5c663b6, 6f6666d2, 9fba1c0d. Every stack now lists the XInput DLLs (older ones: stock).
 - Stack run65-xinput-async = run64-ioctlstat + these; same launch line as run 64.
 - Expect in hb-ioctlstat: 000b0195 moves from the hot thread to one other thread; fps/interval vs run 63/64.
+
+## Run 65: XInput rumble off the game thread (stack run65-xinput-async), 2026-12-03 19:14
+- Works: every IOCTL_HID_SET_OUTPUT_REPORT (000b0195) of the run came from the wine_xinput_output thread, none from
+  a game thread. While rumble was active (47 s, take-off roll and climb): 93-95 calls/s, 31-42 ms/s, max 1.5 ms
+  (one 15.8 ms), all on the worker. Rumble then stopped (none in the last ~80 s before the sample).
+- HUD on the KMMH runway 27 hold, same spot as run 64's 18:50 screenshot:
+  run 64 (sync rumble, controller rumbling): 55.2 fps, GPU 12.0 ms, interval 18.1 ms, spiky frame graph;
+  run 65 (async): 75.1 fps, GPU 13.2 ms, interval 13.3 ms, flat frame graph. One screenshot each.
+- Downwind 10 s sample (19:15:42, no rumble at that moment): hot game thread 2899692 93.7% busy (run 64: 73.1%),
+  blocked in wineserver reads in 48 samples (run 64: 233). wine_xinput_hid_update and wine_xinput_output idle.
+- Remaining wineserver time on the hot thread: AFD_POLL 00012024, 116 calls/s overall (hot thread ~97/s), 47.7 ms/s
+  in all, max 49.3 ms.
+- Reading: at the hold the frame interval now equals GPU time (13.3 vs 13.2 ms): the GPU is the limit there again,
+  not the game thread. The hot thread is still ~94% busy, so CPU headroom is small; AFD_POLL is the next CPU item.
