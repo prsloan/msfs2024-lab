@@ -1157,3 +1157,6 @@ Verdict: drop HB_MVK_EARLY_COMMIT (N=1). A larger N might balance, but GPU-side 
 - Reading: at the hold the frame interval now equals GPU time (13.3 vs 13.2 ms): the GPU is the limit there again,
   not the game thread. The hot thread is still ~94% busy, so CPU headroom is small; AFD_POLL is the next CPU item.
 - Clean exit (status 0), healthy after 909 s.
+- Late in run 65 the user tried the Medium preset: about 41 fps (user's reading, no screenshot), against about 75 on
+  Low. Back to Low for the next measurements.
+- 19:26: installed `current` (= run 65 without the counter).
