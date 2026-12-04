@@ -1251,3 +1251,21 @@ only by mean. About 100 timestamp queries a frame.
 Metal trace (tools/probes/trace-run68-medium.trace, 6.3 s, 319 frames): 314 encoders a frame, of which 91.7 sample
 blits and 45.2 query-copy blits; GPU busy 69% (union). Biggest idle gaps by neighbour: render->render 600 ms,
 copy->sample-blit 305 ms, sample-blit->render 181 ms, sample-blit->copy 75 ms over the trace.
+
+## Run 69: HB_MVK_TS_ENCODER_END=1 (MoltenVK 3f6702ec) at Medium, KMMH downwind, 2026-12-03 20:51 - ring refused
+
+`hb-tsring: 0 samples`: the ring was never made, so every timestamp kept its sample blit, and the copy path still
+ended the open encoder for each copy with a pending sample (copy-ended-encoder ~1500/s) and added a fence wait to every
+copy blit. Leg: 127 s, mean 43.1 fps (first 60 s 41.0) against run 68's 47.4 (52.9). Not a test of the design.
+
+Why, measured with a small Metal program on the M5 Pro: one `MTLCounterSampleBuffer` holds at most 32 KB (4096
+timestamps; "Invalid sample buffer length ... Expected range: 8 -> 32768"), and a process gets at most 32 of them
+(the 33rd fails with "Cannot allocate sample buffer", at any size). The ring asked for 32768 first (too big), and by
+the time it tried 4096 down to 1024 (on the first encoder of a command buffer with timestamps) the game's query pools
+held all 32: MoltenVK gives every timestamp pool its own sample buffer, and none failed (no "Could not create
+MTLCounterSampleBuffer" in the log, while other [mvk-error] lines do reach it).
+
+Fix (next build): the ring is made when the first timestamp pool is, before that pool's own buffer, at 4096 samples at
+most; with no ring the whole mode is off (no copy-side encoder ends or fence waits). `hb-tspool:` lines log each pool's
+sample buffer and how many are live, to see whether the game needs all 32 (then one pool would fall back to emulated
+timestamps, which a later build should avoid by sub-allocating pools from shared buffers).
