@@ -1128,3 +1128,4 @@ Verdict: drop HB_MVK_EARLY_COMMIT (N=1). A larger N might balance, but GPU-side 
 - Together ~100 ms of every second on the frame-limiting thread is spent waiting on wineserver for these two.
 - Next: A/B with rumble off (or the controller unplugged), then a Wine change that hands XInput output reports to a
   worker (latest value wins) so XInputSetState returns at once; then look at AFD_POLL.
+- Clean exit (status 0), healthy after 695 s.
