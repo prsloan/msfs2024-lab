@@ -1,6 +1,6 @@
 #!/bin/sh
 # net-probe.sh <label> [secs]: game network rate (nettop per-second deltas) + open connections. Local only.
-S=/private/tmp/claude-501/-Users-philsloan-Workspace-MacGameFix/38c5c23c-ea45-4394-acac-517fc01d5949/scratchpad
+S=${SCRATCH:-/tmp/msfs2024-scratch}
 pid=$(pgrep -f 'S:\\steamapps\\common\\MSFS2024\\FlightSimulator2024.exe' | head -1)
 [ -n "$pid" ] || { echo "game not running"; exit 1; }
 n=${2:-10}; out=$S/net-$1.txt

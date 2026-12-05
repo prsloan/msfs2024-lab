@@ -1,10 +1,10 @@
 #!/bin/bash
 # The Wine changes as a commit series over the touched files only, from the .pre* snapshots in eng/tree-arm64.
 set -e
-S=/private/tmp/claude-501/-Users-philsloan-Workspace-MacGameFix/38c5c23c-ea45-4394-acac-517fc01d5949/scratchpad
+S=${SCRATCH:-/tmp/msfs2024-scratch}
 T="$S/eng/tree-arm64"
-BASE=/Users/philsloan/Workspace/MacGameFix/engine/.build/tree-27.0.0.41303-ntdll-arm64
-B="/Users/philsloan/Library/Application Support/Claude/side-session-notes/local_4d8c6380-ea40-467c-b0c9-80a083c748bd/msfs2024-backup-fex-20261202"
+BASE=$HOME/Workspace/MacGameFix/engine/.build/tree-27.0.0.41303-ntdll-arm64
+B="$HOME/Library/Application Support/Claude/side-session-notes/local_4d8c6380-ea40-467c-b0c9-80a083c748bd/msfs2024-backup-fex-20261202"
 W="$S/series/wine"
 c() { git -c user.name="prsloan" -c user.email="prsloan@users.noreply.github.com" "$@"; }
 same() { cmp -s "$1" "$2" && echo "  same: ${1#$S/} = ${2#$S/}" || echo "  DIFFERENT: ${1#$S/} vs ${2#$S/}"; }

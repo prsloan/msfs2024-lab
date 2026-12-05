@@ -51,6 +51,7 @@ The launch options are part of a stack: paste the line `install` prints into Ste
 | `run71-fault-fastpath` | `run68-framestat` + ntdll Wine 0012, `HB_FAULT_FASTPATH=1`: plain write faults on read-only pages answered without the memory lock. `run71-fault-base` is the same files without the variable | Heaviest flight-load burst 21 s at 42 fps vs 35 s at 6 fps; start-up unchanged (one pair of runs) |
 | `run73-mvk-lenient` | `run71-fault-fastpath` + MoltenVK 0028-0030: three fixes from Highball `6d12171` and `HB_MVK_LENIENT_INTERFACES=1`. `run73-mvk-fixes` is the same files without the variable | 0 "float4 ... R32Uint" pipeline failures (25 before); resolution change and fullscreen toggle clean |
 | `run74-gs-fastfail` | `run73-mvk-lenient` + ntdll Wine 0013 (the `MAP_JIT` fallback never maps over foreign memory), `HB_VKD3D_GS_FASTFAIL=1`, and `MVK_CONFIG_LOG_LEVEL=2` for that run | 0 failed pipeline builds (19,167 in run 73); 38.5 fps A320 climb out of LAX; footprint 31 GB, graphics 2.4 GB |
+| `run80-tile-memory` | `current` + MoltenVK 0032 (`2^28` attachment-less pixel-layer cap) + vkd3d-proton 0012 (viewport bounding-box `renderArea`, including after pass suspension). Under test before replacing `current` | JFK night: footprint 15–16 GB (was 31–33), graphics 7.5 GB (was 22–23), 2-min 2 fps load-in stall gone (slowest 30 s: 21 fps), 44–45 fps in flight (was 36–40) |
 | `current` | `run74-gs-fastfail` with `MVK_CONFIG_LOG_LEVEL=1`. **Recommended, installed** | as run 74 |
 
 Each `stacks/*.stack` lists every managed file with the `bin/` file that goes there, the MoltenVK cache format, and
@@ -128,8 +129,7 @@ tree's files, and its commits 0001-0004 match the saved diffs of Highball's port
 
 Each patch is under the licence of the component it changes: Wine and vkd3d-proton LGPL-2.1-or-later,
 MoltenVK and SPIRV-Cross Apache-2.0, dxil-spirv MIT. The binaries in `bin/` are builds of those components and of
-Highball's FEX (MIT) and DXVK (zlib); see highball-engine's NOTICE.md. Before this repo goes anywhere public, check
-the notes for personal paths, which they contain.
+Highball's FEX (MIT) and DXVK (zlib); see highball-engine's NOTICE.md.
 
 ## Moving into MacGameFix
 

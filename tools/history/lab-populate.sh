@@ -2,8 +2,8 @@
 # Populate ~/Workspace/msfs2024-lab: binaries by checksum, patch series, notes and tools.
 set -e
 LAB=~/Workspace/msfs2024-lab
-S=/private/tmp/claude-501/-Users-philsloan-Workspace-MacGameFix/38c5c23c-ea45-4394-acac-517fc01d5949/scratchpad
-N="/Users/philsloan/Library/Application Support/Claude/side-session-notes/local_4d8c6380-ea40-467c-b0c9-80a083c748bd"
+S=${SCRATCH:-/tmp/msfs2024-scratch}
+N="$HOME/Library/Application Support/Claude/side-session-notes/local_4d8c6380-ea40-467c-b0c9-80a083c748bd"
 B="$N/msfs2024-backup-fex-20261202"
 LR="$HOME/Library/Application Support/notproton/launchers/2537590"
 RUN="$LR/runner"

@@ -1,9 +1,9 @@
 #!/bin/bash
 # Commit the MoltenVK switch steps on top of the tail-array commit, one snapshot per build.
 set -e
-S=/private/tmp/claude-501/-Users-philsloan-Workspace-MacGameFix/38c5c23c-ea45-4394-acac-517fc01d5949/scratchpad
+S=${SCRATCH:-/tmp/msfs2024-scratch}
 W="$S/series"
-B="/Users/philsloan/Library/Application Support/Claude/side-session-notes/local_4d8c6380-ea40-467c-b0c9-80a083c748bd/msfs2024-backup-fex-20261202"
+B="$HOME/Library/Application Support/Claude/side-session-notes/local_4d8c6380-ea40-467c-b0c9-80a083c748bd/msfs2024-backup-fex-20261202"
 HB=3ec95f4cf98c8955c38bbb936f2d95e524878b62
 cd "$W/MoltenVK"
 test -z "$(git status --porcelain)" || { echo "worktree not clean"; exit 1; }

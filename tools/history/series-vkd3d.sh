@@ -1,9 +1,9 @@
 #!/bin/bash
 # vkd3d-proton v3.0.1 + Highball renderers-arm64 0001-0010 (+ dxil-spirv 0001) + our 0011, as commits.
 set -e
-S=/private/tmp/claude-501/-Users-philsloan-Workspace-MacGameFix/38c5c23c-ea45-4394-acac-517fc01d5949/scratchpad
+S=${SCRATCH:-/tmp/msfs2024-scratch}
 W="$S/series"
-B="/Users/philsloan/Library/Application Support/Claude/side-session-notes/local_4d8c6380-ea40-467c-b0c9-80a083c748bd/msfs2024-backup-fex-20261202"
+B="$HOME/Library/Application Support/Claude/side-session-notes/local_4d8c6380-ea40-467c-b0c9-80a083c748bd/msfs2024-backup-fex-20261202"
 H=~/Workspace/highball-engine/renderers-arm64
 c() { git -c user.name="prsloan" -c user.email="prsloan@users.noreply.github.com" "$@"; }
 

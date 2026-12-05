@@ -1,9 +1,9 @@
 #!/bin/bash
 # Put dlls/xinput1_3/main.c into the Wine series' base commit, replay 0001-0010, and add 0011 (XInput rumble off the caller's thread).
 set -e
-S=/private/tmp/claude-501/-Users-philsloan-Workspace-MacGameFix/38c5c23c-ea45-4394-acac-517fc01d5949/scratchpad
+S=${SCRATCH:-/tmp/msfs2024-scratch}
 T="$S/eng/tree-arm64"
-BASE=/Users/philsloan/Workspace/MacGameFix/engine/.build/tree-27.0.0.41303-ntdll-arm64
+BASE=$HOME/Workspace/MacGameFix/engine/.build/tree-27.0.0.41303-ntdll-arm64
 W="$S/series/wine"
 c() { git -c user.name="prsloan" -c user.email="prsloan@users.noreply.github.com" "$@"; }
 cd "$W"
