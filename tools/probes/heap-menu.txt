@@ -1,0 +1,1432 @@
+Process:         wine [37609]
+Path:            /Users/*/Library/Application Support/notproton/*/wine.app/Contents/MacOS/wine
+Load Address:    0x172cde000
+Identifier:      wine
+Version:         11.21 (0)
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  launchd [1]
+Target Type:     live task (Roots Present)
+
+Date/Time:       2026-12-04 17:54:39.912 -0800
+Launch Time:     2026-12-04 17:50:41.480 -0800
+OS Version:      macOS 27.3 (26C5056a)
+Report Version:  7
+Analysis Tool:   /usr/bin/heap
+
+Physical footprint:         9.6G
+Physical footprint (peak):  10.7G
+Idle exit:                  untracked
+----
+
+Process 37609: 8 zones
+
+All zones: 668286 nodes malloced - Sizes: 16384KB[1] 14448KB[1] 8224KB[1] 8192KB[1] 5808KB[1] 4096KB[1] 2832KB[12] 2272KB[3] 1136KB[1] 1024KB[2] 1008KB[1] 912KB[4] 880KB[6] 864KB[2] 848KB[9] 800KB[4] 736KB[4] 720KB[2] 704KB[2] 672KB[6] 656KB[3] 624KB[4] 608KB[4] 576KB[4] 560KB[10] 528KB[7] 496KB[4] 480KB[6] 448KB[2] 432KB[9] 416KB[1] 400KB[2] 384KB[4] 368KB[6] 352KB[2] 336KB[6] 320KB[7] 304KB[1] 288KB[4] 272KB[1] 256KB[27] 240KB[21] 224KB[44] 208KB[41] 192KB[51] 176KB[81] 160KB[62] 144KB[51] 128KB[89] 112KB[120] 96KB[209] 80KB[170] 64KB[522] 48KB[678] 32KB[136] 28KB[320] 24KB[399] 20KB[623] 16KB[453] 14KB[456] 12KB[338] 10KB[619] 8KB[3932] 7KB[1154] 6KB[666] 5KB[3530] 4KB[5425] 3.5KB[1413] 3KB[368] 2.5KB[1353] 2KB[912] 1.75KB[4974] 1.5KB[3191] 1.25KB[9286] 1KB[1491] 896[7145] 768[12580] 640[14618] 512[3135] 448[675] 384[11438] 320[11547] 256[28764] 224[17709] 192[10082] 160[15565] 128[11587] 112[22990] 96[9154] 80[42908] 64[52723] 48[92160] 32[216773] 16[43377] 
+
+Found:  1490 ObjC classes  293 Swift classes  367 C++ classes  283 CFTypes
+Type names for non-objects could be derived from allocation backtraces if the process used MallocStackLogging
+
+-----------------------------------------------------------------------
+All zones: 668286 nodes (637446928 bytes)
+
+   COUNT      BYTES       AVG   CLASS_NAME                                        TYPE    BINARY
+   =====      =====       ===   ==========                                        ====    ======
+  182546  432824880    2371.0   non-object                                                
+      37   71496960  1932350.2   MVKDescriptorPool                                 C++     libMoltenVK.dylib
+    4806   19685376    4096.0   AGXG17XFamilyRenderPipeline                       ObjC    AGXMetalG17X
+   12153    9569280     787.4   AGX::HAL300::Texture                              C++     AGXMetalG17X
+    4786    8576512    1792.0   MVKGraphicsPipeline                               C++     libMoltenVK.dylib
+      28    8549248  305330.3   CFData (Bytes Storage)                            C       CoreFoundation
+   11846    7581440     640.0   AGXG17XFamilyTexture                              ObjC    AGXMetalG17X
+    5642    7221760    1280.0   MVKMTLBufferAllocationPool                        C++     libMoltenVK.dylib
+    1037    5309440    5120.0   AGX::HAL300::ComputeProgramVariant                C++     AGXMetalG17X
+   17764    4547584     256.0   MTLPipelineBufferDescriptorArrayInternal          ObjC    Metal
+  137547    4401504      32.0   MTLVertexBufferLayoutDescriptorInternal           ObjC    Metal
+     842    4311040    5120.0   AGX::HAL300::FragmentProgramVariant               C++     AGXMetalG17X
+    4441    3979136     896.0   MTLRenderPipelineDescriptorInternal               ObjC    Metal
+      73    3588096   49152.0   MTLResourceList                                   ObjC    Metal
+    7040    2703360     384.0   IOGPUMetalPooledResource                          ObjC    IOGPU
+     919    2352640    2560.0   MVKCmdPipelineBarrier<32ul>                       C++     libMoltenVK.dylib
+    2383    2135168     896.0   AGXG17XFamilyComputePipeline                      ObjC    AGXMetalG17X
+    1206    1641600    1361.2   NSConcreteData (Bytes Storage)                    C       Foundation
+    7025    1573600     224.0   MVKImageView                                      C++     libMoltenVK.dylib
+     710    1454080    2048.0   AGXG17XFamilyFragmentProgram                      ObjC    AGXMetalG17X
+     283    1448960    5120.0   AGX::HAL300::VertexProgramVariant                 C++     AGXMetalG17X
+   12109    1356208     112.0   MVKCmdPipelineBarrier<1ul>                        C++     libMoltenVK.dylib
+   18133    1275584      70.3   CFString                                          ObjC    CoreFoundation
+     977    1250560    1280.0   AGXG17XFamilyComputeProgram                       ObjC    AGXMetalG17X
+    3728    1192960     320.0   MVKShaderLibrary                                  C++     libMoltenVK.dylib
+    1829    1170560     640.0   LibraryWithData                                   C++     Metal
+    4437    1135872     256.0   MTLVertexAttributeDescriptorArrayInternal         ObjC    Metal
+    4437    1135872     256.0   MTLVertexBufferLayoutDescriptorArrayInternal      ObjC    Metal
+    6486    1135296     175.0   NSMutableDictionary (Storage)                     C       CoreFoundation
+      62    1015808   16384.0   MVKCommandPool                                    C++     libMoltenVK.dylib
+    3054     977280     320.0   MVKCmdBeginRendering<1ul>                         C++     libMoltenVK.dylib
+    1855     949760     512.0   _MTLFunctionInternal                              ObjC    Metal
+    2822     903040     320.0   MVKImage                                          C++     libMoltenVK.dylib
+   13776     661248      48.0   MVKCmdWriteTimestamp                              C++     libMoltenVK.dylib
+    3384     649728     192.0   MVKCmdPushConstants<128ul>                        C++     libMoltenVK.dylib
+    2825     632800     224.0   MVKImagePlane                                     C++     libMoltenVK.dylib
+    3872     613776     158.5   Swift.StringStorage                               Swift   libswiftCore.dylib
+   18375     588000      32.0   MTLVertexAttributeDescriptorInternal              ObjC    Metal
+    1716     579968     338.0   Class.methodCache._buckets (bucket_t)             C       libobjc.A.dylib
+    7248     579840      80.0   std::__shared_ptr_emplace<AGX::FunctionTableSet<AGXG17XFamilyUserIntersectionFunctionTable>>  C++     AGXMetalG17X
+    7248     579840      80.0   std::__shared_ptr_emplace<AGX::FunctionTableSet<AGXG17XFamilyVisibleFunctionTable>>  C++     AGXMetalG17X
+    7025     562000      80.0   MVKImageViewPlane                                 C++     libMoltenVK.dylib
+       1     540672  540672.0   GLDDeviceRec                                      C++     AppleMetalOpenGLRenderer
+    4685     524720     112.0   MVKCmdPushConstants<64ul>                         C++     libMoltenVK.dylib
+    1884     422016     224.0   URLParseInfo                                      Swift   Foundation
+    1783     399392     224.0   MVKShaderModule                                   C++     libMoltenVK.dylib
+      90     368640    4096.0   @autoreleasepool content                          C       libobjc.A.dylib
+     171     364352    2130.7   __DataStorage._bytes (malloc)                             Foundation
+    1884     361728     192.0   _NSSwiftURLComponents                             Swift   Foundation
+     197     359808    1826.4   icu::UnicodeSet (list Storage)                    C       libicucore.A.dylib
+    4441     355280      80.0   MTLRenderPipelineColorAttachmentDescriptorArrayInternal  ObjC    Metal
+     653     334336     512.0   MVKCommandBuffer                                  C++     libMoltenVK.dylib
+    4084     326720      80.0   dispatch_group_t                                  ObjC    libdispatch.dylib
+    2825     316400     112.0   MVKImageMemoryBinding                             C++     libMoltenVK.dylib
+     178     273408    1536.0   AGXG17XFamilyVertexProgram                        ObjC    AGXMetalG17X
+    2110     270080     128.0   dispatch_queue_t (serial)                         ObjC    libdispatch.dylib
+     986     252416     256.0   MVKComputePipeline                                C++     libMoltenVK.dylib
+     652     250368     384.0   MVKCmdPipelineBarrier<4ul>                        C++     libMoltenVK.dylib
+    3746     240480      64.2   dispatch_data_t                                   ObjC    libdispatch.dylib
+    3715     237760      64.0   _MTLLibrary                                       ObjC    Metal
+    3278     235520      71.8   NSURL                                             ObjC    CoreFoundation
+    4472     214656      48.0   MVKCmdDispatch                                    C++     libMoltenVK.dylib
+    6636     212352      32.0   NSMutableDictionary                               ObjC    CoreFoundation
+   12065     193040      16.0   MTLRenderPipelineColorAttachmentDescriptorInternal  ObjC    Metal
+    1440     184320     128.0   MVKCmdBufferImageCopy<1ul>                        C++     libMoltenVK.dylib
+     815     179472     220.2   NSDictionary                                      ObjC    CoreFoundation
+    1831     175776      96.0   _MTLLibrary._cacheEntry (struct MTLLibraryContainer)  C       Metal
+     324     172320     531.9   CFDictionary (Value Storage)                      C       CoreFoundation
+    2552     163328      64.0   MVKShaderLibraryCache                             C++     libMoltenVK.dylib
+    3151     151248      48.0   MVKCmdDrawIndexed                                 C++     libMoltenVK.dylib
+    1448     143648      99.2   CFData                                            ObjC    CoreFoundation
+    4437     141984      32.0   MTLVertexDescriptorInternal                       ObjC    Metal
+      38     136192    3584.0   AGX::HAL300::BackgroundObjectProgramVariant       C++     AGXMetalG17X
+     144     117056     812.9   MVKPipelineLayout                                 C++     libMoltenVK.dylib
+       7     114688   16384.0   Swift Metadata                                    C       libswiftCore.dylib
+     226     101248     448.0   AGXG17XFamilyBuffer                               ObjC    AGXMetalG17X
+       1      98304   98304.0   AGXG17XFamilyRenderContext._impl (malloc)         C       AGXMetalG17X
+    1505      96320      64.0   MVKCmdBindDescriptorSetsStatic<1ul>               C++     libMoltenVK.dylib
+     852      95424     112.0   SVGAttribute                                      C++     CoreSVG
+    1423      91072      64.0   MVKCmdBindVertexBuffers<1ul>                      C++     libMoltenVK.dylib
+    1856      89088      48.0   MVKCmdBindIndexBuffer                             C++     libMoltenVK.dylib
+     207      88544     427.7   CFDictionary (Key Storage)                        C       CoreFoundation
+    1055      88144      83.5   NSMutableArray (Storage)                          C       CoreFoundation
+     528      84480     160.0   MVKCmdCopyImage<1ul>                              C++     libMoltenVK.dylib
+    2626      84032      32.0   MVKCmdSetStencilReference                         C++     libMoltenVK.dylib
+     262      83840     320.0   MVKDeviceMemory                                   C++     libMoltenVK.dylib
+     117      83776     716.0   CFDictionary (Weak Key Storage)                   C       CoreFoundation
+    2518      83712      33.2   CFString (Storage)                                C       CoreFoundation
+    1650      82976      50.3   __NSMallocBlock__                                 ObjC    libsystem_blocks.dylib
+     359      80416     224.0   icu::UnicodeSet                                   C++     libicucore.A.dylib
+     711      68256      96.0   MVKCmdCopyBuffer<1ul>                             C++     libMoltenVK.dylib
+       3      68096   22698.7   AGXG17XFamilyResidencySet._hashTable (struct)     C       AGXMetalG17X
+    2116      67712      32.0   MVKCmdBindComputePipeline                         C++     libMoltenVK.dylib
+    1838      58816      32.0   NSUUID                                            Swift   Foundation
+    1178      56544      48.0   NSMutableArray                                    ObjC    CoreFoundation
+    1708      54656      32.0   Metaclass.data (metaclass_rw_v2_t)                C       libobjc.A.dylib
+    1687      53984      32.0   AGXG17XFamilyComputeOrFragmentOrTileProgram       ObjC    AGXMetalG17X
+      74      52400     708.1   NSData                                            ObjC    Foundation
+    1615      51680      32.0   MVKCmdBindGraphicsPipeline                        C++     libMoltenVK.dylib
+    1556      49792      32.0   NSArray                                           ObjC    CoreFoundation
+    3099      49584      16.0   MVKCmdEndRendering                                C++     libMoltenVK.dylib
+       1      49152   49152.0   GLDContextRec                                     C++     AppleMetalOpenGLRenderer
+    1556      48544      31.2   NSArray._list (id[])                              C       CoreFoundation
+    1261      40352      32.0   NSConcreteData                                    ObjC    Foundation
+    1204      38528      32.0   NSFileManager                                     ObjC    Foundation
+     114      36480     320.0   IOGPUMetalResource                                ObjC    IOGPU
+     220      35200     160.0   MVKBufferView                                     C++     libMoltenVK.dylib
+     525      33600      64.0   SVGPathCommand                                    C++     CoreSVG
+     195      31200     160.0   IOGPUMetalDeviceShmem                             ObjC    IOGPU
+     952      30464      32.0   NSNumber                                          ObjC    CoreFoundation
+     237      30336     128.0   dispatch_source_t                                 ObjC    libdispatch.dylib
+     225      29520     131.2   icu::UnicodeSet (pattern Storage)                 C       libicucore.A.dylib
+      65      29120     448.0   _NSViewLayoutAux                                  ObjC    AppKit
+     128      28672     224.0   APComponent_FromBundle_Loadable                   C++     AudioToolboxCore
+      37      28416     768.0   TTenuousComponentFont                             C++     CoreText
+     436      27904      64.0   CFDictionary                                      ObjC    CoreFoundation
+     430      27520      64.0   pthread_mutex_t                                   C       libpthread.dylib
+    1708      27328      16.0   Class.data (class_rw_v2_t)                        C       libobjc.A.dylib
+     852      27264      32.0   SVGAttribute                                      CFType  <unknown>
+     525      25200      48.0   IOGPUMetalFence                                   ObjC    IOGPU
+     391      25024      64.0   MVKCmdSetScissor<1ul>                             C++     libMoltenVK.dylib
+     391      25024      64.0   MVKCmdSetViewport<1ul>                            C++     libMoltenVK.dylib
+      32      24576     768.0   MVKTimestampQueryPool                             C++     libMoltenVK.dylib
+       2      24576   12288.0   MVKDevice                                         C++     libMoltenVK.dylib
+       1      24576   24576.0   __NSFontExtraData._glyphAdvancementCache (double[])  C       UIFoundation
+     219      24528     112.0   BSObjCValue                                       ObjC    BaseBoard
+     369      24160      65.5   NSArray                                           ObjC    CoreFoundation
+     492      23616      48.0   MTLVertexAttributeInternal                        ObjC    Metal
+      59      22656     384.0   HALObject                                         C++     CoreAudio
+    1407      22512      16.0   NSArray                                           ObjC    CoreFoundation
+     468      22048      47.1   __NSExactBlockVariable__                          ObjC    libsystem_blocks.dylib
+     134      21344     159.3   CGPath                                            CFType  CoreGraphics
+      20      20480    1024.0   CGDisplayList                                     CFType  CoreGraphics
+       1      20480   20480.0   AGXG17SDevice._impl (malloc)                      C       AGXMetalG17X
+      44      19712     448.0   AGXBuffer                                         ObjC    AGXMetalG17X
+    1204      19264      16.0   _NSFileManagerBridge                              Swift   Foundation
+      43      19264     448.0   MVKCmdBeginRendering<2ul>                         C++     libMoltenVK.dylib
+     240      19200      80.0   SVGAttributeMap                                   C++     CoreSVG
+      30      19200     640.0   TBaseFont                                         C++     CoreText
+     122      19072     156.3   icu::UVector (Storage)                            C       libicucore.A.dylib
+      99      19008     192.0   AGXG17XFamilyHeap                                 ObjC    AGXMetalG17X
+     292      18688      64.0   OS_os_log                                         ObjC    libsystem_trace.dylib
+      48      18432     384.0   SVGShapeNode                                      C++     CoreSVG
+       3      18432    6144.0   MVKPhysicalDevice                                 C++     libMoltenVK.dylib
+     382      18336      48.0   Class.data.extended (class_rw_ext_t)              C       libobjc.A.dylib
+     225      18000      80.0   _CharacterSet                                     Swift   Foundation
+       5      17920    3584.0   AGX::HAL300::BlitVertexFastClearProgramVariant    C++     AGXMetalG17X
+     277      16992      61.3   Class.data.methods.lists (method_list_t)          C       libobjc.A.dylib
+      11      16896    1536.0   HALC_ProxyIOContext                               C++     CoreAudio
+     525      16800      32.0   IOGPUMTLFence                                     ObjC    IOGPU
+     525      16800      32.0   SVGPathCommand                                    CFType  <unknown>
+       1      16384   16384.0   WineOpenGLContext._CGLContext (struct _CGLContextObject)  C       winemac.so
+     200      16000      80.0   NSAutoresizingMaskLayoutConstraint                ObjC    CoreAutoLayout
+      19      15616     821.9   AGX::EndOfTileProgramKey                          C++     AGXMetalG17X
+      15      15360    1024.0   Task stack                                        Swift   libswift_Concurrency.dylib
+      71      15312     215.7   Class.data.methods (method_array_t)               C       libobjc.A.dylib
+      47      15040     320.0   Gestures.GestureNode<()>                          Swift   Gestures
+     232      14848      64.0   MVKCmdCopyQueryPoolResults                        C++     libMoltenVK.dylib
+     162      14512      89.6   CFSet (Value Storage)                             C       CoreFoundation
+      91      14288     157.0   NSSet                                             ObjC    CoreFoundation
+      48      14208     296.0   MVKDescriptorSetLayout                            C++     libMoltenVK.dylib
+      37      14208     384.0   HALProcess                                        C++     CoreAudio
+      87      13920     160.0   MVKBuffer                                         C++     libMoltenVK.dylib
+     172      13760      80.0   __DataStorage                                     Swift   Foundation
+      43      13760     320.0   NSCache._cache (struct cache_s)                   C       CoreFoundation
+      26      13312     512.0   CABackingStore                                    CFType  QuartzCore
+      13      13312    1024.0   _CUIInternalLinkRendition                         ObjC    CoreUI
+      41      13120     320.0   xpc_connection_t                                  ObjC    libxpc.dylib
+      20      12800     640.0   NSMenuBarItemView                                 ObjC    AppKit
+      77      12320     160.0   NSMenuItem                                        ObjC    AppKit
+       4      12288    3072.0   CFRunLoop                                         CFType  CoreFoundation
+      13      11648     896.0   AGXG17XFamilyCommandBuffer                        ObjC    AGXMetalG17X
+       9      11520    1280.0   AGX::VertexProgramKey                             C++     AGXMetalG17X
+     178      11392      64.0   NSAccessibilityAttributeAccessorInfo              ObjC    AppKit
+       8      11296    1412.0   NSConcreteMutableData (Bytes Storage)             C       Foundation
+      88      11264     128.0   NSMapTable                                        ObjC    Foundation
+      11      11264    1024.0   NSWindowAuxiliary                                 ObjC    AppKit
+       7      10752    1536.0   AGX::FragmentProgramKey                           C++     AGXMetalG17X
+       3      10752    3584.0   MVKInstance                                       C++     libMoltenVK.dylib
+      14      10736     766.9   NSArray (Storage)                                 C       CoreFoundation
+     132      10560      80.0   Class.data.readonly (class_ro_t)                  C       libobjc.A.dylib
+       8      10240    1280.0   FPMTLMetricsMetricsBundleInternal                 ObjC    FramePacing
+      45      10080     224.0   dispatch_workloop_t                               ObjC    libdispatch.dylib
+      13       9984     768.0   vImageConverterRef                                CFType  libCGInterfaces.dylib
+      35       9952     284.3   NSHashTable (Weak Object Storage)                 C       Foundation
+      22       9856     448.0   NSWindowResizePanGestureRecognizer                ObjC    AppKit
+      30       9600     320.0   CGImage                                           CFType  CoreGraphics
+      30       9600     320.0   NSExtraMIData                                     ObjC    AppKit
+       9       9216    1024.0   AGXG17XFamilyCommandBuffer._storage (struct IOGPUMetalCommandBufferStorage)  C       AGXMetalG17X
+      41       9184     224.0   CFBundle                                          CFType  CoreFoundation
+      47       9024     192.0   Swift._SetStorage<Gestures.RelationDefinition>    Swift   libswiftCore.dylib
+      20       8960     448.0   CTRun                                             CFType  CoreText
+      14       8960     640.0   TSplicedFont                                      C++     CoreText
+      78       8736     112.0   NSKeyValueSlowMutableCollectionGetter             ObjC    Foundation
+     113       8720      77.2   CFArray                                           ObjC    CoreFoundation
+      20       8640     432.0   _CTNativeGlyphStorage                             ObjC    CoreText
+     178       8544      48.0   CFSet                                             ObjC    CoreFoundation
+     266       8512      32.0   MVKCmdDraw                                        C++     libMoltenVK.dylib
+      53       8480     160.0   CFPrefsPlistSource                                ObjC    CoreFoundation
+      13       8320     640.0   AGXG17XFamilyCommandBuffer._impl (malloc)         C       AGXMetalG17X
+       9       8064     896.0   MVKCmdBeginRendering<8ul>                         C++     libMoltenVK.dylib
+     245       7840      32.0   MVKCmdResetQueryPool                              C++     libMoltenVK.dylib
+     240       7680      32.0   SVGAttributeMap                                   CFType  <unknown>
+      48       7680     160.0   SVGPath                                           C++     CoreSVG
+      48       7680     160.0   dispatch_mach_t                                   ObjC    libdispatch.dylib
+      20       7680     384.0   NSViewBackingLayerContents                        Swift   AppKit
+      12       7680     640.0   TFPFont                                           C++     libFontParser.dylib
+       6       7680    1280.0   AGXG17XFamilyCommandQueue                         ObjC    AGXMetalG17X
+       6       7680    1280.0   HUDUserClientMetric                               ObjC    libMTLHud.dylib
+      68       7616     112.0   CUIRenditionKey                                   ObjC    CoreUI
+      68       7616     112.0   HALB_Mutex                                        C++     CoreAudio
+     235       7520      32.0   NSKeyBindingAtom                                  ObjC    AppKit
+      11       7424     674.9   AGX::BackgroundObjectProgramKey                   C++     AGXMetalG17X
+       1       7168    7168.0   AGXG17XFamilyBinaryArchive._airntBinaryList (struct)  C       AGXMetalG17X
+       1       7168    7168.0   AGXG17XFamilyBinaryArchive._executableFileIndex (struct)  C       AGXMetalG17X
+       1       7168    7168.0   AGXG17XFamilyRenderContext._framebuffer (malloc)  C       AGXMetalG17X
+       1       7168    7168.0   HUDMTLLayerTracking                               ObjC    libMTLHud.dylib
+     176       7152      40.6   NSConcreteValue                                   ObjC    Foundation
+      54       6912     128.0   SVGPaint                                          C++     CoreSVG
+      18       6912     384.0   _CUIThemeVectorGlyphRendition                     ObjC    CoreUI
+      96       6144      64.0   NSLayoutDimension                                 ObjC    CoreAutoLayout
+      32       6144     192.0   MTLRenderPassColorAttachmentDescriptorInternal    ObjC    Metal
+       1       6144    6144.0   _MTLDeviceFeatureQueries                          ObjC    Metal
+     188       6016      32.0   NSMethodSignature                                 ObjC    CoreFoundation
+     188       6016      32.0   NSMethodSignature._frameDescriptor (struct NSMethodFrameDescriptor)  C       CoreFoundation
+     186       5952      32.0   NSKeyValueDependency                              ObjC    AppKit
+      37       5920     160.0   Swift._ContiguousArrayStorage<Swift.Optional<Foundation._CharacterSet>>  Swift   libswiftCore.dylib
+     122       5856      48.0   icu::UVector                                      C++     libicucore.A.dylib
+     120       5760      48.0   HALC_ProxyObject                                  C++     CoreAudio
+      18       5760     320.0   SVGRootNode                                       C++     CoreSVG
+       9       5760     640.0   NSCTFont                                          ObjC    UIFoundation
+      83       5584      67.3   xpc_dictionary_t (Storage)                        C       libxpc.dylib
+     174       5568      32.0   NSDictionary                                      ObjC    CoreFoundation
+      88       5568      63.3   Class (objc_class)                                C       libobjc.A.dylib
+      28       5376     192.0   MVKSampler                                        C++     libMoltenVK.dylib
+       7       5376     768.0   WineContentView                                   ObjC    winemac.so
+       6       5376     896.0   WineWindow                                        ObjC    winemac.so
+      83       5312      64.0   NSKeyValueDependencyInfo                          ObjC    AppKit
+      41       5248     128.0   Swift._DictionaryStorage<Gestures.GestureTraitID, Gestures.GestureTrait>  Swift   libswiftCore.dylib
+      65       5200      80.0   dispatch_semaphore_t                              ObjC    libdispatch.dylib
+      27       5184     192.0   AGXG17XFamilySampler                              ObjC    AGXMetalG17X
+      32       5120     160.0   CFPrefsManagedSource                              ObjC    CoreFoundation
+      20       5120     256.0   CG::DisplayListEntryGlyphs                        C++     CoreGraphics
+      20       5120     256.0   CTLine                                            CFType  CoreText
+       8       5120     640.0   MVKQueueFullCommandBufferSubmission<16ul>         C++     libMoltenVK.dylib
+       1       5120    5120.0   MVKRenderSubpass                                  C++     libMoltenVK.dylib
+       1       5120    5120.0   Swift._DictionaryStorage<Swift.String, Swift.String>  Swift   libswiftCore.dylib
+      45       5040     112.0   IOGPUMetalResourcePool                            ObjC    IOGPU
+      45       5040     112.0   IOGPUMetalResourcePool._resourceArgs (struct IOGPUNewResourceArgs)  C       IOGPU
+      13       4992     384.0   HALStream                                         C++     CoreAudio
+      11       4928     448.0   HALDevice                                         C++     CoreAudio
+      30       4800     160.0   CFPrefsSuiteSearchListSource                      ObjC    CoreFoundation
+      77       4736      61.5   NSMapTable (Key Storage)                          C       Foundation
+      59       4720      80.0   NSPointerArray                                    ObjC    Foundation
+      21       4704     224.0   CFRunLoopMode                                     CFType  CoreFoundation
+      58       4640      80.0   FigRegistryItem                                   CFType  CoreMedia
+      29       4640     160.0   IIOReader_RawCamera                               C++     ImageIO
+       6       4608     768.0   _LocaleICU                                        Swift   Foundation
+      20       4480     224.0   NSViewBackingLayerContents.ContentLayer           Swift   AppKit
+      20       4480     224.0   Swift._DictionaryStorage<AppKit.DisplayList, CoreGraphics.Region>  Swift   libswiftCore.dylib
+       7       4480     640.0   CUICommonAssetStorage                             ObjC    CoreUI
+       5       4480     896.0   icu::BMPSet                                       C++     libicucore.A.dylib
+      25       4384     175.4   CGImageProvider                                   CFType  CoreGraphics
+      19       4256     224.0   NSRecursiveLock                                   ObjC    Foundation
+     132       4224      32.0   CGDisplayMode                                     CFType  SkyLight
+      44       4224      96.0   ColorSyncTRC                                      CFType  ColorSync
+      22       4224     192.0   CFRunLoopSource                                   CFType  CoreFoundation
+      11       4224     384.0   HALC_ShellDevice                                  C++     CoreAudio
+      11       4224     384.0   NSStoplightZoomInteraction.NSStoplightPressGestureRecognizer  Swift   AppKit
+      52       4160      80.0   NSHashTable                                       ObjC    Foundation
+      26       4160     160.0   ColorSyncTransformIterator                        CFType  ColorSync
+     128       4096      32.0   std::__shared_ptr_pointer<APComponent_FromBundle_Loadable*, std::shared_ptr<APComponent_FromBundle_Loadable>::__shared_ptr_default_delete<APComponent_FromBundle_Loadable, APComponent_FromBundle_Loadable>>  C++     AudioToolboxCore
+      21       4032     192.0   CA::Render::Image                                 C++     QuartzCore
+      18       4032     224.0   SVGNode                                           C++     CoreSVG
+       9       4032     448.0   _CUIThemePixelRendition                           ObjC    CoreUI
+      63       3872      61.5   NSMapTable (Value Storage)                        C       Foundation
+      14       3840     274.3   ColorSyncProfile                                  CFType  ColorSync
+      12       3840     320.0   CGDataProvider                                    CFType  CoreGraphics
+       6       3840     640.0   MVKCmdBeginRendering<4ul>                         C++     libMoltenVK.dylib
+       6       3840     640.0   NSNextStepFrame                                   ObjC    AppKit
+       5       3840     768.0   CA::Display::IOMFBDisplay                         C++     QuartzCore
+     119       3808      32.0   MVKCmdSetPrimitiveTopology                        C++     libMoltenVK.dylib
+     119       3808      32.0   _NSSwiftCharacterSet                              Swift   Foundation
+      47       3760      80.0   NSKeyValueMethodGetter                            ObjC    Foundation
+      17       3616     212.7   NSHashTable (Object Storage)                      C       Foundation
+      34       3584     105.4   CGColor                                           CFType  CoreGraphics
+      32       3584     112.0   MVKCmdPushDescriptorSet                           C++     libMoltenVK.dylib
+       1       3584    3584.0   AGX::HAL300::BlitComputeProgramVariant            C++     AGXMetalG17X
+       1       3584    3584.0   AGX::HAL300::ClearVisibilityVertexProgramVariant  C++     AGXMetalG17X
+       1       3584    3584.0   AGX::HAL300::DummyFeedbackFragmentProgramVariant  C++     AGXMetalG17X
+       1       3584    3584.0   AGX::HAL300::PassthroughVertexProgramVariant      C++     AGXMetalG17X
+       1       3584    3584.0   MVKLayerManager                                   C++     libMoltenVK.dylib
+      55       3520      64.0   _NSAutoresizingMaskXAxisAnchor                    ObjC    CoreAutoLayout
+     109       3488      32.0   __NSObserver                                      ObjC    Foundation
+      54       3456      64.0   _NSAutoresizingMaskYAxisAnchor                    ObjC    CoreAutoLayout
+      18       3456     192.0   Swift._DictionaryStorage<Gestures.GestureTrait.AttributeKey, Gestures.GestureTrait.AttributeValue>  Swift   libswiftCore.dylib
+       9       3456     384.0   std::__shared_ptr_emplace<AMCP::Utility::Dispatch_Queue>  C++     CoreAudio
+      13       3328     256.0   CGCMSConverter                                    CFType  CoreGraphics
+      51       3264      64.0   BSObjCMethod                                      ObjC    BaseBoard
+      41       3248      79.2   CUINamedRenditionInfo._bitmap (malloc)            C       CoreUI
+      20       3200     160.0   std::__shared_ptr_emplace<CG::DisplayListShape>   C++     CoreGraphics
+       5       3200     640.0   NSView                                            ObjC    AppKit
+      66       3168      48.0   NSKeyValueObservance                              ObjC    Foundation
+       7       3136     448.0   CAContext._impl (malloc)                          C       QuartzCore
+       7       3136     448.0   CUICommonAssetStorage._header (struct _carheader)  C       CoreUI
+      96       3072      32.0   Security::TypedMetaAttribute<Security::StringValue>  C++     Security
+      32       3072      96.0   MVKCmdClearSingleAttachment<1ul>                  C++     libMoltenVK.dylib
+       6       3072     512.0   NSOperationQueue                                  ObjC    Foundation
+       4       3072     768.0   _CTNativeGlyphStorage._advanceWidths (double[])   C       CoreText
+       1       3072    3072.0   AGXG17SDevice                                     ObjC    AGXMetalG17X
+       1       3072    3072.0   AGXG17SDevice._buffer_suballocator (struct IOGPUMetalSuballocator)  C       AGXMetalG17X
+       1       3072    3072.0   MVKSwapchain                                      C++     libMoltenVK.dylib
+      52       3040      58.5   NSMutableSet (Storage)                            C       CoreFoundation
+      47       3008      64.0   Gestures.GestureNodeShim<()>                      Swift   Gestures
+      47       3008      64.0   Swift._ContiguousArrayStorage<Gestures.GestureNodeMatcher>  Swift   libswiftCore.dylib
+      61       2928      48.0   NSViewBackingLayer                                ObjC    AppKit
+      61       2928      48.0   _NSTrackingAreaAKViewHelper                       ObjC    AppKit
+      30       2880      96.0   NSKeyValueMethodSetter                            ObjC    Foundation
+       9       2880     320.0   __NSAppKitThreadSpecificData                      ObjC    AppKit
+      58       2784      48.0   CALayerArray                                      ObjC    QuartzCore
+      84       2688      32.0   SVGNode                                           CFType  <unknown>
+      21       2688     128.0   OS_dispatch_queue_runloop                         ObjC    libdispatch.dylib
+       7       2688     384.0   CUICommonAssetStorage._bitmapKeydb (malloc)       C       CoreUI
+       7       2688     384.0   CUICommonAssetStorage._facetKeysdb (malloc)       C       CoreUI
+       7       2688     384.0   CUICommonAssetStorage._imagedb (malloc)           C       CoreUI
+       6       2688     448.0   NSCGSWindow                                       ObjC    AppKit
+      20       2560     128.0   CG::DisplayListEntryStateDrawing                  C++     CoreGraphics
+      16       2560     160.0   MVKFence                                          C++     libMoltenVK.dylib
+      10       2560     256.0   TTrueTypeDataForkFont                             C++     libFontParser.dylib
+       8       2560     320.0   _NSMenuImpl                                       ObjC    AppKit
+       4       2560     640.0   NSMenuBarReplicantWindow                          ObjC    AppKit
+       4       2560     640.0   NSMenuBarReplicantWindowFrame                     ObjC    AppKit
+       4       2560     640.0   PNGReadPlugin                                     C++     ImageIO
+       4       2560     640.0   _NSMenuBarBackingView                             ObjC    AppKit
+       1       2560    2560.0   CUIThemeDataEffectPreset                          ObjC    CoreUI
+       1       2560    2560.0   TKeyLookUpCache<256u>                             C++     libFontParser.dylib
+       1       2560    2560.0   _LSDatabase                                       ObjC    LaunchServices
+      42       2544      60.6   NSDictionary (Storage)                            C       CoreFoundation
+      13       2496     192.0   CUIRenditionMetrics                               ObjC    CoreUI
+      22       2464     112.0   _CUIThemeFacetCacheKey                            ObjC    CoreUI
+      75       2400      32.0   NSMutableSet                                      ObjC    CoreFoundation
+      15       2400     160.0   CFPrefsSearchListSource                           ObjC    CoreFoundation
+      15       2400     160.0   ColorSyncTransform                                CFType  ColorSync
+      37       2368      64.0   HALC_ShellProcess                                 C++     CoreAudio
+      49       2352      48.0   MVKCmdFillBuffer                                  C++     libMoltenVK.dylib
+      56       2304      41.1   Closure context                                   Swift   <unknown>
+       6       2304     384.0   NSClickGestureRecognizer                          ObjC    AppKit
+      13       2288     176.0   NSPathStore2                                      ObjC    Foundation
+      47       2256      48.0   Swift._ContiguousArrayStorage<Swift.Set<Gestures.RelationDefinition>>  Swift   libswiftCore.dylib
+       7       2240     320.0   CGSWindow                                         CFType  SkyLight
+       7       2240     320.0   NSKVONotifying__WMWindow                          ObjC    WindowManagement
+       5       2240     448.0   NSControlGestureRecognizer                        ObjC    AppKit
+      28       2224      79.4   NSMutableRLEArray.theList (struct _NSRefCountedRunArray)  C       Foundation
+      46       2208      48.0   NSKeyValueUnnestedProperty                        ObjC    Foundation
+      23       2208      96.0   MTLBinaryEntry                                    ObjC    Metal
+      68       2176      32.0   MVKCmdSetStencilWriteMask                         C++     libMoltenVK.dylib
+      68       2176      32.0   std::__shared_ptr_pointer<HALB_CommandGate*, std::shared_ptr<HALB_CommandGate>::__shared_ptr_default_delete<HALB_CommandGate, HALB_CommandGate>>  C++     CoreAudio
+      25       2176      87.0   NSMapTable (Weak Value Storage)                   C       Foundation
+       3       2176     725.3   icu::UnicodeSet (buffer Storage)                  C       libicucore.A.dylib
+      22       2112      96.0   ColorSyncMatrix                                   CFType  ColorSync
+      11       2112     192.0   GLDTextureRec                                     C++     AppleMetalOpenGLRenderer
+      65       2080      32.0   NSTaggedPointerStringCStringContainer             ObjC    CoreFoundation
+      13       2080     160.0   NSXPCConnection                                   ObjC    Foundation
+      43       2064      48.0   NSCache                                           ObjC    CoreFoundation
+       4       2048     512.0   IIOImageRead                                      C++     ImageIO
+       1       2048    2048.0   Swift._DictionaryStorage<GenerativeModels.AvailabilityCacheKey, GenerativeModels.GenerativeModelsAvailability>  Swift   libswiftCore.dylib
+      61       1952      32.0   Security::TypedMetaAttribute<Security::UInt32Value>  C++     Security
+       5       1920     384.0   CUICommonAssetStorage._colordb (malloc)           C       CoreUI
+       3       1920     640.0   MVKPresentableSwapchainImage                      C++     libMoltenVK.dylib
+       3       1920     640.0   NSKVONotifying_NSWidgetView                       ObjC    AppKit
+     117       1872      16.0   NSSet                                             ObjC    CoreFoundation
+      29       1856      64.0   CFBag                                             CFType  CoreFoundation
+      23       1840      80.0   MTLBinaryKey._id (malloc)                         C       Metal
+      47       1824      38.8   NSPointerArray (Object Storage)                   C       Foundation
+      28       1792      64.0   CA::Render::Shmem                                 C++     QuartzCore
+      16       1792     112.0   CGColorSpace                                      CFType  CoreGraphics
+       8       1792     224.0   CFAllocator                                       CFType  CoreFoundation
+       7       1792     256.0   CUINamedVectorGlyph                               ObjC    CoreUI
+       7       1792     256.0   WMWindowPropertySnapshot                          ObjC    WindowManagement
+       2       1792     896.0   icu::CollationSettings                            C++     libicucore.A.dylib
+       1       1792    1792.0   HUDGPUTimeline                                    ObjC    libMTLHud.dylib
+       1       1792    1792.0   Swift._DictionaryStorage<Swift.String, Swift.Int>  Swift   libswiftCore.dylib
+      11       1760     160.0   MVKTimelineSemaphoreMTLEvent                      C++     libMoltenVK.dylib
+      11       1760     160.0   NSViewHierarchyLock                               ObjC    AppKit
+      11       1760     160.0   _NSTrackingAreaAKManager                          ObjC    AppKit
+      54       1728      32.0   SVGPaint                                          CFType  <unknown>
+      21       1680      80.0   NSKeyValueSlowSetter                              ObjC    Foundation
+      21       1680      80.0   _IOGPUMetalMTLEvent                               ObjC    IOGPU
+      13       1664     128.0   NSMachPort                                        ObjC    CoreFoundation
+      17       1632      96.0   NSLock                                            ObjC    Foundation
+      20       1600      80.0   std::__shared_ptr_emplace<TCharStreamCFAttrString>  C++     CoreText
+      10       1600     160.0   NSImage                                           ObjC    AppKit
+      10       1600     160.0   _CFPasteboardEntry                                ObjC    CoreFoundation
+       5       1600     320.0   CGSEventAppendix                                  CFType  CoreGraphics
+       5       1600     320.0   caulk::concurrent::(anonymous namespace)::dispatch_impl  C++     caulk
+      48       1536      32.0   MVKCmdSetDepthWriteEnable                         C++     libMoltenVK.dylib
+      48       1536      32.0   SVGPath                                           CFType  <unknown>
+      32       1536      48.0   AGXMTLCounterSampleBuffer                         ObjC    AGXMetalG17X
+      24       1536      64.0   NSXPCInterface                                    ObjC    Foundation
+       8       1536     192.0   _NSThreadData                                     ObjC    Foundation
+       4       1536     384.0   IIOImagePlus                                      C++     ImageIO
+       1       1536    1536.0   llvm::DenseMap<TypeNameCacheKey, std::pair<const char *, size_t>>  C++     libswiftCore.dylib
+      46       1472      32.0   _NS1DVelocityFilter                               ObjC    AppKit
+      46       1472      32.0   _NS1DVelocityFilterIvars                          ObjC    AppKit
+      13       1456     112.0   CGCMSConverterColorCache                          CFType  CoreGraphics
+      18       1440      80.0   SVGDocument                                       C++     CoreSVG
+       9       1440     160.0   CFRunLoopObserver                                 CFType  CoreFoundation
+      44       1408      32.0   NSDictionary                                      ObjC    CoreFoundation
+      44       1408      32.0   NSDisplayCycleObserver                            ObjC    AppKit
+      22       1408      64.0   NSRegion                                          Swift   AppKit
+      12       1408     117.3   NSPointerArray (Weak Object Storage)              C       Foundation
+      42       1344      32.0   NSKeyValueDependencyContext                       ObjC    AppKit
+      12       1344     112.0   CUIRenditionSliceInformation                      ObjC    CoreUI
+       7       1344     192.0   CFPasteboard                                      CFType  CoreFoundation
+       7       1344     192.0   CFXNotificationRegistrar                          CFType  CoreFoundation
+       7       1344     192.0   NSSymbolImageRep                                  ObjC    AppKit
+       6       1344     224.0   NSCGSWindow._deviceID (malloc)                    C       AppKit
+       3       1344     448.0   CA::Render::Surface                               C++     QuartzCore
+       3       1344     448.0   IOSurface._impl (malloc)                          C       IOSurface
+      41       1312      32.0   CUINamedRenditionInfo                             ObjC    CoreUI
+      11       1312     119.3   NSMapTable (Weak Key Storage)                     C       Foundation
+      40       1280      32.0   NSKeyValueObservationInfo                         ObjC    Foundation
+      20       1280      64.0   CG::DisplayListResourceClip                       C++     CoreGraphics
+      16       1280      80.0   AGXG17XFamilyDepthStencilState                    ObjC    AGXMetalG17X
+      10       1280     128.0   CGFont                                            CFType  CoreGraphics
+      10       1280     128.0   dispatch_queue_t (concurrent)                     ObjC    libdispatch.dylib
+       8       1280     160.0   FPMTLMetricsMTLLayerDrawableStateObj              ObjC    FramePacing
+       8       1280     160.0   MVKQueueFamily                                    C++     libMoltenVK.dylib
+       8       1280     160.0   __NSFontExtraData                                 ObjC    UIFoundation
+       4       1280     320.0   CGImageMetadata                                   CFType  ImageIO
+       4       1280     320.0   IIOImageProviderInfo                              C++     ImageIO
+       4       1280     320.0   Resampler2                                        C++     AudioToolboxCore
+       2       1280     640.0   LibraryWithFile                                   C++     Metal
+       2       1280     640.0   NSSeparatorToolbarItemView                        ObjC    AppKit
+       1       1280    1280.0   HUDMTLLayerOverlay                                ObjC    libMTLHud.dylib
+       1       1280    1280.0   MVKAttachmentDescription                          C++     libMoltenVK.dylib
+       1       1280    1280.0   NSKVONotifying_NSThemeFrame                       ObjC    AppKit
+       1       1280    1280.0   Security::AppleDatabaseManager                    C++     Security
+       1       1280    1280.0   Swift._ContiguousArrayStorage<ModelCatalog.UseCaseIdentifier.Metadata.Enablement.Criteria>  Swift   libswiftCore.dylib
+       1       1280    1280.0   Swift._ContiguousArrayStorage<Swift.Int64>        Swift   libswiftCore.dylib
+      13       1248      96.0   xpc_dictionary_t                                  ObjC    libxpc.dylib
+      19       1216      64.0   HALC_ShellObject                                  C++     CoreAudio
+      19       1216      64.0   MVKSemaphoreMTLEvent                              C++     libMoltenVK.dylib
+       3       1216     405.3   Swift._DictionaryStorage<Swift.String, Any>       Swift   libswiftCore.dylib
+       2       1216     608.0   AGX::BlitVertexFastClearProgramKey                C++     AGXMetalG17X
+       9       1152     128.0   CSIHelper                                         ObjC    CoreUI
+       6       1152     192.0   BSXPCServiceConnection                            ObjC    BoardServices
+       6       1152     192.0   BSXPCServiceConnectionEventHandler                ObjC    BoardServices
+       6       1152     192.0   NSDragDestination                                 ObjC    AppKit
+       3       1152     384.0   GestureNodeCoordinator                            Swift   Gestures
+       3       1152     384.0   NetworkAgent.NetworkAgentBackingClass.data._position (malloc)          Network
+      22       1056      48.0   FPDurationStatistics                              ObjC    FramePacing
+      11       1056      96.0   GLDSamplerRec                                     C++     AppleMetalOpenGLRenderer
+      13       1040      80.0   NSKeyValueUndefinedSetter                         ObjC    Foundation
+      13       1040      80.0   _NSXPCConnectionExportedObjectTable               ObjC    Foundation
+      16       1024      64.0   NSKeyValueDependencyInfo._classInfo (struct NSDPClassInfo)  C       AppKit
+       4       1024     256.0   MTLRenderPassDescriptorInternal                   ObjC    Metal
+       2       1024     512.0   Swift._SetStorage<GenerativeModels.GenerativeModelsAvailability.Availability.UnavailableInfo.UnavailableReason>  Swift   libswiftCore.dylib
+       1       1024    1024.0   AGX::BlitComputeProgramKey                        C++     AGXMetalG17X
+       1       1024    1024.0   AGX::BlitFragmentProgramKey                       C++     AGXMetalG17X
+       1       1024    1024.0   AGXG17XFamilyBinaryArchive                        ObjC    AGXMetalG17X
+       1       1024    1024.0   std::__shared_ptr_emplace<AQ::API::BufferAllocator>  C++     AudioToolbox
+      20        960      48.0   CG::DisplayListResourceColor                      C++     CoreGraphics
+      12        960      80.0   CA::Render::Filter                                C++     QuartzCore
+      12        960      80.0   NSBundle                                          ObjC    Foundation
+       6        960     160.0   std::__shared_ptr_emplace<AGX::HAL300::Sampler>   C++     AGXMetalG17X
+       3        960     320.0   CGContextDelegate                                 CFType  CoreGraphics
+       3        960     320.0   Security::CssmClient::ModuleImpl                  C++     Security
+      19        912      48.0   NSKeyValueContainerClass                          ObjC    Foundation
+      14        896      64.0   CUINamedLookup                                    ObjC    CoreUI
+      14        896      64.0   _WMWindowConstraints                              ObjC    WindowManagement
+       1        896     896.0   NSTextField                                       ObjC    AppKit
+       1        896     896.0   std::__shared_ptr_emplace<avas::client::KVOManager>  C++     AudioSession
+      55        880      16.0   NSMutableArray.cow (struct __cow_state_t)         C       CoreFoundation
+      11        880      80.0   CUIThemeFacet                                     ObjC    CoreUI
+      11        880      80.0   MTLSamplerDescriptorInternal                      ObjC    Metal
+      11        880      80.0   NSWindowTitleController                           ObjC    AppKit
+      11        880      80.0   _NSBPlistMappedData                               ObjC    Foundation
+       9        864      96.0   NSKeyValueIvarMutableCollectionGetter             ObjC    Foundation
+      15        848      56.5   NSMethodSignature._typeString (char[])            C       CoreFoundation
+      26        832      32.0   _NSXPCConnectionClassCache                        ObjC    Foundation
+      13        832      64.0   CALayerArray._ivars (struct)                      C       QuartzCore
+      17        816      48.0   CFError                                           ObjC    CoreFoundation
+      10        800      80.0   NSTrackingArea                                    ObjC    AppKit
+       5        800     160.0   LSNotificationReceiverRef                         CFType  LaunchServices
+       7        784     112.0   CGCMSConverter                                    CFType  CoreGraphics
+       7        784     112.0   CGColorTransform                                  CFType  CoreGraphics
+      24        768      32.0   NSConcreteAttributedString                        ObjC    Foundation
+      16        768      48.0   MTLAttributeInternal                              ObjC    Metal
+       6        768     128.0   NSCGSCAWindowBackingStore                         ObjC    AppKit
+       4        768     192.0   MTLRenderPassDepthAttachmentDescriptorInternal    ObjC    Metal
+       4        768     192.0   NSTimer                                           ObjC    CoreFoundation
+       4        768     192.0   TTrueTypeScaler                                   C++     libFontParser.dylib
+       3        768     256.0   AGXG17XFamilyResidencySet                         ObjC    AGXMetalG17X
+       3        768     256.0   NSTextFieldCell                                   ObjC    AppKit
+       2        768     384.0   CUICommonAssetStorage._appearancedb (malloc)      C       CoreUI
+       2        768     384.0   CUICommonAssetStorage._localizationdb (malloc)    C       CoreUI
+       2        768     384.0   NSPressGestureRecognizer                          ObjC    AppKit
+       1        768     768.0   AGX::BlitFastClearProgramKey                      C++     AGXMetalG17X
+       1        768     768.0   AGX::BlitSparseProgramKey                         C++     AGXMetalG17X
+       1        768     768.0   AGX::BlitVertexProgramKey                         C++     AGXMetalG17X
+       1        768     768.0   AGX::ComputeControlFlowPredicateProgramKey        C++     AGXMetalG17X
+       1        768     768.0   AGX::PassthroughObjectProgramKey                  C++     AGXMetalG17X
+       1        768     768.0   AGX::TessellationObjectProgramKey                 C++     AGXMetalG17X
+       1        768     768.0   AGX::TileDispatchVertexProgramKey                 C++     AGXMetalG17X
+       1        768     768.0   CA::Display::LocalDisplay                         C++     QuartzCore
+       1        768     768.0   CA::Render::ImageQueue                            C++     QuartzCore
+       1        768     768.0   GLDShareGroupRec                                  C++     AppleMetalOpenGLRenderer
+       1        768     768.0   HALC_ShellPlugIn                                  C++     CoreAudio
+       1        768     768.0   NSKVONotifying_NSRemoteView                       ObjC    ViewBridge
+       1        768     768.0   NSRemoteViewMarshal                               ObjC    ViewBridge
+       1        768     768.0   NSTextFieldSimpleLabel                            Swift   AppKit
+       1        768     768.0   NSTitlebarContainerView                           ObjC    AppKit
+       1        768     768.0   Security::AppleDatabase                           C++     Security
+       1        768     768.0   _NSThemeCloseWidget                               ObjC    AppKit
+       1        768     768.0   _NSThemeWidget                                    ObjC    AppKit
+       1        768     768.0   _NSThemeZoomWidget                                ObjC    AppKit
+      47        752      16.0   Swift unowned reference storage                   C       libswiftCore.dylib
+      23        736      32.0   _NS2DVelocityFilter                               ObjC    AppKit
+      15        720      48.0   NSDynamicSystemColor                              ObjC    AppKit
+      44        704      16.0   NSDictionary.cow (struct __cow_state_t)           C       CoreFoundation
+      11        704      64.0   NSMenu                                            ObjC    AppKit
+      11        704      64.0   _MTLSharedEvent                                   ObjC    Metal
+       5        704     140.8   CFMessagePort                                     CFType  CoreFoundation
+       4        688     172.0   std::__unbounded_array_control_block<CGFontVariationAxis []>  C++     libFontParser.dylib
+      14        672      48.0   NSArray                                           ObjC    CoreFoundation
+       7        672      96.0   CUIStructuredThemeStore                           ObjC    CoreUI
+       3        672     224.0   CAMetalDrawable                                   ObjC    QuartzCore
+       3        672     224.0   NSTextInputContext                                ObjC    AppKit
+       3        672     224.0   NSTextInputContext._documentID (malloc)           C       AppKit
+      20        640      32.0   CG::DisplayListResourceColorSpace                 C++     CoreGraphics
+      20        640      32.0   CG::DisplayListResourceFont                       C++     CoreGraphics
+      20        640      32.0   std::__shared_ptr_pointer<CG::DisplayListEntry const*, std::shared_ptr<CG::DisplayListEntry const>::__shared_ptr_default_delete<CG::DisplayListEntry const, CG::DisplayListEntry const>>  C++     CoreGraphics
+      20        640      32.0   std::__shared_ptr_pointer<CG::DisplayListEntryStateDrawing*, std::shared_ptr<CG::DisplayListEntryStateDrawing const>::__shared_ptr_default_delete<CG::DisplayListEntryStateDrawing const, CG::DisplayListEntryStateDrawing>>  C++     CoreGraphics
+      20        640      32.0   std::__shared_ptr_pointer<CG::DisplayListEntryStateFill*, std::shared_ptr<CG::DisplayListEntryStateFill const>::__shared_ptr_default_delete<CG::DisplayListEntryStateFill const, CG::DisplayListEntryStateFill>>  C++     CoreGraphics
+      20        640      32.0   std::__shared_ptr_pointer<CG::DisplayListResourceClip*, std::shared_ptr<CG::DisplayListResourceClip>::__shared_ptr_default_delete<CG::DisplayListResourceClip, CG::DisplayListResourceClip>>  C++     CoreGraphics
+      20        640      32.0   std::__shared_ptr_pointer<CG::DisplayListResourceColor*, std::shared_ptr<CG::DisplayListResourceColor>::__shared_ptr_default_delete<CG::DisplayListResourceColor, CG::DisplayListResourceColor>>  C++     CoreGraphics
+      20        640      32.0   std::__shared_ptr_pointer<CG::DisplayListResourceColorSpace*, std::shared_ptr<CG::DisplayListResourceColorSpace>::__shared_ptr_default_delete<CG::DisplayListResourceColorSpace, CG::DisplayListResourceColorSpace>>  C++     CoreGraphics
+      20        640      32.0   std::__shared_ptr_pointer<CG::DisplayListResourceFont*, std::shared_ptr<CG::DisplayListResourceFont>::__shared_ptr_default_delete<CG::DisplayListResourceFont, CG::DisplayListResourceFont>>  C++     CoreGraphics
+       8        640      80.0   MTLLinkedFunctionsInternal                        ObjC    Metal
+       5        640     128.0   FPMTLMetricsClientInsight                         ObjC    FramePacing
+       5        640     128.0   TFileDataReference                                C++     libFontParser.dylib
+       4        640     160.0   AGXG17XFamilyRenderContext                        ObjC    AGXMetalG17X
+       4        640     160.0   GLDPipelineProgramRec                             C++     AppleMetalOpenGLRenderer
+       4        640     160.0   NPOverlayPipelineCache                            ObjC    overlay-shim.dylib
+       2        640     320.0   APComponentInstance                               C++     AudioToolboxCore
+       2        640     320.0   MVKQueue                                          C++     libMoltenVK.dylib
+       2        640     320.0   OS_dispatch_queue_pthread_root                    ObjC    libdispatch.dylib
+       2        640     320.0   Security::CssmClient::CSPImpl                     C++     Security
+       2        640     320.0   Task stack                                        Swift   libswift_Concurrency.dylib
+       2        640     320.0   _FileCache                                        CFType  CoreServicesInternal
+       2        640     320.0   acv2::SampleRateConverter                         C++     AudioToolboxCore
+       1        640     640.0   NSDockFrameView                                   ObjC    AppKit
+       1        640     640.0   NSImageView                                       ObjC    AppKit
+       1        640     640.0   NSKVONotifying_WineMetalView                      ObjC    winemac.so
+       1        640     640.0   NSKVONotifying__NSTitlebarDecorationView          ObjC    AppKit
+       1        640     640.0   NSTitlebarBackgroundView                          ObjC    AppKit
+       1        640     640.0   NSTitlebarView                                    ObjC    AppKit
+       1        640     640.0   NSVisualEffectView                                ObjC    AppKit
+       1        640     640.0   TOpenTypeDataForkFont                             C++     libFontParser.dylib
+       1        640     640.0   TUINSWindow                                       ObjC    TextInputUIMacHelper
+       1        640     640.0   _CADeveloperHUDProperties                         ObjC    FramePacing
+       1        640     640.0   _NSImageViewSimpleImageView                       ObjC    AppKit
+      39        624      16.0   _NSKVODeallocSentinel                             ObjC    Foundation
+      13        624      48.0   _NSXPCConnectionImportInfo                        ObjC    Foundation
+      13        624      48.0   _NSXPCConnectionRequestedReplies                  ObjC    Foundation
+      19        608      32.0   Security::TypedMetaAttribute<Security::BlobValue>  C++     Security
+      19        608      32.0   Security::TypedMetaAttribute<Security::MultiUInt32Value>  C++     Security
+       8        608      76.0   CGRegion                                          CFType  CoreGraphics
+      18        576      32.0   SVGDocument                                       CFType  <unknown>
+      12        576      48.0   CA::Render::String                                C++     QuartzCore
+      12        576      48.0   CAFilter                                          ObjC    QuartzCore
+      12        576      48.0   xpc_string_t                                      ObjC    libxpc.dylib
+       9        576      64.0   IIO_Reader_HEIF                                   C++     ImageIO
+       3        576     192.0   CGContext                                         CFType  CoreGraphics
+       3        576     192.0   NSEvent                                           ObjC    AppKit
+       3        576     192.0   NSEvent._eventRef (malloc)                        C       AppKit
+       3        576     192.0   NSThemeWidgetBezelConfiguration                   ObjC    AppKit
+       2        576     288.0   IOSurfaceNotifier                                 CFType  IOSurface
+       5        560     112.0   HIDEvent                                          ObjC    IOKit
+       5        560     112.0   MTLCommandQueueDescriptorInternal                 ObjC    Metal
+       5        560     112.0   _NSGestureRecognizerDelegateHandler._resolvedSelectors (struct)  C       AppKit
+       2        560     280.0   RIPData                                           CFType  CoreGraphics
+      34        544      16.0   NSMutableDictionary.cow (struct __cow_state_t)    C       CoreFoundation
+       9        544      60.4   Closure context (unknown layout)                  Swift   <unknown>
+      11        528      48.0   FigCFWeakReferenceTable                           CFType  CoreMedia
+      11        528      48.0   __SwiftValue                                      Swift   <unknown>
+      16        512      32.0   CFUUID                                            CFType  CoreFoundation
+       8        512      64.0   BSAuditToken                                      ObjC    BaseBoard
+       4        512     128.0   THVARTable                                        C++     libFontParser.dylib
+       2        512     256.0   NSKVONotifying_NSWindowSectionControllerBoundingDivider  ObjC    AppKit
+       2        512     256.0   SCClientSession                                   C++     CarbonCore
+       7        496      70.9   NSAttributeDictionary                             ObjC    UIFoundation
+      10        480      48.0   Swift._ContiguousArrayStorage<CoreGraphics.CGFloat>  Swift   libswiftCore.dylib
+       6        480      80.0   BSProtobufSchema                                  ObjC    BaseBoard
+       6        480      80.0   OS_voucher                                        ObjC    libdispatch.dylib
+       5        480      96.0   CUICatalog                                        ObjC    CoreUI
+       5        480      96.0   NSClassicMapTable                                 ObjC    Foundation
+       3        480     160.0   CSSearchableItemAttributeSet                      ObjC    CoreSpotlight
+       3        480     160.0   MVKCmdBlitImage<1ul>                              C++     libMoltenVK.dylib
+       3        480     160.0   NSCompositeAppearance                             ObjC    AppKit
+       3        480     160.0   _CalendarGregorian                                Swift   Foundation
+       3        480     160.0   __NSTextInputContextAuxiliaryStorage              ObjC    AppKit
+      28        448      16.0   NSMutableRLEArray                                 ObjC    Foundation
+      14        448      32.0   CALayer                                           ObjC    QuartzCore
+      14        448      32.0   TSMInputSource                                    CFType  HIToolbox
+       7        448      64.0   BSObjCProtocol                                    ObjC    BaseBoard
+       7        448      64.0   NSKeyValueObservation.Helper                      Swift   Foundation
+       7        448      64.0   NSThread                                          ObjC    Foundation
+       7        448      64.0   _CFPasteboardCache                                ObjC    CoreFoundation
+       7        448      64.0   _NSWMWindowTilingStateController                  Swift   AppKit
+       2        448     224.0   NWConcrete_nw_protocol_definition                 ObjC    Network
+       1        448     448.0   HALPlugIn                                         C++     CoreAudio
+       1        448     448.0   IIOImageSource                                    C++     ImageIO
+       1        448     448.0   NSDocumentController                              ObjC    AppKit
+       1        448     448.0   NSMenuBarTrackingSession                          ObjC    AppKit
+       1        448     448.0   NSScreen                                          ObjC    AppKit
+       1        448     448.0   NSThemeAutosaveButtonWindowDragGestureRecognizer  ObjC    AppKit
+       1        448     448.0   ScreenProviderCoordinator                         Swift   AppKit
+       1        448     448.0   std::__shared_ptr_emplace<HALClientMTDInterceptorMap>  C++     CoreAudio
+       1        448     448.0   std::__shared_ptr_emplace<caulk::alloc::multi_free_list<caulk::alloc::cascading_allocator<caulk::alloc::chunk_allocator<caulk::alloc::global_page_cache, caulk::alloc::serial_allocator, caulk::alloc::embed_block_memory, 16384ul>>, caulk::concurrent::details::node_allocator<void*, caulk::alloc::detail::tracked_block, 10ul, (caulk::concurrent::skiplist_options)0>::size_generator, 8ul, 1ul, -1l>>  C++     caulk
+       1        448     448.0   std::__shared_ptr_emplace<caulk::alloc::multi_free_list<caulk::alloc::cascading_allocator<caulk::alloc::chunk_allocator<caulk::alloc::global_page_cache, caulk::alloc::serial_allocator, caulk::alloc::embed_block_memory, 16384ul>>, caulk::concurrent::details::node_allocator<void*, caulk::alloc::detail::tracked_block, 10ul, (caulk::concurrent::skiplist_options)0>::size_generator, 8ul, 1ul, -1l>>  C++     AudioToolbox
+       9        432      48.0   CFBasicHash                                       CFType  CoreFoundation
+      13        416      32.0   _NSXPCConnectionExpectedReplies                   ObjC    Foundation
+       6        416      69.3   Swift._ContiguousArrayStorage<Swift.UInt8>        Swift   libswiftCore.dylib
+       5        400      80.0   MVKCmdClearColorImage<1ul>                        C++     libMoltenVK.dylib
+       5        400      80.0   NSControlAuxiliary                                ObjC    AppKit
+       5        400      80.0   __NSFontTypefaceInfo                              ObjC    UIFoundation
+      12        384      32.0   CA::Render::KeyValue                              C++     QuartzCore
+      12        384      32.0   CA::Render::Vector                                C++     QuartzCore
+      12        384      32.0   CSCustomAttributeKey                              ObjC    CoreSpotlight
+      12        384      32.0   Swift weak reference storage                      C       libswiftCore.dylib
+       8        384      48.0   CAHostingToken                                    ObjC    QuartzCore
+       8        384      48.0   NSConcreteMutableData                             ObjC    Foundation
+       4        384      96.0   MTLRenderPassColorAttachmentDescriptorArrayInternal  ObjC    Metal
+       3        384     128.0   SLSTransaction                                    CFType  SkyLight
+       2        384     192.0   FPCAMetalLayerAggregatedStats                     ObjC    FramePacing
+       2        384     192.0   FigXPCClientConnectionInfo                        CFType  CoreMedia
+       2        384     192.0   Interface.BackingClass                            Swift   Network
+       2        384     192.0   MVKPipelineCache                                  C++     libMoltenVK.dylib
+       1        384     384.0   CAImageQueue                                      CFType  QuartzCore
+       1        384     384.0   CSPDLPlugin                                       C++     Security
+       1        384     384.0   HALSystem                                         C++     CoreAudio
+       1        384     384.0   HALUserInfo                                       C++     CoreAudio
+       1        384     384.0   NSCoreTypesetter._reserved (struct)               C       UIFoundation
+       1        384     384.0   NSDocumentRevisionsController                     ObjC    AppKit
+       1        384     384.0   NSKVONotifying_WineApplication                    ObjC    winemac.so
+       1        384     384.0   NSMenuBarImpl                                     ObjC    AppKit
+       1        384     384.0   NSWorkspaceNotificationCenter                     ObjC    AppKit
+       1        384     384.0   SDCSPDLPlugin                                     C++     Security
+       1        384     384.0   Security::CssmClient::CssmImpl                    C++     Security
+       1        384     384.0   Swift._DictionaryStorage<Swift.Int64, AudioAnalytics.ReporterState>  Swift   libswiftCore.dylib
+       1        384     384.0   Swift._DictionaryStorage<Swift.String, Foundation._LocaleProtocol & Swift.AnyObject>  Swift   libswiftCore.dylib
+       1        384     384.0   WineApplicationController                         ObjC    winemac.so
+       1        384     384.0   _CSStore                                          ObjC    CoreServicesStore
+       1        384     384.0   _NSThemeCloseWidgetCell                           ObjC    AppKit
+       1        384     384.0   _NSThemeWidgetCell                                ObjC    AppKit
+       1        384     384.0   _NSThemeZoomWidgetCell                            ObjC    AppKit
+       1        384     384.0   avas::client::SessionCoreLegacy_macOS             C++     AudioSession
+      23        368      16.0   MTLBinaryKey                                      ObjC    Metal
+       6        368      61.3   CUICommonAssetStorage._keyfmt (struct _renditionkeyfmt)  C       CoreUI
+      11        352      32.0   NSStoplightZoomInteraction                        ObjC    AppKit
+       7        336      48.0   CFNotificationCenter                              CFType  CoreFoundation
+       7        336      48.0   NSImageSymbolRepProvider                          ObjC    AppKit
+       7        336      48.0   NSViewCornerRadii                                 ObjC    AppKit
+       3        336     112.0   CSSearchableIndexRequest                          ObjC    CoreSpotlight
+       3        336     112.0   SLSSkyLightEventAuthenticationMessage             ObjC    SkyLight
+       3        336     112.0   _NSGFGestureEnvironment                           ObjC    AppKit
+      20        320      16.0   CG::DisplayListEntryStateFill                     C++     CoreGraphics
+      11        320      29.1   CUIThemeFacet._renditionKeyList (struct _renditionkeytoken)  C       CoreUI
+      10        320      32.0   BSZeroingWeakReference                            ObjC    BaseBoard
+       5        320      64.0   CFBasicHash                                       CFType  Foundation
+       5        320      64.0   CUICoreThemeRenderer                              C++     CoreUI
+       5        320      64.0   IOGPUMetalDeviceShmemPool                         ObjC    IOGPU
+       4        320      80.0   NSKeyValueUndefinedGetter                         ObjC    Foundation
+       4        320      80.0   _WMWindowShadowProperties                         ObjC    WindowManagement
+       2        320     160.0   MTLCompilerFSCache                                C++     Metal
+       2        320     160.0   NSParagraphStyleExtraData                         ObjC    UIFoundation
+       2        320     160.0   NSVibrantDarkAppearance                           ObjC    AppKit
+       1        320     320.0   FPOnGlassCAMetalLayerDrawableInterval             ObjC    FramePacing
+       1        320     320.0   MTLCompilerScheduler                              C++     Metal
+       1        320     320.0   NSKVONotifying_WineMetalLayer._priv (malloc)      C       winemac.so
+       1        320     320.0   Security::MDSClient::Directory                    C++     Security
+       1        320     320.0   Swift._ContiguousArrayStorage<AppKit.ScreenDisplay>  Swift   libswiftCore.dylib
+       1        320     320.0   Swift._DictionaryStorage<Swift.String, Foundation._NSSwiftLocale>  Swift   libswiftCore.dylib
+       1        320     320.0   Swift._DictionaryStorage<Swift.String, __C.NSValue>  Swift   libswiftCore.dylib
+       1        320     320.0   Swift._SetStorage<Swift.OpaquePointer>            Swift   libswiftCore.dylib
+      12        288      24.0   xpc_string_t (Storage)                            C       libxpc.dylib
+       9        288      32.0   NSMutableOrderedSet                               ObjC    CoreFoundation
+       9        288      32.0   xpc_endpoint_t                                    ObjC    libxpc.dylib
+       6        288      48.0   BSXPCCoder                                        ObjC    BaseBoard
+       6        288      48.0   CA::Render::Array                                 C++     QuartzCore
+       6        288      48.0   _NSTrackingAreaCGViewHelper                       ObjC    AppKit
+       3        288      96.0   BSXPCServiceConnectionMessage                     ObjC    BoardServices
+       3        288      96.0   CSSearchableItem                                  ObjC    CoreSpotlight
+       3        288      96.0   NSDockTile                                        ObjC    AppKit
+       3        288      96.0   NSMutableParagraphStyle                           ObjC    UIFoundation
+       3        288      96.0   NetworkAgent.NetworkAgentBackingClass             Swift   Network
+       4        272      68.0   Swift._ContiguousArrayStorage<Swift.String>       Swift   libswiftCore.dylib
+       3        272      90.7   xpc_pipe_t                                        ObjC    libxpc.dylib
+       8        256      32.0   FigCFWeakReferenceHolder                          CFType  CoreMedia
+       8        256      32.0   IIODictionary                                     C++     ImageIO
+       8        256      32.0   RBSDomainAttribute                                ObjC    RunningBoardServices
+       4        256      64.0   IIOImageReadSession                               C++     ImageIO
+       4        256      64.0   IIO_Reader_ASTC                                   C++     ImageIO
+       4        256      64.0   NSStringMeasurementCacheKey                       ObjC    AppKit
+       2        256     128.0   NSSnapshotContextSignature                        ObjC    AppKit
+       1        256     256.0   AGXG17SDevice._supportedGPUFamilies (vector<MTLGPUFamily>)  C++     AGXMetalG17X
+       1        256     256.0   FigXPCConnectionInfo                              CFType  CoreMedia
+       1        256     256.0   GlassMaterialProvider.Defaults                    Swift   DesignLibrary
+       1        256     256.0   Module                                            C++     Security
+       1        256     256.0   NSCGSDisplay                                      ObjC    AppKit
+       1        256     256.0   NSImageCell                                       ObjC    AppKit
+       1        256     256.0   NSTitleTextFieldCell                              ObjC    AppKit
+       1        256     256.0   _CUIRawDataRendition                              ObjC    CoreUI
+       1        256     256.0   _CUIThemeEffectRendition                          ObjC    CoreUI
+       1        256     256.0   _CUIThemeGradientRendition                        ObjC    CoreUI
+       1        256     256.0   std::__shared_ptr_emplace<caulk::alloc::multi_free_list<caulk::alloc::cascading_allocator<caulk::alloc::chunk_allocator<caulk::alloc::global_page_cache, caulk::alloc::serial_allocator, caulk::alloc::embed_block_memory, 16384ul>>, caulk::concurrent::details::node_allocator<unsigned long, caulk::alloc::chunk_allocator<caulk::alloc::global_page_cache, caulk::alloc::bitmap_allocator, caulk::alloc::embed_block_memory, 16384ul, 16ul, 6ul>::node_impl<caulk::alloc::tree_allocator<caulk::alloc::chunk_allocator<caulk::alloc::global_page_cache, caulk::alloc::bitmap_allocator, caulk::alloc::embed_block_memory, 16384ul, 16ul, 6ul>>::node_header, caulk::alloc::embed_block_memory>*, 5ul, (caulk::concurrent::skiplist_options)1>::size_generator, 8ul, 1ul, -1l>>  C++     caulk
+       1        256     256.0   std::__shared_ptr_emplace<caulk::alloc::multi_free_list<caulk::alloc::cascading_allocator<caulk::alloc::chunk_allocator<caulk::alloc::global_page_cache, caulk::alloc::serial_allocator, caulk::alloc::embed_block_memory, 16384ul>>, caulk::concurrent::details::node_allocator<unsigned long, caulk::alloc::chunk_allocator<caulk::alloc::global_page_cache, caulk::alloc::bitmap_allocator, caulk::alloc::embed_block_memory, 16384ul, 256ul, 6ul>::node_impl<caulk::alloc::tree_allocator<caulk::alloc::chunk_allocator<caulk::alloc::global_page_cache, caulk::alloc::bitmap_allocator, caulk::alloc::embed_block_memory, 16384ul, 256ul, 6ul>>::node_header, caulk::alloc::embed_block_memory>*, 5ul, (caulk::concurrent::skiplist_options)1>::size_generator, 8ul, 1ul, -1l>>  C++     caulk
+       5        240      48.0   MBMenuBarItem                                     ObjC    MenuBarClientCore
+       5        240      48.0   MBMenuBarItemContent                              ObjC    MenuBarClientCore
+       5        240      48.0   NSColorSpace                                      ObjC    AppKit
+       5        240      48.0   RBSTarget                                         ObjC    RunningBoardServices
+       5        240      48.0   Swift._ContiguousArrayStorage<Swift.UInt32>       Swift   libswiftCore.dylib
+       5        240      48.0   TGlyphOutlineDictionaryCache<unsigned short, 64ul, 512ul>  C++     libFontParser.dylib
+       3        240      80.0   BSServiceInitiatingConnection                     ObjC    BoardServices
+       3        240      80.0   ExclusionPool                                     Swift   Gestures
+       3        240      80.0   NSKeyValueIvarSetter                              ObjC    Foundation
+       3        240      80.0   icu::CollationCacheEntry                          C++     libicucore.A.dylib
+      14        224      16.0   NSArray.cow (struct __cow_state_t)                C       CoreFoundation
+       7        224      32.0   BSServiceDispatchQueue                            ObjC    BoardServices
+       7        224      32.0   CABackdropLayer                                   ObjC    QuartzCore
+       7        224      32.0   NSWeakObjectValue                                 ObjC    Foundation
+       7        224      32.0   OS_xpc_mach_send                                  ObjC    libxpc.dylib
+       7        224      32.0   _NSSimpleLRUCache                                 ObjC    AppKit
+       7        224      32.0   _NSSimpleLRUCacheKeyValuePair                     ObjC    AppKit
+       2        224     112.0   NSCursorArea                                      ObjC    AppKit
+       2        224     112.0   NSTextFieldBezelConfiguration                     ObjC    AppKit
+       2        224     112.0   _NSViewControllerPrivateData                      ObjC    AppKit
+       1        224     224.0   AppManager                                        Swift   AppIntents
+       1        224     224.0   FigXPCPerProcessInfo                              CFType  CoreMedia
+       1        224     224.0   HIApplication                                     C++     HIToolbox
+       1        224     224.0   LNSpotlightCascadeTranslator                      ObjC    LinkServices
+       1        224     224.0   MenuBarClientCore.ServiceQueueState<MenuBarClientCore.MenuBarItemClientSession.(SessionState in $2ae094d20)>  Swift   MenuBarClientCore
+       1        224     224.0   NSCoreTypesetter                                  ObjC    UIFoundation
+       1        224     224.0   NSKVONotifying_NSWindowSectionContentController   ObjC    AppKit
+       1        224     224.0   NSLayoutGuide                                     ObjC    AppKit
+       1        224     224.0   NSMenuBarRepresentation                           ObjC    AppKit
+       1        224     224.0   NSScreenManager                                   Swift   AppKit
+       1        224     224.0   NSStringDrawingContext                            ObjC    UIFoundation
+       1        224     224.0   NWConcrete_nw_context.globals (struct nw_context_globals)  C       Network
+       1        224     224.0   SPSafariPlatformSupport                           ObjC    SafariPlatformSupport
+       1        224     224.0   Security::MDSSession                              C++     Security
+       1        224     224.0   Swift._DictionaryStorage<Gestures.GestureTraitID, Gestures.(TraitLabel in $1a6a2f360)>  Swift   libswiftCore.dylib
+       1        224     224.0   Swift._DictionaryStorage<Network.SystemUUID, Swift.ContinuousClock.Instant>  Swift   libswiftCore.dylib
+       1        224     224.0   Swift._DictionaryStorage<Swift.Int32, AppKit.ScreenMenuBar>  Swift   libswiftCore.dylib
+       1        224     224.0   TLocalFontRegistryImp                             C++     libFontRegistry.dylib
+       1        224     224.0   TTrueTypeFontDataHandler                          C++     libFontParser.dylib
+       1        224     224.0   TTrueTypeFontLongDataHandler                      C++     libFontParser.dylib
+       1        224     224.0   TUINSCursorUIController                           ObjC    TextInputUIMacHelper
+       1        224     224.0   icu::CollationTailoring                           C++     libicucore.A.dylib
+       5        208      41.6   NSConcreteValue.typeInfo (malloc)                 C       Foundation
+       4        208      52.0   Swift._ContiguousArrayStorage<Swift.AnyObject>    Swift   libswiftCore.dylib
+       6        192      32.0   LSASN                                             CFType  LaunchServices
+       6        192      32.0   NSCGSWindowBackingStoreLayer                      ObjC    AppKit
+       6        192      32.0   WineWindow._sizeLimits (struct CGSize)            C       winemac.so
+       6        192      32.0   _NSSwiftLocale                                    Swift   Foundation
+       4        192      48.0   MTLRenderPassSampleBufferAttachmentDescriptorArrayInternal  ObjC    Metal
+       4        192      48.0   _NSStateMarker                                    ObjC    AppKit
+       4        192      48.0   _WMCornerRadii                                    ObjC    WindowManagement
+       4        192      48.0   cacheStrike                                       C++     libFontParser.dylib
+       3        192      64.0   FPInFlightDrawableLifetime                        ObjC    FramePacing
+       3        192      64.0   GestureNodeCoordinatorShim                        Swift   Gestures
+       3        192      64.0   IIO_Reader_BC                                     C++     ImageIO
+       3        192      64.0   IIO_Reader_PVR                                    C++     ImageIO
+       3        192      64.0   NSColorSpaceColor                                 ObjC    AppKit
+       3        192      64.0   NSHashTable.slice.internalProps (struct NSSliceInternalProperties)  C       Foundation
+       3        192      64.0   NSXPCListener                                     ObjC    Foundation
+       3        192      64.0   _NSAxisAlignedVolumeColorGamut                    ObjC    AppKit
+       2        192      96.0   CSSearchableIndex                                 ObjC    CoreSpotlight
+       2        192      96.0   FigXPCConnection                                  CFType  CoreMedia
+       2        192      96.0   NSKeyValueShareableObservationInfoKey             ObjC    Foundation
+       1        192     192.0   APComponent_Carbon                                C++     AudioToolboxCore
+       1        192     192.0   CssmManager                                       C++     Security
+       1        192     192.0   FPMTLMetricsMTLLayerTracking                      ObjC    FramePacing
+       1        192     192.0   FigXPCEnqueuedNotifications                       CFType  CoreMedia
+       1        192     192.0   MTLRenderPassStencilAttachmentDescriptorInternal  ObjC    Metal
+       1        192     192.0   MVKFramebuffer                                    C++     libMoltenVK.dylib
+       1        192     192.0   NSAutoFillHeuristicController                     ObjC    AppKit
+       1        192     192.0   NetworkContext                                    Swift   Network
+       1        192     192.0   PLClientLogger                                    ObjC    PowerLog
+       1        192     192.0   Swift._DictionaryStorage<Gestures.GestureTrait.AttributeKey, Swift.String>  Swift   libswiftCore.dylib
+       1        192     192.0   Swift._DictionaryStorage<Network.SystemUUID, Network.NetworkAgent>  Swift   libswiftCore.dylib
+       1        192     192.0   Swift._DictionaryStorage<Swift.ObjectIdentifier, CoreGraphics.CodingOverride.Protocol>  Swift   libswiftCore.dylib
+       1        192     192.0   _NSAutomaticFocusRingState                        ObjC    AppKit
+       1        192     192.0   std::__shared_ptr_emplace<HALB_Guard>             C++     CoreAudio
+       1        192     192.0   std::__shared_ptr_emplace<System_Input_Processing_Notification_Handler>  C++     CoreAudio
+      11        176      16.0   NSKVOForwarder                                    ObjC    AppKit
+      10        160      16.0   SLSEventAuthenticationMessageVersionedPID         ObjC    SkyLight
+       5        160      32.0   BKSHIDEventKeyboardDescriptor                     ObjC    BackBoardServices
+       5        160      32.0   CGEvent                                           CFType  SkyLight
+       5        160      32.0   CUICFType                                         CFType  CoreUI
+       5        160      32.0   NSDisplayCyclePhase                               ObjC    AppKit
+       5        160      32.0   NSXPCListenerEndpoint                             ObjC    Foundation
+       5        160      32.0   SLSEventAuthenticationMessageEventType            ObjC    SkyLight
+       5        160      32.0   TParserDictionary                                 C++     libFontParser.dylib
+       5        160      32.0   _NSGestureRecognizerDelegateHandler               ObjC    AppKit
+       5        160      32.0   _NSLocalEventObserver                             ObjC    AppKit
+       2        160      80.0   AnyCancellable                                    Swift   Combine
+       2        160      80.0   CFPrefsSource                                     ObjC    CoreFoundation
+       2        160      80.0   CSRequestQueue                                    ObjC    CoreSpotlight
+       2        160      80.0   Combine.AsyncPublisher<(extension in Foundation):__C.NSNotificationCenter.Publisher>.Inner<>  Swift   Combine
+       2        160      80.0   Foundation.Notification.(Subscription in $191b5ac08)<Combine.AsyncPublisher<(extension in Foundation):__C.NSNotificationCenter.Publisher>.Inner<>>  Swift   Foundation
+       2        160      80.0   NSCGImageSnapshotRep                              ObjC    AppKit
+       2        160      80.0   NSKeyValueNestedProperty                          ObjC    Foundation
+       2        160      80.0   _NSXPCDistantObject                               ObjC    Foundation
+       2        160      80.0   acv2::Resampler2Wrapper                           C++     AudioToolboxCore
+       1        160     160.0   AGXG17XFamilyBlitContext                          ObjC    AGXMetalG17X
+       1        160     160.0   AGXG17XFamilyComputeContext                       ObjC    AGXMetalG17X
+       1        160     160.0   AppleFileDL                                       C++     Security
+       1        160     160.0   CADeprecated::CAGuard                             C++     CoreAudio
+       1        160     160.0   FPCAMetalLayerState                               ObjC    FramePacing
+       1        160     160.0   ICU.ResourceBundle.lockedBundle.value._rawLayout (malloc)          Foundation
+       1        160     160.0   IIO_Reader_WebP                                   C++     ImageIO
+       1        160     160.0   MTLHUDService                                     ObjC    libMTLHud.dylib
+       1        160     160.0   NSAquaAppearance                                  ObjC    AppKit
+       1        160     160.0   NSDarkAquaAppearance                              ObjC    AppKit
+       1        160     160.0   NSSystemAppearance                                ObjC    AppKit
+       1        160     160.0   NSWindowRepresentingMenuItem                      ObjC    AppKit
+       1        160     160.0   NWConcrete_nw_context                             ObjC    Network
+       1        160     160.0   RBSConnection                                     ObjC    RunningBoardServices
+       1        160     160.0   SPCompletionListRemoteViewController              ObjC    SafariPlatformSupport
+       1        160     160.0   Security::SharedMemoryClient                      C++     Security
+       1        160     160.0   Swift._DictionaryStorage<Swift.String, Foundation._TimeZoneProtocol & Swift.AnyObject>  Swift   libswiftCore.dylib
+       1        160     160.0   WindowTabIndexer                                  Swift   AppKit
+       1        160     160.0   _NSSwiftProcessInfo                               Swift   Foundation
+       1        160     160.0   _TimeZoneSingleDSTRule                            Swift   Foundation
+       1        160     160.0   std::__shared_ptr_emplace<MTDClientRunningStateListeners>  C++     CoreAudio
+       9        144      16.0   Class.data.protocols.lists (protocol_list_t)      C       libobjc.A.dylib
+       3        144      48.0   AGXG17XFamilyCommandBuffer._scheduledCallbackBlockPtr (malloc)  C       AGXMetalG17X
+       3        144      48.0   BSProcessHandle                                   ObjC    BaseBoard
+       3        144      48.0   BSServiceInterface                                ObjC    BoardServices
+       3        144      48.0   BSXPCServiceConnectionChildContext                ObjC    BoardServices
+       3        144      48.0   BSXPCServiceConnectionEndpoint                    ObjC    BoardServices
+       3        144      48.0   BSXPCServiceConnectionPeer                        ObjC    BoardServices
+       3        144      48.0   BSXPCServiceConnectionRootClientContext           ObjC    BoardServices
+       3        144      48.0   ExclusionRelationCache                            Swift   Gestures
+       3        144      48.0   MTLResourceListPool                               ObjC    Metal
+       3        144      48.0   NSAutoreleasePool                                 ObjC    Foundation
+       3        144      48.0   NSCursor                                          ObjC    AppKit
+       3        144      48.0   NSHashTable.slice.personalityProps (struct NSSliceExternalPersonalityProperties)  C       Foundation
+       3        144      48.0   NSKeyBindingManager                               ObjC    AppKit
+       3        144      48.0   NSOrderedSet                                      ObjC    CoreFoundation
+       3        144      48.0   NSSortedArray                                     ObjC    AppKit
+       3        144      48.0   NSSymbolEffectOptions                             ObjC    Symbols
+       3        144      48.0   NSThemeWidgetAppearanceBasedVisualProvider        ObjC    AppKit
+       3        144      48.0   NSUserDefaults                                    ObjC    CoreFoundation
+       3        144      48.0   RBSAssertionIdentifier                            ObjC    RunningBoardServices
+       3        144      48.0   ReporterData                                      Swift   AudioAnalytics
+       3        144      48.0   RunLoopUpdateDriver                               Swift   Gestures
+       3        144      48.0   Swift._ContiguousArrayStorage<__C.CFRunLoopMode>  Swift   libswiftCore.dylib
+       3        144      48.0   _NSFocusStackElement                              ObjC    AppKit
+       8        128      16.0   AGXG17XFamilyCommandBuffer._completedDispatchList (struct MTLDispatch)  C       AGXMetalG17X
+       8        128      16.0   AGXG17XFamilyCommandBuffer._completedDispatchListTail (struct MTLDispatch)  C       AGXMetalG17X
+       4        128      32.0   CGImagePlus                                       CFType  ImageIO
+       4        128      32.0   CGImageRead                                       CFType  ImageIO
+       4        128      32.0   CGImageReadSession                                CFType  ImageIO
+       4        128      32.0   Class.data.properties (property_array_t)          C       libobjc.A.dylib
+       4        128      32.0   NSConcreteMutableAttributedString                 ObjC    Foundation
+       4        128      32.0   NSNotificationCenter                              ObjC    Foundation
+       4        128      32.0   _NSViewLayoutInvalidator                          ObjC    AppKit
+       4        128      32.0   std::__shared_ptr_pointer<MCacheData*, std::shared_ptr<MCacheData>::__shared_ptr_default_delete<MCacheData, MCacheData>>  C++     libFontParser.dylib
+       2        128      64.0   BSMachPortTaskNameRight                           ObjC    BaseBoard
+       2        128      64.0   BSXPCAutoCodingMember                             ObjC    BaseBoard
+       2        128      64.0   IIO_Reader_ETC                                    C++     ImageIO
+       2        128      64.0   NSTextFieldAppearanceBasedVisualProvider          ObjC    AppKit
+       2        128      64.0   Observation._ManagedCriticalState<Observation.ObservationRegistrar.(State in $1a27ba9e0)>.(LockedBuffer in $1a27ba87c)<>  Swift   libswiftObservation.dylib
+       2        128      64.0   RBSAssertion                                      ObjC    RunningBoardServices
+       2        128      64.0   _CFPFactory                                       CFType  CoreFoundation
+       1        128     128.0   AppViewBridgeAggregator                           Swift   AppIntents
+       1        128     128.0   BSXPCServiceConnectionProxy<CPXRemoteViewEventProtocolClientCallsServer>  ObjC    BoardServices
+       1        128     128.0   BSXPCServiceConnectionProxy<MBMenuBarItemXPCServer>  ObjC    BoardServices
+       1        128     128.0   BSXPCServiceConnectionProxy<WMXPCServerInterface>  ObjC    BoardServices
+       1        128     128.0   CADeprecated::CAPThread                           C++     CoreAudio
+       1        128     128.0   CAListenerProxy::HALListener                      C++     AudioToolbox
+       1        128     128.0   CGSConnection                                     CFType  SkyLight
+       1        128     128.0   FigMemoryPoolBlockState                           CFType  CoreMedia
+       1        128     128.0   MVKRenderPass                                     C++     libMoltenVK.dylib
+       1        128     128.0   MVKSurface                                        C++     libMoltenVK.dylib
+       1        128     128.0   NSKVONotifying_NSRunningApplication               ObjC    AppKit
+       1        128     128.0   NSKVONotifying_NSWindowSectionController          ObjC    AppKit
+       1        128     128.0   NSMenuBarLocalDisplayWindow                       ObjC    AppKit
+       1        128     128.0   NSMenuBarPresentationInstance                     ObjC    AppKit
+       1        128     128.0   NSMenuProfileFilter                               Swift   AppKit
+       1        128     128.0   NSMenuSelectionRect                               ObjC    AppKit
+       1        128     128.0   NSPasteboard                                      ObjC    AppKit
+       1        128     128.0   NSToolTipManager                                  ObjC    AppKit
+       1        128     128.0   NSViewController                                  ObjC    AppKit
+       1        128     128.0   SLSSkyLightKeyEventAuthenticationMessage          ObjC    SkyLight
+       1        128     128.0   SLSSkyLightMouseEventAuthenticationMessage        ObjC    SkyLight
+       1        128     128.0   ServerClient                                      Swift   AudioAnalytics
+       1        128     128.0   Swift._DictionaryStorage<Combine.ObservableObjectTable.Storage, Combine.ObservableObjectPublisher>  Swift   libswiftCore.dylib
+       1        128     128.0   Swift._DictionaryStorage<Gestures.GestureNodeCoordinatorID, Gestures.GestureNodeCoordinatorRegistry.(UnownedCoordinator in $1a6a2eb40)>  Swift   libswiftCore.dylib
+       1        128     128.0   Swift._DictionaryStorage<Swift.Int, Foundation._TimeZoneProtocol & Swift.AnyObject>  Swift   libswiftCore.dylib
+       1        128     128.0   Swift._DictionaryStorage<Swift.String, Foundation.Date>  Swift   libswiftCore.dylib
+       1        128     128.0   std::__shared_ptr_emplace<LocallyCachedMADPropertyState>  C++     CoreAudio
+       1        128     128.0   std::__shared_ptr_emplace<MicActivityDClient>     C++     CoreAudio
+       7        112      16.0   CAContext                                         ObjC    QuartzCore
+       7        112      16.0   NSKeyValueObservation.Helper.lock (malloc)                Foundation
+       7        112      16.0   _CFPasteboardWeakRef                              ObjC    CoreFoundation
+       7        112      16.0   _NSKeyValueObservation                            Swift   Foundation
+       2        112      56.0   Swift._ContiguousArrayStorage<UniformTypeIdentifiers.UTType>  Swift   libswiftCore.dylib
+       1        112     112.0   AVAudioSessionSpecification                       ObjC    AudioSession
+       1        112     112.0   AppManager.TypeCache                              Swift   AppIntents
+       1        112     112.0   CDRecentVolumeInfo                                ObjC    CacheDelete
+       1        112     112.0   CGFunction                                        CFType  CoreGraphics
+       1        112     112.0   IIOXPCClient                                      C++     ImageIO
+       1        112     112.0   IIO_ReaderHandler                                 C++     ImageIO
+       1        112     112.0   NSApplicationFunctionRowController                ObjC    AppKit
+       1        112     112.0   NSBitmapImageRep                                  ObjC    AppKit
+       1        112     112.0   NSRemoteViewControllerParametersForService        ObjC    ViewBridge
+       1        112     112.0   RBSProcessHandle                                  ObjC    RunningBoardServices
+       1        112     112.0   Security::MDSClient::Common                       C++     Security
+       1        112     112.0   Swift.BridgingHashBuffer                          Swift   libswiftCore.dylib
+       1        112     112.0   Swift._DictionaryStorage<Foundation.Calendar.Identifier, Foundation._CalendarProtocol & Swift.AnyObject>  Swift   libswiftCore.dylib
+       1        112     112.0   Swift._DictionaryStorage<Foundation.Locale.IdentifierType, Swift.String>  Swift   libswiftCore.dylib
+       1        112     112.0   Swift._DictionaryStorage<Swift.Int, Foundation._NSSwiftTimeZone>  Swift   libswiftCore.dylib
+       1        112     112.0   Swift._DictionaryStorage<Swift.Int32, AppKit.ScreenEDRValues>  Swift   libswiftCore.dylib
+       1        112     112.0   _CFXPreferences                                   ObjC    CoreFoundation
+       1        112     112.0   _CTSplicedFontKey                                 ObjC    CoreText
+       1        112     112.0   _NSAppleMenu                                      ObjC    AppKit
+       6         96      16.0   CAFilter._attr (malloc)                           C       QuartzCore
+       6         96      16.0   MTLPrivateDataTable                               ObjC    Metal
+       6         96      16.0   NSCGSDockMessageHandlers                          ObjC    AppKit
+       6         96      16.0   NSCountedSet                                      ObjC    Foundation
+       6         96      16.0   Security::StaticPlugin                            C++     Security
+       6         96      16.0   _NSSwiftImmortalCharacterSetBridge                Swift   Foundation
+       3         96      32.0   FPMTLMetricsClientInsightGroup                    ObjC    FramePacing
+       3         96      32.0   FSNode                                            ObjC    LaunchServices
+       3         96      32.0   FailureDependencyGraph                            Swift   Gestures
+       3         96      32.0   MTLCounterInternal                                ObjC    Metal
+       3         96      32.0   MTLCounterSetInternal                             ObjC    Metal
+       3         96      32.0   NSHashTable.slice.acquisitionProps (struct NSSliceExternalAcquisitionProperties)  C       Foundation
+       3         96      32.0   _CGFontCacheKey                                   ObjC    CoreText
+       3         96      32.0   _NSMenuImpl.sidebandUpdaters (struct NSMenuUpdaterInfo_t)  C       AppKit
+       3         96      32.0   _NSRTIInFlightOpTracker                           ObjC    AppKit
+       3         96      32.0   std::__shared_ptr_pointer<caulk::deferred_logger*, std::shared_ptr<caulk::deferred_logger>::__shared_ptr_default_delete<caulk::deferred_logger, caulk::deferred_logger>>  C++     caulk
+       2         96      48.0   AXUIElement                                       CFType  HIServices
+       2         96      48.0   BSObjCIvar                                        ObjC    BaseBoard
+       2         96      48.0   CUIPSDGradientColorStop                           ObjC    CoreUI
+       2         96      48.0   Class.data.protocols (protocol_array_t)           C       libobjc.A.dylib
+       2         96      48.0   FigXPCRemoteClient                                CFType  CoreMedia
+       2         96      48.0   MTLCaptureScope                                   ObjC    Metal
+       2         96      48.0   MTLFunctionConstantInternal                       ObjC    Metal
+       2         96      48.0   MTLSharedEventListenerInternal._notificationPort (struct IONotificationPort)  C       Metal
+       2         96      48.0   MVKCommandResourceFactory                         C++     libMoltenVK.dylib
+       2         96      48.0   NSAccessibilityRemoteUIElement                    ObjC    AppKit
+       2         96      48.0   NSVB_ViewAnimationAttributes                      ObjC    ViewBridge
+       2         96      48.0   RBSAssertionDescriptor                            ObjC    RunningBoardServices
+       2         96      48.0   Swift._ContiguousArrayStorage<Swift.UnsafeContinuation<Swift.Optional<Foundation.Notification>, Swift.Never>>  Swift   libswiftCore.dylib
+       2         96      48.0   _NSCGSWindowOrderingProperties                    ObjC    AppKit
+       2         96      48.0   _NSSwiftTimeZone                                  Swift   Foundation
+       2         96      48.0   _TimeZoneGMTICU                                   Swift   Foundation
+       2         96      48.0   __NWProtocolIdentifier                            Swift   Network
+       2         96      48.0   acv2::AudioConverterV2                            C++     AudioToolboxCore
+       2         96      48.0   icu::UStack                                       C++     libicucore.A.dylib
+       2         96      48.0   pthread_cond_t                                    C       libpthread.dylib
+       2         96      48.0   std::__function::__func<bool caulk::cf_preferences::monitor::add_handler<caulk::cf_preferences::log_level>(__CFString const*, __CFString const*, std::optional<caulk::cf_preferences::log_level> (*)(void const*), std::function<void (caulk::cf_preferences::log_level)> const&)::'lambda'(void const*), bool (void const*)>  C++     AudioCodecs
+       2         96      48.0   std::__function::__func<bool caulk::cf_preferences::monitor::add_handler<long long>(__CFString const*, __CFString const*, std::optional<long long> (*)(void const*), std::function<void (long long)> const&)::'lambda'(void const*), bool (void const*)>  C++     AudioToolbox
+       2         96      48.0   std::__shared_ptr_emplace<std::map<CACFString, HALDevice*>>  C++     CoreAudio
+       1         96      96.0   AVCaptureProprietaryDefaultsSingleton             ObjC    AVFCapture
+       1         96      96.0   AccessibilitySupportOverrides                     ObjC    libAccessibility.dylib
+       1         96      96.0   CADeprecated::CAMutex                             C++     CoreAudio
+       1         96      96.0   CGEventSource                                     CFType  SkyLight
+       1         96      96.0   CGNotificationCenter                              CFType  CoreGraphics
+       1         96      96.0   CSRequestQueue._workItems (struct)                C       CoreSpotlight
+       1         96      96.0   CUIPSDGradientEvaluator                           ObjC    CoreUI
+       1         96      96.0   CUIWindowFrameLayer                               ObjC    CoreUI
+       1         96      96.0   FigReceivedMemoryAllocatorStorage                 CFType  CoreMedia
+       1         96      96.0   GLDVisibilityResultStagingBuffer                  C++     AppleMetalOpenGLRenderer
+       1         96      96.0   GestureBinaryTracer                               Swift   Gestures
+       1         96      96.0   HIEventDispatcher                                 C++     HIToolbox
+       1         96      96.0   IntelligenceCollectionListener                    Swift   UIIntelligenceSupport
+       1         96      96.0   NSDisplayCyclePhaseCollection                     ObjC    AppKit
+       1         96      96.0   NSParagraphStyle                                  ObjC    UIFoundation
+       1         96      96.0   NSTempAttributeDictionary                         ObjC    UIFoundation
+       1         96      96.0   NSWindowLayout                                    ObjC    AppKit
+       1         96      96.0   NWConcrete_nw_protocol_definition.common_state (struct nw_protocol_definition_common_state)  C       Network
+       1         96      96.0   Swift._DictionaryStorage<Swift.Int32, AppKit.ScreenContentHeadroomValues>  Swift   libswiftCore.dylib
+       1         96      96.0   Swift._DictionaryStorage<Swift.Int32, Swift.Bool>  Swift   libswiftCore.dylib
+       1         96      96.0   Swift._SetStorage<Swift.String>                   Swift   libswiftCore.dylib
+       1         96      96.0   _LSDefaults                                       ObjC    LaunchServices
+       1         96      96.0   _NSActivityAssertion                              ObjC    Foundation
+       1         96      96.0   _NSConcreteUserNotificationCenter                 ObjC    Foundation
+       1         96      96.0   icu::RuleBasedCollator                            C++     libicucore.A.dylib
+       1         96      96.0   std::__shared_ptr_emplace<MADServiceConnection>   C++     CoreAudio
+       1         96      96.0   std::__shared_ptr_emplace<std::recursive_mutex>   C++     AudioSession
+       5         80      16.0   CADisplay                                         ObjC    QuartzCore
+       5         80      16.0   NSMutableSet.cow (struct __cow_state_t)           C       CoreFoundation
+       1         80      80.0   ..__NSXPCInterfaceProxy_AudioAnalytics.ServerProtocol  ObjC    Foundation
+       1         80      80.0   AVCaptureProprietaryDefaultsSingleton._proprietaryDefaultsSourceQueueLabel (char[])  C       AVFCapture
+       1         80      80.0   BSRBSService                                      ObjC    BoardServices
+       1         80      80.0   BSServiceConnectionEndpointMonitor                ObjC    BoardServices
+       1         80      80.0   CMetalDeviceCache                                 ObjC    gameoverlayrenderer.dylib
+       1         80      80.0   CUINamedRenditionInfo._keyFormat (struct _renditionkeyfmt)  C       CoreUI
+       1         80      80.0   CUIRuntimeStatistics                              ObjC    CoreUI
+       1         80      80.0   ColorSyncCMM                                      CFType  ColorSync
+       1         80      80.0   FBSWorkspace                                      ObjC    FrontBoardServices
+       1         80      80.0   FigMemoryOrigin                                   CFType  CoreMedia
+       1         80      80.0   FigXPCServedObject                                CFType  CoreMedia
+       1         80      80.0   Gestures.UserConfigurationValue<Swift.Bool>       Swift   Gestures
+       1         80      80.0   HUDUserClientMainWindow                           ObjC    libMTLHud.dylib
+       1         80      80.0   MTLCompiler                                       ObjC    Metal
+       1         80      80.0   NSCGSScreenEDRProvider                            Swift   AppKit
+       1         80      80.0   NSFontManager                                     ObjC    AppKit
+       1         80      80.0   NSImageSymbolConfiguration                        ObjC    AppKit
+       1         80      80.0   NWConcrete_nw_context.cache (struct nw_context_cache)  C       Network
+       1         80      80.0   ScreenEDRCache                                    Swift   AppKit
+       1         80      80.0   ScreenLocalization                                Swift   AppKit
+       1         80      80.0   SecTask                                           CFType  Security
+       1         80      80.0   Swift.AsyncStream<MenuBarClientCore.MenuBarItemClientSession.State>._Storage<>  Swift   libswift_Concurrency.dylib
+       1         80      80.0   Swift._ContiguousArrayStorage<(rawOffset: Swift.Int, dstSavings: Swift.Int)>  Swift   libswiftCore.dylib
+       1         80      80.0   Swift._ContiguousArrayStorage<AppIntents.UndoManagerProvider>  Swift   libswiftCore.dylib
+       1         80      80.0   Swift._ContiguousArrayStorage<GenerativeModels.GenerativeModelsAvailability.Capabilities.Theme>  Swift   libswiftCore.dylib
+       1         80      80.0   TGlobalFontRegistryImp                            C++     libFontRegistry.dylib
+       1         80      80.0   _NSImageTypeData                                  ObjC    AppKit
+       1         80      80.0   _NSWidgetContentStyle                             ObjC    AppKit
+       1         80      80.0   _ProcessInfo                                      Swift   Foundation
+       1         80      80.0   _TimeZoneICU                                      Swift   Foundation
+       1         80      80.0   _TimeZoneICUResource                              Swift   Foundation
+       1         80      80.0   __NSXPCInterfaceProxy_IXAXPCProtocol              ObjC    Foundation
+       1         80      80.0   acv2::CodecDecoderFactory                         C++     AudioToolboxCore
+       1         80      80.0   icu::Normalizer2Impl                              C++     libicucore.A.dylib
+       1         80      80.0   std::__shared_ptr_emplace<caulk::synchronized<AQ::Server::CentralState, caulk::mach::unfair_recursive_lock, caulk::empty_atomic_interface<AQ::Server::CentralState>>>  C++     AudioToolbox
+       1         80      80.0   xpc_session_t                                     ObjC    libxpc.dylib
+       2         64      32.0   AvailabilityNotificationObservation               Swift   GenerativeModels
+       2         64      32.0   BSServiceInitiatingConnectionMultiplexer          ObjC    BoardServices
+       2         64      32.0   CUIPSDGradientOpacityStop                         ObjC    CoreUI
+       2         64      32.0   FigProcessInfo                                    CFType  CoreMedia
+       2         64      32.0   HALB_CFBundle                                     C++     CoreAudio
+       2         64      32.0   MTLSharedEventListenerInternal                    ObjC    Metal
+       2         64      32.0   MVKGPUCaptureScope                                C++     libMoltenVK.dylib
+       2         64      32.0   NSCustomReleaseData                               ObjC    AppKit
+       2         64      32.0   NSHIObject                                        ObjC    HIToolbox
+       2         64      32.0   NSTextTab                                         ObjC    UIFoundation
+       2         64      32.0   NSThreadSafeClassCache                            ObjC    AppKit
+       2         64      32.0   NSVBTestedFault                                   ObjC    ViewBridge
+       2         64      32.0   ObservationRegistrar.Extent                       Swift   libswiftObservation.dylib
+       2         64      32.0   TFontPathIndex                                    C++     libFontRegistry.dylib
+       2         64      32.0   __CharacterSetStorage                             Swift   Foundation
+       2         64      32.0   __NWInterface                                     Swift   Network
+       2         64      32.0   std::__shared_ptr_emplace<caulk::mach::unfair_lock>  C++     caulk
+       2         64      32.0   xpc_pointer_t                                     ObjC    libxpc.dylib
+       1         64      64.0   AGXG17SDevice._libraryBuilder (malloc)            C       AGXMetalG17X
+       1         64      64.0   AudioQueueOwner                                   C++     AudioToolbox
+       1         64      64.0   BKSHIDEventBaseAttributes                         ObjC    BackBoardServices
+       1         64      64.0   BSServiceMainRunLoopQueue                         ObjC    BoardServices
+       1         64      64.0   CAListenerProxy                                   C++     AudioToolbox
+       1         64      64.0   CCDonationXPCClient                               ObjC    CascadeSets
+       1         64      64.0   CMIOProprietaryDefaultsSource                     ObjC    AVFCapture
+       1         64      64.0   CSIndexConnection                                 ObjC    CoreSpotlight
+       1         64      64.0   CSPowerLog                                        ObjC    CoreSpotlight
+       1         64      64.0   CacheDeleteVolume                                 ObjC    CacheDelete
+       1         64      64.0   FPMTLMetricsClientInsightsWindow                  ObjC    libMTLHud.dylib
+       1         64      64.0   FigRegistry                                       CFType  CoreMedia
+       1         64      64.0   GLDBufferRec                                      C++     AppleMetalOpenGLRenderer
+       1         64      64.0   HALB_SharedBuffer                                 C++     CoreAudio
+       1         64      64.0   HALC_ProxySystem                                  C++     CoreAudio
+       1         64      64.0   IIO_Reader_AI                                     C++     ImageIO
+       1         64      64.0   IIO_Reader_ATX                                    C++     ImageIO
+       1         64      64.0   IIO_Reader_AppleJPEG                              C++     ImageIO
+       1         64      64.0   IIO_Reader_BMP                                    C++     ImageIO
+       1         64      64.0   IIO_Reader_CUR                                    C++     ImageIO
+       1         64      64.0   IIO_Reader_GIF                                    C++     ImageIO
+       1         64      64.0   IIO_Reader_ICNS                                   C++     ImageIO
+       1         64      64.0   IIO_Reader_ICO                                    C++     ImageIO
+       1         64      64.0   IIO_Reader_JP2                                    C++     ImageIO
+       1         64      64.0   IIO_Reader_KTX                                    C++     ImageIO
+       1         64      64.0   IIO_Reader_KTX2                                   C++     ImageIO
+       1         64      64.0   IIO_Reader_LibJPEG                                C++     ImageIO
+       1         64      64.0   IIO_Reader_MPO                                    C++     ImageIO
+       1         64      64.0   IIO_Reader_OpenEXR                                C++     ImageIO
+       1         64      64.0   IIO_Reader_PBM                                    C++     ImageIO
+       1         64      64.0   IIO_Reader_PDF                                    C++     ImageIO
+       1         64      64.0   IIO_Reader_PICT                                   C++     ImageIO
+       1         64      64.0   IIO_Reader_PNG                                    C++     ImageIO
+       1         64      64.0   IIO_Reader_PSD                                    C++     ImageIO
+       1         64      64.0   IIO_Reader_RAD                                    C++     ImageIO
+       1         64      64.0   IIO_Reader_SGI                                    C++     ImageIO
+       1         64      64.0   IIO_Reader_TGA                                    C++     ImageIO
+       1         64      64.0   IIO_Reader_TIFF                                   C++     ImageIO
+       1         64      64.0   LNProcessInstanceRegistryClient                   ObjC    AppIntents
+       1         64      64.0   LSSharedMemoryRef                                 CFType  LaunchServices
+       1         64      64.0   MTLIOAccelService                                 ObjC    Metal
+       1         64      64.0   MTLIOAccelServiceGlobalContext                    ObjC    Metal
+       1         64      64.0   MTLLoadedFile                                     ObjC    Metal
+       1         64      64.0   MTLLoader                                         ObjC    Metal
+       1         64      64.0   MTLLoader._global (malloc)                        C       Metal
+       1         64      64.0   NSAffineTransform                                 ObjC    Foundation
+       1         64      64.0   NSApplicationSceneWorkspace                       ObjC    AppKit
+       1         64      64.0   NSCoreDragManager                                 ObjC    AppKit
+       1         64      64.0   NSDockConnection                                  ObjC    AppKit
+       1         64      64.0   NSHelpManager                                     ObjC    AppKit
+       1         64      64.0   NSKVONotifying_NSRunningApplication._helpers (malloc[])  C       AppKit
+       1         64      64.0   NSNumberFormatter                                 ObjC    Foundation
+       1         64      64.0   NSRemoteViewControllerAuxiliary                   ObjC    ViewBridge
+       1         64      64.0   NSRunLoop                                         ObjC    CoreFoundation
+       1         64      64.0   NSVBCALayerHost                                   ObjC    ViewBridge
+       1         64      64.0   NSViewRemoteBridge                                ObjC    ViewBridge
+       1         64      64.0   NotifyDStateDumpManager                           C++     AudioToolboxCore
+       1         64      64.0   OS_os_workgroup                                   ObjC    libdispatch.dylib
+       1         64      64.0   RBSInheritance                                    ObjC    RunningBoardServices
+       1         64      64.0   RBSOpaqueProcessIdentity                          ObjC    RunningBoardServices
+       1         64      64.0   RBSProcessBundle                                  ObjC    RunningBoardServices
+       1         64      64.0   RemoteCacheable                                   C++     CarbonCore
+       1         64      64.0   SCService                                         C++     CarbonCore
+       1         64      64.0   ScreenSafeApertureCache                           Swift   AppKit
+       1         64      64.0   Security::AppleDbContext                          C++     Security
+       1         64      64.0   Swift.KeyPath<__C._WMWindow, Swift.Optional<__C._WMWindowTilingState>>  Swift   libswiftCore.dylib
+       1         64      64.0   Swift.ManagedBuffer<UIIntelligenceSupport.IntelligenceSupportAgentXPCConnection.State, __C.os_unfair_lock_s>  Swift   libswiftCore.dylib
+       1         64      64.0   Swift._ContiguousArrayStorage<Swift.Array<Swift.UInt8>>  Swift   libswiftCore.dylib
+       1         64      64.0   Swift._DequeBuffer<MenuBarClientCore.MenuBarItemClientSession.State>  Swift   libswift_Concurrency.dylib
+       1         64      64.0   TSMInputMethodInstance                            CFType  HIToolbox
+       1         64      64.0   WMClientWindowManager                             ObjC    WindowManagement
+       1         64      64.0   WineEventQueue                                    ObjC    winemac.so
+       1         64      64.0   _CFXPreferencesHandle                             ObjC    CoreFoundation
+       1         64      64.0   _NSDocumentRecentItemsMenuController              ObjC    AppKit
+       1         64      64.0   _NSKeyBindingStateActual                          ObjC    AppKit
+       1         64      64.0   _NSMainThread                                     ObjC    Foundation
+       1         64      64.0   __NSBundleTables                                  ObjC    Foundation
+       1         64      64.0   caulk::mach::os_workgroup_managed                 C++     caulk
+       1         64      64.0   icu::UnifiedCache                                 C++     libicucore.A.dylib
+       1         64      64.0   os_transaction_t                                  ObjC    libxpc.dylib
+       1         64      64.0   std::__shared_ptr_emplace<FrameworkConfiguration>  C++     CoreAnalytics
+       1         64      64.0   std::__shared_ptr_emplace<avas::client::CacheManager>  C++     AudioSession
+       1         64      64.0   std::__shared_ptr_emplace<avas::client::NotificationStateManager>  C++     AudioSession
+       1         64      64.0   std::__shared_ptr_emplace<caulk::lifetime_observed<std::unique_ptr<CA::SincKernel>, caulk::shared_instance_manager<CA::SincKernel>::observer>>  C++     AudioToolboxCore
+       1         64      64.0   std::__shared_ptr_emplace<std::unordered_map<MTLUINT256_t, NSObject<OS_dispatch_data>*, UnorderedContainerHash, UnorderedContainerHash>>  C++     Metal
+       1         64      64.0   std::__shared_ptr_emplace<std::unordered_map<unsigned int, HALC_ShellObjectReleaser<HALC_ShellDevice>>>  C++     CoreAudio
+       3         48      16.0   IOSurface                                         ObjC    IOSurface
+       3         48      16.0   NSImageArrayRepProvider                           ObjC    AppKit
+       3         48      16.0   UMUserPersonaContext                              ObjC    UserManagement
+       1         48      48.0   AGX::HAL300::EncoderComputeServiceCDMSubstreamProcessor  C++     AGXMetalG17X
+       1         48      48.0   AGXG17SDevice._commandBufferStoragePool (struct IOGPUMetalCommandBufferStoragePool)  C       AGXMetalG17X
+       1         48      48.0   BSMutableServiceInterface                         ObjC    BoardServices
+       1         48      48.0   BSServiceInitiator                                ObjC    BoardServices
+       1         48      48.0   BSSimpleAssertion                                 ObjC    BaseBoard
+       1         48      48.0   CAReporter                                        ObjC    libAudioStatistics.dylib
+       1         48      48.0   CDRecentInfo                                      ObjC    CacheDelete
+       1         48      48.0   CUIThemeGradient                                  ObjC    CoreUI
+       1         48      48.0   CollectionsInternal._DequeBuffer<()>              Swift   CollectionsInternal
+       1         48      48.0   FPCAMetalLayerAggregatedStatsShaderCompiler       ObjC    FramePacing
+       1         48      48.0   FigMemoryRecipient                                CFType  CoreMedia
+       1         48      48.0   FigPixelBufferRecipient                           CFType  CoreMedia
+       1         48      48.0   GLRBufferResource                                 C++     AppleMetalOpenGLRenderer
+       1         48      48.0   GLRResource                                       C++     AppleMetalOpenGLRenderer
+       1         48      48.0   GLRResourceListPool                               C++     AppleMetalOpenGLRenderer
+       1         48      48.0   GestureNodeCoordinatorRegistry                    Swift   Gestures
+       1         48      48.0   Gestures.InternTable<Gestures.GestureTrait.AttributeKey, Swift.String>  Swift   Gestures
+       1         48      48.0   Gestures.InternTable<Gestures.GestureTraitID, Gestures.(TraitLabel in $1a6a2f360)>  Swift   Gestures
+       1         48      48.0   HUDStateReporterManager                           ObjC    libMTLHud.dylib
+       1         48      48.0   IOSurfaceSharedEventListener._notificationPort (struct IONotificationPort)  C       IOSurface
+       1         48      48.0   IntelligenceSupportAgentXPCConnection             Swift   UIIntelligenceSupport
+       1         48      48.0   LNAppConnectionListener                           ObjC    AppIntents
+       1         48      48.0   MTLIOAccelService._notifyPort (struct IONotificationPort)  C       Metal
+       1         48      48.0   MTLIOAccelServiceGlobalContext._deviceNotifyPort (struct IONotificationPort)  C       Metal
+       1         48      48.0   MenuBarItemClientSession                          Swift   MenuBarClientCore
+       1         48      48.0   NSApplicationIntelligence                         Swift   AppKit
+       1         48      48.0   NSCGSDisplayConfiguration                         ObjC    AppKit
+       1         48      48.0   NSCGSScreenDisplaySetProvider                     Swift   AppKit
+       1         48      48.0   NSCGSScreenSafeApertureProvider                   Swift   AppKit
+       1         48      48.0   NSConcretePointerFunctions                        ObjC    Foundation
+       1         48      48.0   NSDictationManager                                ObjC    AppKit
+       1         48      48.0   NSKVONotifying_WineMetalLayer                     ObjC    winemac.so
+       1         48      48.0   NSKeyValueShareableObservanceKey                  ObjC    Foundation
+       1         48      48.0   NSMenuBarDisplayManager                           ObjC    AppKit
+       1         48      48.0   NSMenuFixedVisibleIndexDictionary                 Swift   AppKit
+       1         48      48.0   NSMenuKeyCache                                    Swift   AppKit
+       1         48      48.0   NSShadow                                          ObjC    UIFoundation
+       1         48      48.0   NSStuckGestureTracker                             ObjC    AppKit
+       1         48      48.0   NSUserDefaults.Global                             Swift   GenerativeModelsFoundation
+       1         48      48.0   NSVisualEffectViewCoreUIImpl                      ObjC    AppKit
+       1         48      48.0   NSWMStageInfo                                     ObjC    AppKit
+       1         48      48.0   NSWMWindowCoordinator                             ObjC    AppKit
+       1         48      48.0   NetworkAgentCache                                 Swift   Network
+       1         48      48.0   OSStateDumpManager                                C++     AudioToolboxCore
+       1         48      48.0   ObservableObjectPublisher                         Swift   Combine
+       1         48      48.0   RBSService                                        ObjC    RunningBoardServices
+       1         48      48.0   SLSRemoteViewEventClient                          ObjC    SkyLight
+       1         48      48.0   StandardAttachmentMaker<16u, cssm_spi_tp_funcs, &TPNameTable>  C++     Security
+       1         48      48.0   StandardAttachmentMaker<2u, cssm_spi_csp_funcs, &CSPNameTable>  C++     Security
+       1         48      48.0   StandardAttachmentMaker<32u, cssm_spi_ac_funcs, &ACNameTable>  C++     Security
+       1         48      48.0   StandardAttachmentMaker<4u, cssm_spi_dl_funcs, &DLNameTable>  C++     Security
+       1         48      48.0   StandardAttachmentMaker<8u, cssm_spi_cl_funcs, &CLNameTable>  C++     Security
+       1         48      48.0   Swift.AsyncStream<MenuBarClientCore.MenuBarItemClientSession.State>._Context<>  Swift   libswift_Concurrency.dylib
+       1         48      48.0   Swift.ManagedBuffer<AppKit.NSWMDeferredTransactionQueue.(State in $19b66764c), __C.os_unfair_lock_s>  Swift   libswiftCore.dylib
+       1         48      48.0   Swift.ManagedBuffer<UIIntelligenceSupport.IntelligenceCollectionCoordinator.(State in $1a26ff7c0), __C.os_unfair_lock_s>  Swift   libswiftCore.dylib
+       1         48      48.0   Swift._ContiguousArrayStorage<AppIntents.AppViewBridge & Swift.AnyObject>  Swift   libswiftCore.dylib
+       1         48      48.0   Swift._ContiguousArrayStorage<Foundation.Locale>  Swift   libswiftCore.dylib
+       1         48      48.0   Swift._ContiguousArrayStorage<GenerativeModels.GenerativeModelsAvailability.Capabilities.Accessories>  Swift   libswiftCore.dylib
+       1         48      48.0   Swift._ContiguousArrayStorage<GenerativeModels.GenerativeModelsAvailability.Capabilities.FacialHair>  Swift   libswiftCore.dylib
+       1         48      48.0   Swift._ContiguousArrayStorage<GenerativeModels.GenerativeModelsAvailability.Capabilities.Hair>  Swift   libswiftCore.dylib
+       1         48      48.0   Swift._ContiguousArrayStorage<GenerativeModels.GenerativeModelsAvailability.Capabilities.Headwear>  Swift   libswiftCore.dylib
+       1         48      48.0   Swift._ContiguousArrayStorage<GenerativeModels.GenerativeModelsAvailability.Capabilities.ImageAspectRatio>  Swift   libswiftCore.dylib
+       1         48      48.0   Swift._ContiguousArrayStorage<GenerativeModels.GenerativeModelsAvailability.Capabilities.ImageSize>  Swift   libswiftCore.dylib
+       1         48      48.0   Swift._ContiguousArrayStorage<GenerativeModels.GenerativeModelsAvailability.Capabilities.Style>  Swift   libswiftCore.dylib
+       1         48      48.0   Swift._ContiguousArrayStorage<Gestures.GestureNodeTelemetry & Swift.AnyObject>  Swift   libswiftCore.dylib
+       1         48      48.0   Swift._ContiguousArrayStorage<SwiftUI.Solarium.(EnablementEntry in $1a11a6324)>  Swift   libswiftCore.dylib
+       1         48      48.0   Swift._ContiguousArrayStorage<__C.NSScreen>       Swift   libswiftCore.dylib
+       1         48      48.0   Swift._DequeBuffer<()>                            Swift   libswift_Concurrency.dylib
+       1         48      48.0   Swift._SwiftDeferredNSDictionary<Swift.String, __C.NSValue>  Swift   libswiftCore.dylib
+       1         48      48.0   TFileFragmentCache                                C++     libFontParser.dylib
+       1         48      48.0   TUINSCursorUISwitcher                             ObjC    TextInputUIMacHelper
+       1         48      48.0   TokenBucket                                       Swift   AudioAnalytics
+       1         48      48.0   UMUserManager                                     ObjC    UserManagement
+       1         48      48.0   WineOpenGLContext                                 ObjC    winemac.so
+       1         48      48.0   XPCRelaunchNotificationHandler                    Swift   UIIntelligenceSupport
+       1         48      48.0   XPCServerProxy                                    Swift   AudioAnalytics
+       1         48      48.0   __NSSwiftData                                     Swift   Foundation
+       1         48      48.0   icu::Locale                                       C++     libicucore.A.dylib
+       1         48      48.0   std::__function::__func<bool caulk::cf_preferences::monitor::add_handler<bool>(__CFString const*, __CFString const*, std::optional<bool> (*)(void const*), std::function<void (bool)> const&)::'lambda'(void const*), bool (void const*)>  C++     AudioToolbox
+       1         48      48.0   std::__function::__func<bool caulk::cf_preferences::monitor::add_handler<caulk::cf_preferences::log_level>(__CFString const*, __CFString const*, std::optional<caulk::cf_preferences::log_level> (*)(void const*), std::function<void (caulk::cf_preferences::log_level)> const&)::'lambda'(void const*), bool (void const*)>  C++     AudioToolbox
+       1         48      48.0   std::__function::__func<bool caulk::cf_preferences::monitor::add_handler<long long>(__CFString const*, __CFString const*, std::optional<long long> (*)(void const*), std::function<void (long long)> const&)::'lambda'(void const*), bool (void const*)>  C++     AudioToolboxCore
+       1         48      48.0   std::__shared_ptr_emplace<AMCP::Log::AMCP_Scope_Registry>  C++     CoreAudio
+       1         48      48.0   std::__shared_ptr_emplace<AMCP::Log::Scope>       C++     CoreAudio
+       1         48      48.0   std::__shared_ptr_emplace<MTDFilter>              C++     CoreAudio
+       1         48      48.0   std::__shared_ptr_emplace<WS::Shmem>              C++     SkyLight
+       1         48      48.0   std::__shared_ptr_emplace<caulk::details::lifetime_guard_base<AQ::Server::RemoteClient>::control_block>  C++     AudioToolbox
+       1         48      48.0   std::__shared_ptr_emplace<caulk::details::lifetime_guard_base<caulk::alloc::page_cache_monitor>::control_block>  C++     caulk
+       1         48      48.0   std::__shared_ptr_emplace<std::vector<HALCFPlugIn*>>  C++     CoreAudio
+       1         48      48.0   std::__shared_ptr_emplace<std::vector<HALC_ProxyNotifications::Listener>>  C++     CoreAudio
+       1         48      48.0   std::__shared_ptr_emplace<std::vector<HALC_ProxyObjectMap::ObjectInfo>>  C++     CoreAudio
+       1         48      48.0   std::__shared_ptr_emplace<std::vector<HALC_ShellObjectMap::ObjectInfo>>  C++     CoreAudio
+       1         48      48.0   std::__shared_ptr_emplace<std::vector<HALObjectMap_Statics::ObjectInfo>>  C++     CoreAudio
+       1         48      48.0   std::__shared_ptr_emplace<std::vector<HALPlugIn*>>  C++     CoreAudio
+       1         48      48.0   std::__shared_ptr_emplace<std::vector<HALPlugInManagement::MatchingInfo*>>  C++     CoreAudio
+       1         48      48.0   std::__shared_ptr_pointer<CGSBacktrace*, void (*)(CGSBacktrace*)>  C++     SkyLight
+       2         32      16.0   AnyCancellable.lock (malloc)                              Combine
+       2         32      16.0   CPXLaunchServicesInterface                        ObjC    SkyLight
+       2         32      16.0   Combine.AsyncPublisher<(extension in Foundation):__C.NSNotificationCenter.Publisher>.Inner<>.lock (malloc)          Combine
+       2         32      16.0   Foundation.Notification.(Subscription in $191b5ac08)<Combine.AsyncPublisher<(extension in Foundation):__C.NSNotificationCenter.Publisher>.Inner<>>.downstreamLock (malloc)          Foundation
+       2         32      16.0   Foundation.Notification.(Subscription in $191b5ac08)<Combine.AsyncPublisher<(extension in Foundation):__C.NSNotificationCenter.Publisher>.Inner<>>.lock (malloc)          Foundation
+       2         32      16.0   NSObject                                          ObjC    libobjc.A.dylib
+       2         32      16.0   _NSCGSWindowOrderingGroup                         ObjC    AppKit
+       2         32      16.0   __NWInterface.lock (malloc)                               Network
+       1         32      32.0   AVRetainReleaseWeakReference                      ObjC    AVFCore
+       1         32      32.0   AppAppKitBridge                                   Swift   _AppIntents_AppKit
+       1         32      32.0   AppManagerXPCCache                                Swift   AppIntents
+       1         32      32.0   AtomicBoolValueStorage                            Swift   Gestures
+       1         32      32.0   Availability                                      Swift   WritingToolsUI
+       1         32      32.0   BSMachServiceAliases                              ObjC    BaseBoard
+       1         32      32.0   BSMutableIntegerMap                               ObjC    BaseBoard
+       1         32      32.0   BSOrderedDictionaryKeyStrategy                    ObjC    BaseBoard
+       1         32      32.0   BSServiceCompoundQueue                            ObjC    BoardServices
+       1         32      32.0   BSServiceQuality                                  ObjC    BoardServices
+       1         32      32.0   BSServicesConfiguration                           ObjC    BoardServices
+       1         32      32.0   CAMediaTimingFunctionBuiltin                      ObjC    QuartzCore
+       1         32      32.0   CAShapeLayer                                      ObjC    QuartzCore
+       1         32      32.0   CCDonationXPCClientFactory                        ObjC    CascadeSets
+       1         32      32.0   CDPurgeableResultCache                            ObjC    CacheDelete
+       1         32      32.0   CFMainExecutor                                    Swift   libswift_Concurrency.dylib
+       1         32      32.0   CGImageSource                                     CFType  ImageIO
+       1         32      32.0   FBSWorkspaceCoupler                               ObjC    FrontBoardServices
+       1         32      32.0   FPMTLMetricsClientMetricCollection                ObjC    FramePacing
+       1         32      32.0   GestureNodeTelemetryBus                           Swift   Gestures
+       1         32      32.0   HUDUserClientMetricGroup                          ObjC    libMTLHud.dylib
+       1         32      32.0   IAEventDispatcher                                 ObjC    InputAnalytics
+       1         32      32.0   IAXPCClient                                       ObjC    InputAnalytics
+       1         32      32.0   ICU.ResourceBundle                                Swift   Foundation
+       1         32      32.0   IIOMemoryHash                                     C++     ImageIO
+       1         32      32.0   IOGPUMemoryInfo                                   ObjC    IOGPU
+       1         32      32.0   IOSurfaceSharedEventListener                      ObjC    IOSurface
+       1         32      32.0   IntelligenceCollectionCoordinator                 Swift   UIIntelligenceSupport
+       1         32      32.0   MBMenuBarItemManager                              ObjC    MenuBarClientCore
+       1         32      32.0   MTLCaptureManager                                 ObjC    Metal
+       1         32      32.0   MTLLoadedFileContentsWrapper                      ObjC    Metal
+       1         32      32.0   MVKBlockObserver                                  ObjC    libMoltenVK.dylib
+       1         32      32.0   MetalViewSwapChain                                ObjC    winemac.so
+       1         32      32.0   NSAccessibilityNotificationTable                  ObjC    AppKit
+       1         32      32.0   NSCGSScreenEDRObserver                            Swift   AppKit
+       1         32      32.0   NSCGSScreenSafeApertureObserver                   Swift   AppKit
+       1         32      32.0   NSCellMouseTrackingInfo                           ObjC    AppKit
+       1         32      32.0   NSCoreDockScreenDockProvider                      Swift   AppKit
+       1         32      32.0   NSFocusStack                                      ObjC    AppKit
+       1         32      32.0   NSIndexPath                                       ObjC    Foundation
+       1         32      32.0   NSKVONotifying_NSSystemAppearanceProxy            ObjC    AppKit
+       1         32      32.0   NSLifeguard                                       ObjC    AppKit
+       1         32      32.0   NSMenuBarWindowManager                            ObjC    AppKit
+       1         32      32.0   NSMenuKEUniquer                                   ObjC    AppKit
+       1         32      32.0   NSMutableIndexSet                                 ObjC    Foundation
+       1         32      32.0   NSScreenLayout                                    ObjC    AppKit
+       1         32      32.0   NSSelfExpression                                  ObjC    Foundation
+       1         32      32.0   NSUIActivityManager                               ObjC    AppKit
+       1         32      32.0   NSVBHostAppAuxiliaryConnection                    ObjC    ViewBridge
+       1         32      32.0   NSWindowMenuItem                                  ObjC    AppKit
+       1         32      32.0   NWConcrete_nw_context.identifier (char[])         C       Network
+       1         32      32.0   OS_nw_dictionary                                  ObjC    Network
+       1         32      32.0   ParserBlendDictionary                             C++     libFontParser.dylib
+       1         32      32.0   ParserPrivateBlendDictionary                      C++     libFontParser.dylib
+       1         32      32.0   RBSProcessIdentifier                              ObjC    RunningBoardServices
+       1         32      32.0   RBSProcessInstance                                ObjC    RunningBoardServices
+       1         32      32.0   RBSWorkloop                                       ObjC    RunningBoardServices
+       1         32      32.0   RateLimiter                                       Swift   AudioAnalytics
+       1         32      32.0   ReporterIDGenerator                               Swift   AudioAnalytics
+       1         32      32.0   SLSecureCursorAssertionManager                    ObjC    SkyLight
+       1         32      32.0   Swift.ManagedBuffer<GenerativeModels.GenerativeModelsAvailability.HardwareEligibilityCache, __C.os_unfair_lock_s>  Swift   libswiftCore.dylib
+       1         32      32.0   Swift.ManagedBuffer<Swift.Bool, __C.os_unfair_lock_s>  Swift   libswiftCore.dylib
+       1         32      32.0   Swift.SwiftDeferredNSArray                        Swift   libswiftCore.dylib
+       1         32      32.0   TFontFamilyNameIndex                              C++     libFontRegistry.dylib
+       1         32      32.0   TFontFullNameIndex                                C++     libFontRegistry.dylib
+       1         32      32.0   TFontPostScriptNameAliasesIndex                   C++     libFontRegistry.dylib
+       1         32      32.0   TFontPostScriptNameIndex                          C++     libFontRegistry.dylib
+       1         32      32.0   TParserPrivateDictionary                          C++     libFontParser.dylib
+       1         32      32.0   TType1FontType2CharStringHandler                  C++     libFontParser.dylib
+       1         32      32.0   TUICursorAccessoryAssertionController             ObjC    TextInputUIMacHelper
+       1         32      32.0   TUINSCursorLocationCache                          ObjC    TextInputUIMacHelper
+       1         32      32.0   UndoManagerCache                                  Swift   AppIntents
+       1         32      32.0   XPCSession                                        Swift   libswiftXPC.dylib
+       1         32      32.0   XTFontStaticRegistry                              ObjC    libFontRegistry.dylib
+       1         32      32.0   _CSStore2DataContainer                            ObjC    CoreServicesStore
+       1         32      32.0   _FPMetadata                                       ObjC    libFontParser.dylib
+       1         32      32.0   _LSDServiceDomain                                 ObjC    LaunchServices
+       1         32      32.0   _NSCGSWindowLocalOrderingState                    ObjC    AppKit
+       1         32      32.0   _NSCGSWindowOrdering                              ObjC    AppKit
+       1         32      32.0   _NSCGSWindowUniformCornerRadiusMask               ObjC    AppKit
+       1         32      32.0   _NSDisplayOperationStack                          ObjC    AppKit
+       1         32      32.0   _NSGestureExclusiveViewManager                    ObjC    AppKit
+       1         32      32.0   _NSLocalNotificationCenter                        ObjC    Foundation
+       1         32      32.0   _NSMenuItemHotKeyManager                          ObjC    AppKit
+       1         32      32.0   _NSSwiftCalendar                                  Swift   Foundation
+       1         32      32.0   _NSViewNotification                               ObjC    AppKit
+       1         32      32.0   caulk::alloc::exported_resource<caulk::alloc::resource<caulk::alloc::zeroing_allocator<caulk::alloc::malloc_zone_allocator>, caulk::alloc::memory_resource>, caulk::alloc::memory_resource, caulk::memory_resource>  C++     caulk
+       1         32      32.0   icu::BytesDictionaryMatcher                       C++     libicucore.A.dylib
+       1         32      32.0   icu::SharedObject                                 C++     libicucore.A.dylib
+       1         32      32.0   std::__function::__func<avas::client::SessionCore::createSessionInServer()::$_0, void ()>  C++     AudioSession
+       1         32      32.0   std::__shared_ptr_emplace<HAL::Client::Listener_List>  C++     CoreAudio
+       1         32      32.0   std::__shared_ptr_emplace<MTDClientPropertyListeners>  C++     CoreAudio
+       1         32      32.0   std::__shared_ptr_emplace<caulk::mach::unfair_recursive_lock>  C++     AudioToolbox
+       1         32      32.0   std::__shared_ptr_pointer<APComponent_Carbon*, std::shared_ptr<APComponent_Carbon>::__shared_ptr_default_delete<APComponent_Carbon, APComponent_Carbon>>  C++     AudioToolboxCore
+       1         32      32.0   std::__shared_ptr_pointer<CEM::ReadOnlyFile<char>*, std::shared_ptr<CEM::ReadOnlyFile<char>>::__shared_ptr_default_delete<CEM::ReadOnlyFile<char>, CEM::ReadOnlyFile<char>>>  C++     CoreEmoji
+       1         32      32.0   std::__shared_ptr_pointer<CEM::ReadOnlyFile<unsigned short>*, std::shared_ptr<CEM::ReadOnlyFile<unsigned short>>::__shared_ptr_default_delete<CEM::ReadOnlyFile<unsigned short>, CEM::ReadOnlyFile<unsigned short>>>  C++     CoreEmoji
+       1         32      32.0   std::__shared_ptr_pointer<MTLCompilerCache*, std::shared_ptr<MTLCompilerCache>::__shared_ptr_default_delete<MTLCompilerCache, MTLCompilerCache>>  C++     Metal
+       1         32      32.0   std::__shared_ptr_pointer<PowerUsageWatchdog::Impl*>  C++     AudioToolbox
+       1         32      32.0   std::__shared_ptr_pointer<avas::client::SessionCoreLegacy_macOS*, std::shared_ptr<avas::client::SessionCoreLegacy_macOS>::__shared_ptr_default_delete<avas::client::SessionCoreLegacy_macOS, avas::client::SessionCoreLegacy_macOS>>  C++     AudioSession
+       1         32      32.0   std::__shared_ptr_pointer<avas::client::XPCConnection*, std::shared_ptr<avas::client::XPCConnection>::__shared_ptr_default_delete<avas::client::XPCConnection, avas::client::XPCConnection>>  C++     AudioSession
+       1         16      16.0   AGXG17SDevice._pipelineLibraryBuilder (struct MTLPipelineLibraryBuilder)  C       AGXMetalG17X
+       1         16      16.0   AGXG17XFamilyBinaryArchive._linkResolver (unique_ptr<MTLArchiveLinkResolver>)  C++     AGXMetalG17X
+       1         16      16.0   AGXG17XFamilyBinaryArchive._mtlScriptBuilder (unique_ptr<MTLMetalScriptBuilder>)  C++     AGXMetalG17X
+       1         16      16.0   AVAudioSession                                    ObjC    AudioSession
+       1         16      16.0   AVAudioSession._impl (malloc)                     C       AudioSession
+       1         16      16.0   AVAudioSessionCallbackDispatcher                  ObjC    AudioSession
+       1         16      16.0   AppNotificationEventClient                        Swift   AppIntents
+       1         16      16.0   AudioAnalyticsReporter                            ObjC    AudioAnalytics
+       1         16      16.0   AudioComponentRegistrarClient                     ObjC    AudioToolboxCore
+       1         16      16.0   BKSHIDEventDeferringEnvironment                   ObjC    BackBoardServices
+       1         16      16.0   BKSHIDServiceConnectionFactory                    ObjC    BackBoardServices
+       1         16      16.0   CALocalDisplay                                    ObjC    QuartzCore
+       1         16      16.0   CFTaskExecutor                                    Swift   libswift_Concurrency.dylib
+       1         16      16.0   CSDeviceListener                                  ObjC    CoreSpotlight
+       1         16      16.0   DefaultAllocator                                  C++     Security
+       1         16      16.0   FBSPseudoSceneUpdater                             ObjC    FrontBoardServices
+       1         16      16.0   FPMTLMetricsGPUTimingListenerObjectInternal       ObjC    FramePacing
+       1         16      16.0   FPMTLMetricsMetricListenerObjectInternal          ObjC    FramePacing
+       1         16      16.0   GestureNodeLogger                                 Swift   Gestures
+       1         16      16.0   HALDefaultDeviceProperty                          C++     CoreAudio
+       1         16      16.0   HALDeviceList                                     C++     CoreAudio
+       1         16      16.0   HALRunLoopProperty                                C++     CoreAudio
+       1         16      16.0   HUDFPMTLMetricsListener                           ObjC    libMTLHud.dylib
+       1         16      16.0   HUDKeyboardEventHandler                           ObjC    libMTLHud.dylib
+       1         16      16.0   LNAppContext                                      Swift   AppIntents
+       1         16      16.0   MTLHUDConfigExternal                              ObjC    libMTLHud.dylib
+       1         16      16.0   NSAppleEventManager                               ObjC    Foundation
+       1         16      16.0   NSCFTimer                                         ObjC    Foundation
+       1         16      16.0   NSCGSScreenLocalizationProvider                   Swift   AppKit
+       1         16      16.0   NSIndexPath._indexes (uint64_t[])                 C       Foundation
+       1         16      16.0   NSKVONotifying_NSWorkspace                        ObjC    AppKit
+       1         16      16.0   NSLSNotificationHelperCountedSet                  ObjC    AppKit
+       1         16      16.0   NSMenuBarItemManagerDelegate                      ObjC    AppKit
+       1         16      16.0   NSMutableOrderedSet.cow (struct __cow_state_t)    C       CoreFoundation
+       1         16      16.0   NSNullContentStyle                                ObjC    AppKit
+       1         16      16.0   NSRemoteViewHostAppListenerDelegate               ObjC    ViewBridge
+       1         16      16.0   NSScreenMenuBarProvider                           Swift   AppKit
+       1         16      16.0   NSScreenSystemUIProvider                          Swift   AppKit
+       1         16      16.0   NSThemeFrameBackgroundDelegate                    ObjC    AppKit
+       1         16      16.0   NSWMDeferredTransactionQueue                      Swift   AppKit
+       1         16      16.0   ObservableObjectPublisher.lock (malloc)                   Combine
+       1         16      16.0   PowerUsageWatchdog::Impl::populateClientLoggers()::CaulkLogClientLogger  C++     AudioToolbox
+       1         16      16.0   PowerUsageWatchdog::Impl::populateClientLoggers()::PowerLogClientLogger  C++     AudioToolbox
+       1         16      16.0   RBSAcquisitionCompletionAttribute                 ObjC    RunningBoardServices
+       1         16      16.0   XTypeXPCClient                                    ObjC    libFontRegistry.dylib
+       1         16      16.0   _MTLDeviceNotifier                                ObjC    Metal
+       1         16      16.0   _NSAppearanceCustomizationProxy                   ObjC    AppKit
+       1         16      16.0   _NSCGSDisplayConfigurationChangeObserver          ObjC    AppKit
+       1         16      16.0   _NSMenuShortcutUpdater                            ObjC    AppKit
+       1         16      16.0   _NSSelectorSet                                    ObjC    AppKit
+       1         16      16.0   _NSWindowSpringLoadingController                  ObjC    AppKit
+       1         16      16.0   _NSZeroData                                       ObjC    Foundation
+       1         16      16.0   _SLSRemoteViewEventClientDefaultConfig            ObjC    SkyLight
+

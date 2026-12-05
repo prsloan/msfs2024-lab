@@ -1503,3 +1503,26 @@ sample point however they are placed, so the remaining lever is fewer copies/sam
   memory. heapUsage[0] = currentAllocatedSize matches what is in use (7.5 GB); it does not include the 19 GB the
   driver holds back. Counting that as usage would tell the game it uses 3 times what it does.
 - Frame rate after the stall: 36-40 fps at JFK at night, 93-107 in the menus.
+
+## Run 80: the 19 GB found and removed (B-16): tile buffers of the attachment-less render pass, JFK, 2026-12-04 22:55
+- Found by the user outside this session (tools/probes/footprint-menu.*, footprint-flight.*, heap-*.txt,
+  metal-res*.trace): in flight the process owns unmapped graphics regions of 3,072, 2,304 and 2,176 MiB, two of
+  each (14.75 GiB), and 3,304 blocks of 512 KiB (1,652 MiB); none of them in the menus. They are the driver's tile
+  buffers for vkd3d-proton's render pass without attachments (D3D12 draws that only write UAVs): 16384x16384, which
+  MoltenVK capped at 64 layers (Highball 0011, 2^34 pixel-layers). One set for each of two render contexts, wired
+  until exit, not in MTLDevice.currentAllocatedSize. This corrects run 79's reading (a load-in transient).
+- Patches (the user's): MoltenVK 0032 lowers the cap to 2^28 pixel-layers and counts samples; vkd3d-proton 0012
+  gives such a pass the bounding box of the D3D12 viewports as render area. Review change to 0012: the bound is also
+  applied after vkd3d interrupts a pass (VKD3D_RENDERING_SUSPENDED is vkd3d's own state there, the pass starts
+  again with a plain vkCmdBeginRendering and would go back to 16384x16384).
+- Stack run80-tile-memory: MoltenVK 74cf5497, d3d12core 756ec888, line as run 79.
+- Two failed starts first, my packaging: "unimplemented function d3d12core.dll.D3D12GetInterface". The new
+  d3d12core.dll lacked Wine's builtin marker (README, Rebuilding). I first blamed the strip option; wrong.
+- Result in flight at JFK, against run 79:
+  - footprint 15-16 GB (31-32.8); graphics 7.5 GB (21.7-23.2); unmapped graphics 4.6-4.8 GB in 516-532 regions
+    (18.6 GB in 533); no unmapped region of 200 MiB or more; other unmapped 142 MB (1,641 MB).
+  - driver: allocated 13.7 GB (28.0), in use 7.6 GB (7.5), parameter buffers 0.26 GB (1.0).
+  - Vulkan device memory 5.5 GB, as before.
+  - load-in: slowest 30 s averaged 21 fps (2 fps for about 150 s in run 79); 44-45 fps in flight (36-40).
+- Visual check (user, JFK at night): looks great, nothing missing. More testing planned for 2026-12-05 before this
+  becomes current.

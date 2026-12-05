@@ -112,6 +112,10 @@ tree's files, and its commits 0001-0004 match the saved diffs of Highball's port
   `.so` files `strip -x` and signed ad hoc; then the bridge detour on `ntdll.dll`. Details: `notes/backup-fex-20261202-README.md` and findings,
   runs 43-46.
 - vkd3d-proton: findings, "Run 52 (HB_FAULTSTAT) - what faults" (the negative-cache build).
+  After `ninja -C build`: `x86_64-w64-mingw32-strip --strip-unneeded` on `build/libs/d3d12core/d3d12core.dll`, then write
+  Wine's builtin marker into it ("Wine builtin DLL" and 16 zero bytes at file offset 0x40). The runner's
+  `lib/wine/aarch64-windows` only loads DLLs that carry the marker; without it Wine uses its own stub and the game stops
+  with "unimplemented function d3d12core.dll.D3D12GetInterface" (run 80, first two attempts).
 
 ## Not here
 

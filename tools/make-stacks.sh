@@ -162,3 +162,9 @@ write run79-memstat ea5cb303 0b681129 b122bde0 d44a5719 msfs2024-launch-options-
 set it: no DXVK_CONFIG (neither dxgi.maxVideoMemoryBudget nor dxgi.maxDeviceMemory), VKD3D_CONFIG adds
 log_memory_budget, VKD3D_DEBUG=warn, HB_MVK_NO_LOSSLESS=0. To find where the 19 GB of unmapped graphics memory
 comes from (B-16)." async
+
+write run80-tile-memory ea5cb303 0b681129 756ec888 74cf5497 msfs2024-launch-options-run80-tile-memory.txt \
+"run79-memstat + MoltenVK 74cf5497 (0032: a render pass without attachments keeps width x height x samples x layers within
+2^28, was 2^34) + d3d12core 756ec888 (vkd3d-proton 0012: such a pass takes the bounding box of the D3D12 viewports as its
+render area, not 16384x16384; also after vkd3d interrupts the pass). The driver kept 7.4 GB of tile buffers for each of
+two render contexts for the 16384x16384x64 pass (footprint-flight.txt). Same line as run 79 (B-16)." async
