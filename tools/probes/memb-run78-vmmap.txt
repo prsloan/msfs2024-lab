@@ -1,0 +1,140 @@
+Process:         wine [21012]
+Path:            /Users/*/Library/Application Support/notproton/*/wine.app/Contents/MacOS/wine
+Load Address:    0x172594000
+Identifier:      wine
+Version:         11.21 (0)
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  launchd [1]
+Target Type:     live task (Roots Present)
+
+Date/Time:       2026-12-04 16:12:05.597 -0800
+Launch Time:     2026-12-04 15:59:19.004 -0800
+OS Version:      macOS 27.3 (26C5056a)
+Report Version:  7
+Analysis Tool:   /usr/bin/vmmap
+
+Physical footprint:         30.1G
+Physical footprint (peak):  31.9G
+Idle exit:                  untracked
+----
+
+ReadOnly portion of Libraries: Total=3.0G resident=660.3M(21%) swapped_out_or_unallocated=2.4G(79%)
+Writable regions: Total=69.9G written=26.3G(38%) resident=23.7G(34%) swapped_out=4.5G(6%) unallocated=41.7G(60%)
+
+                                VIRTUAL RESIDENT    DIRTY  SWAPPED VOLATILE   NONVOL    EMPTY   REGION 
+REGION TYPE                        SIZE     SIZE     SIZE     SIZE     SIZE     SIZE     SIZE    COUNT (non-coalesced) 
+===========                     ======= ========    =====  ======= ========   ======    =====  ======= 
+Accelerate Framework               128K      32K      16K     112K       0K      32K       0K        1 
+Activity Tracing                   256K      16K      32K       0K       0K      16K       0K        1 
+App-Specific Tag 2                   8K       4K       4K       0K       0K       0K       0K        2 
+CG Image                          16.0M    9416K    9416K    6964K       0K       0K       0K        2 
+ColorSync                            4K       0K       0K       0K       0K       0K       0K        1 
+CoreAnimation                     6148K      88K      20K     388K       0K      88K       0K       28 
+CoreGraphics                        12K       4K       4K       0K       0K       0K       0K        2 
+Deferred Reclaim                  64.0M      16K      16K       0K       0K       0K       0K        1 
+Dyld Private Memory                128K       0K       0K      80K       0K       0K       0K        1 
+Foundation                          16K       0K       0K       0K       0K       0K       0K        1 
+Guard                            385.0G       0K       0K       0K       0K       0K       0K        1 
+IOAccelerator                     1696K    1696K    1696K       0K       0K       0K       0K       36 
+IOAccelerator (graphics)           2.9G   578.8M     2.1G   180.7M       0K   578.8M   198.2M     8531 
+IOKit                              168K     120K     120K       0K       0K      16K       0K       12 
+IOSurface                         17.3M    4464K    17.3M       0K       0K    4464K       0K        5 
+Image IO                          8220K       8K       4K       4K       0K       0K    8220K        8 
+Malloc                              16K       0K       0K      16K       0K       0K       0K        1         see MALLOC ZONE table below
+Malloc (empty)                     160K      12K       0K     140K       0K       0K       0K       10         see MALLOC ZONE table below
+Malloc Guard Page                 3444K       4K       4K       0K       0K       0K       0K        4         see MALLOC ZONE table below
+Malloc Large                     161.3M    96.8M    96.8M    41.3M       0K       0K    8224K       44         see MALLOC ZONE table below
+Malloc Large (empty)              23.8M     160K     160K    23.6M       0K       0K       0K        2         see MALLOC ZONE table below
+Malloc Large (reserved)           5824K       0K       0K       0K       0K       0K       0K        1         see MALLOC ZONE table below
+Malloc Metadata                   1156K      28K      28K    1092K       0K       0K       0K        7         see MALLOC ZONE table below
+Malloc Metadata metadata          4872K    2256K    2256K    1632K       0K       0K       0K       12         see MALLOC ZONE table below
+Malloc Nano metadata               224K     192K     192K      16K       0K       0K       0K        7         see MALLOC ZONE table below
+Malloc Small                     675.1M   234.4M   234.4M   408.7M       0K       0K    1056K      224         see MALLOC ZONE table below
+Malloc Small (empty)              12.9M    1072K    1072K    4528K       0K       0K       0K       12         see MALLOC ZONE table below
+Malloc Tiny                       4096K     160K     160K      32K       0K       0K       0K        1         see MALLOC ZONE table below
+OS Alloc Once                       12K       8K       8K       0K       0K       0K       0K        2 
+Stack                             14.7M     976K     960K     132K       0K       0K       0K      134 
+Stack Guard                       56.1M       0K       0K       0K       0K       0K       0K       12 
+Untagged                         204.4G     3.4G     3.4G     3.7G       0K      16K       0K    51400 
+Untagged (reserved)               33.8G       0K       0K       0K       0K       0K       0K     1704         reserved VM address space (unallocated)
+__AUTH                            5810K    1789K     305K     205K       0K       0K       0K      557 
+__AUTH_CONST                     100.9M    29.4M       0K       0K       0K       0K       0K     1070 
+__CTF                               824      824       0K       0K       0K       0K       0K        1 
+__DATA                            42.0M    7117K    1392K    1108K       0K       0K       0K     1100 
+__DATA_CONST                      41.6M    15.8M     508K    1908K       0K       0K       0K     1141 
+__DATA_DIRTY                      16.7M    4481K    1123K     682K       0K       0K       0K     1012 
+__FONT_DATA                        2352     2352       0K       0K       0K       0K       0K        1 
+__GLSLBUILTINS                    5176K       0K       0K       0K       0K       0K       0K        1 
+__LINKEDIT                         1.6G    45.8M      28K      36K       0K       0K       0K       67 
+__OBJC_RO                        119.0M    52.4M       0K       0K       0K       0K       0K        1 
+__OBJC_RW                         2757K    2245K      37K       0K       0K       0K       0K        1 
+__TEXT                             1.4G   614.4M      48K      16K       0K       0K       0K     1229 
+__TPRO_CONST                       132K      48K      48K      48K       0K       0K       0K        4 
+mapped file                        1.1G   262.1M    4916K    12.8M       0K       0K       0K      787 
+owned unmapped                   856.0M   852.0M   852.0M       0K       0K       0K       0K     1712 
+owned unmapped (graphics)         18.9G    18.5G    18.3G   417.5M       0K       0K       0K      523 
+owned unmapped (network)           128K     128K       0K       0K       0K       0K       0K        2 
+page table in kernel              52.4M    52.4M    52.4M       0K       0K       0K       0K        1 
+shared memory                    141.8M     484K     484K    22.7M       0K       0K       0K       45 
+unused but dirty shlib __DATA      347K     158K     158K     188K       0K       0K       0K      295 
+===========                     ======= ========    =====  ======= ========   ======    =====  ======= 
+TOTAL                            651.6G    24.8G    25.0G     4.8G       0K   583.3M   215.3M    71760 
+TOTAL, minus reserved VM space   617.8G    24.8G    25.0G     4.8G       0K   583.3M   215.3M    71760 
+
+                                              VIRTUAL   RESIDENT      DIRTY    SWAPPED ALLOCATION      BYTES DIRTY+SWAP          REGION
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+===========                                   =======  =========  =========  =========  =========  =========  =========  ======  ======
+DefaultMallocZone_0x176acf000                  847.2M     334.2M     334.2M     455.5M     913181     725.4M      64.3M      9%     264
+DefaultPurgeableMallocZone_0x70040fd000         9296K         0K         0K        16K          3      9280K         0K      0%       4
+caulk::audio_buffer_resource_0x7038920000       1056K        96K        96K       240K         26       101K       235K     70%       5
+QuartzCore_0x700281d000                          688K       368K       368K       208K       1267       100K       476K     83%      19
+LSBindingEvaluator_0x70035fc000                  160K         0K         0K       160K          0         0K       160K    100%       2
+caulk::global_page_cache_0x7749389a48            144K        12K         0K       124K          0         0K       124K    100%       9
+objc-class_rw_t_0x176b8e000                      128K       112K       112K        16K       3446        81K        47K     37%       6
+caulk::realtime_safe_resource_0x7749389b28        32K         0K         0K        32K          2         32        32K    100%       2
+===========                                   =======  =========  =========  =========  =========  =========  =========  ======  ======
+TOTAL                                          858.4M     334.7M     334.7M     456.2M     917925     734.7M      56.3M      8%     311
+
+
+== 40 largest regions (resident) ==
+Guard                       fc0000000-7000000000   [385.0G     0K     0K     0K] ---/--- SM=NUL  
+Untagged                 7fc9abc4e000-7fcbb0000000 [  8.1G     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fcec5a57000-7fd0c5a50000 [  8.0G     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fccc5ae0000-7fcec5a50000 [  8.0G     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fc7b00b0000-7fc9abc00000 [  7.9G     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7ff000020000-7ff180000000 [  6.0G     0K     0K     0K] ---/rwx SM=NUL  
+Untagged (reserved)      7ff548000000-7ff5d8000000 [  2.2G     0K     0K     0K] r--/rwx SM=NUL          reserved VM address space (unallocated)
+__LINKEDIT                  301854000-3673fc000    [  1.6G  45.0M     0K     0K] r--/r-- SM=COW          dyld shared cache combined __LINKEDIT
+Untagged                   7204000000-7260000000   [  1.4G     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                  27292000000-272d2000000  [  1.0G     0K     0K     0K] ---/rwx SM=NUL  
+Untagged (reserved)      7ff508000000-7ff540000000 [896.0M     0K     0K     0K] r--/rwx SM=NUL          reserved VM address space (unallocated)
+Untagged                   704ba32000-7083a2f000   [896.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7ff620200000-7ff640000000 [510.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fd990140000-7fd9afe60000 [509.1M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fd7203c1000-7fd740000000 [508.2M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fd400230000-7fd41fe60000 [508.2M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fd4b0431000-7fd4d0000000 [507.8M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fe1d0291000-7fe1efe10000 [507.5M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged (reserved)      7ff5e0001000-7ff5ffb0e000 [507.1M     0K     0K     0K] r--/rwx SM=NUL          reserved VM address space (unallocated)
+Untagged                 7fffa04f0000-7fffc0000000 [507.1M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7ffb30551000-7ffb50000000 [506.7M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fdd90801000-7fddb0000000 [504.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fdd40801000-7fdd60000000 [504.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fdcf0801000-7fdd10000000 [504.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fdc50801000-7fdc70000000 [504.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fdc00801000-7fdc20000000 [504.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fdbb0801000-7fdbd0000000 [504.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fdb60801000-7fdb80000000 [504.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fdb10801000-7fdb30000000 [504.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fdac0801000-7fdae0000000 [504.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fda70801000-7fda90000000 [504.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fda20801000-7fda40000000 [504.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fd9d0801000-7fd9f0000000 [504.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fd970801000-7fd990000000 [504.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fd8d0801000-7fd8f0000000 [504.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fd880801000-7fd8a0000000 [504.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7fe5000b0000-7fe51f570000 [500.8M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7ff890c00000-7ff8b0000000 [500.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7ff750c00000-7ff770000000 [500.0M     0K     0K     0K] ---/rwx SM=NUL  
+Untagged                 7ff700c00000-7ff720000000 [500.0M     0K     0K     0K] ---/rwx SM=NUL  

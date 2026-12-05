@@ -156,3 +156,9 @@ write run74-gs-fastfail ea5cb303 0b681129 b122bde0 f884df7b msfs2024-launch-opti
 two changes to the line: HB_VKD3D_GS_FASTFAIL=1 (B-07: pipelines with a geometry shader fail before they are compiled;
 the only ones that compiled in run 73 have no render target, so they draw nothing) and MVK_CONFIG_LOG_LEVEL=2 for this
 run, so MoltenVK's warnings show each lenient-interfaces format replacement." async
+
+write run79-memstat ea5cb303 0b681129 b122bde0 d44a5719 msfs2024-launch-options-run79-memstat.txt \
+"current + MoltenVK d44a5719 (0031: hb-memstat: every 5 s, what backs each VkDeviceMemory in Metal). The line, as the user
+set it: no DXVK_CONFIG (neither dxgi.maxVideoMemoryBudget nor dxgi.maxDeviceMemory), VKD3D_CONFIG adds
+log_memory_budget, VKD3D_DEBUG=warn, HB_MVK_NO_LOSSLESS=0. To find where the 19 GB of unmapped graphics memory
+comes from (B-16)." async

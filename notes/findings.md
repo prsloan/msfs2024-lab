@@ -1450,3 +1450,56 @@ sample point however they are placed, so the remaining lever is fewer copies/sam
   which is what a PC with a separate card looks like to the game.
 - Decision for run 78 (user): report half the Mac's memory as video memory, half as RAM: dxgi.maxDeviceMemory=24576
   on this 48 GB machine, budget left at 18432.
+
+## Run 78: adapter reports 24 GB of video memory (B-16), JFK again, 2026-12-04 16:10
+- current's files; line msfs2024-launch-options-run78-devmem-24g.txt (dxgi.maxDeviceMemory=24576, budget 18432; both
+  logged as read). FSR Performance.
+- Snapshot in flight (memb-run78-*.txt): 19 GB unmapped graphics in 539 regions (600 and 599 before), 2.3 GB
+  IOAccelerator, 7.3 GB Untagged, 852 MB other unmapped in 1,712 regions (1,641 MB in 3,294 before). Footprint
+  32.8 GB. So the pool does not follow the adapter's reported memory either.
+- Load-in stall 3 fps for about 60-70 s (660-720 s), then about 42 fps.
+- Read in MoltenVK (MVKDeviceMemory.mm): every VkDeviceMemory that is not a dedicated allocation gets an MTLHeap
+  (placement type) of its full size when it is allocated. The blocks are about 32 MB, private storage, which is
+  what "owned, unmapped, graphics" is. The Metal HUD in the user's screenshots shows "Metal: 6.2 GB" against
+  "App: 32.8 GB". Hypothesis: the 19 GB is heap capacity that vkd3d-proton asked for in chunks, charged in full,
+  and only partly used. To test: count the heaps, their sizes and MTLHeap.usedSize.
+
+## Run 79, first attempt: the new counter crashed the game, 2026-12-04 17:03
+- MoltenVK 3b3cad05 (first 0031). 148 s in, hbMemStatPrint sent -length to a texture: NSInvalidArgumentException,
+  "-[AGXG17XFamilyTexture length]: unrecognized selector". MVKDeviceMemory keeps _mtlBuffer and _mtlTexture in one
+  union; memory that exports an MTLTexture holds a texture there. My bug. Fixed in 0031 (the same test the
+  destructor uses, plus respondsToSelector guards); 3b3cad05 removed from bin/. Not the user's settings.
+- Seen before the crash: vkd3d log_memory_budget lines print with VKD3D_DEBUG=warn, e.g. "Memory heap #0
+  [DEVICE_LOCAL], size 49152 MiB, budget: 38338 MiB, usage: 532 MiB".
+
+## Run 79: counters, no memory settings, lossless allowed (B-16), JFK again, 2026-12-04 17:10
+- Stack run79-memstat (MoltenVK d44a5719 = 0031 fixed); line msfs2024-launch-options-run79-memstat.txt: no
+  DXVK_CONFIG at all, VKD3D_CONFIG adds log_memory_budget, VKD3D_DEBUG=warn, HB_MVK_NO_LOSSLESS=0. FSR Performance.
+- The run 78 hypothesis is wrong. Vulkan device memory is small:
+  - hb-memstat in flight: VkDeviceMemory 645-708, 5.1-6.0 GB (232 dedicated, 1.1 GB); MTLHeap 441-490,
+    4.0-5.0 GB (64 MB x 31-45, 4 MB x 260-291, 16 MB x 41-43); nearly every heap has one whole-size MTLBuffer
+    placed in it, so MTLHeap.usedSize reads 0 and says nothing. Peak over the run: 6.2 GB.
+  - MTLDevice.currentAllocatedSize 5.9-6.9 GB, peak 7.2 GB. vkd3d reports heap #0 size 49152 MiB, budget
+    38338 MiB, usage = currentAllocatedSize; its peak 7,208 MiB. vkd3d made 1,452 device allocations, 11.7 GB in
+    all over the run; budgeted type 0 peak 4.2 GB.
+  - Yet the process is charged 21.7-23.2 GB of graphics memory (mem-run79.tsv), 18.6 GB of it "owned unmapped
+    (graphics)" in 533 regions (memb-run79-*.txt). Footprint 31-32.8 GB as before.
+- Where the gap is, from the driver's own counters (ioreg IOAccelerator PerformanceStatistics, system wide):
+  - during the flight load-in: "In use system memory" 26.2 GB, "Alloc system memory" 29.6 GB;
+  - 4 minutes later in flight: in use 7.5 GB, allocated 28.0 GB, parameter buffers 1.0 GB.
+  So about 19 GB was in use for a short time while the flight loaded, was given back, and the driver keeps it
+  allocated to the process. In flight the game needs about 7.5 GB of GPU memory, which agrees with
+  currentAllocatedSize. Timeline: graphics 2.3 GB at 213 s, 11.6 GB at 306 s, 23.2 GB at 397 s, while
+  VkDeviceMemory went 3 to 5.7 GB. The stall (2 fps, 360-510 s) is the same period.
+- Not yet known: what used the 19 GB for that short time. It is not VkDeviceMemory, and it never showed in
+  currentAllocatedSize at vkd3d's sampling (every allocation). Not the lossless setting (same size with
+  HB_MVK_NO_LOSSLESS=0 as with 1). Candidates: Metal objects MoltenVK makes outside VkDeviceMemory while
+  textures are uploaded (staging buffers, replaceRegion on private textures, depth/stencil textures made from the
+  device), or driver side copies. Next: count those in MoltenVK during the load-in and log the driver counters
+  every few seconds beside them.
+- Consequences for the cap the user wants in MoltenVK (HB_MVK_DEVICE_MEMORY_PERCENT style, memoryHeaps[0].size
+  and heapBudget[0]): still right for other Macs, since the heap size shown to the game today is all of RAM
+  (49152 MiB) and the budget 38 GB. But it will not shrink the 19 GB: the game only holds 6-7 GB of Vulkan
+  memory. heapUsage[0] = currentAllocatedSize matches what is in use (7.5 GB); it does not include the 19 GB the
+  driver holds back. Counting that as usage would tell the game it uses 3 times what it does.
+- Frame rate after the stall: 36-40 fps at JFK at night, 93-107 in the menus.
