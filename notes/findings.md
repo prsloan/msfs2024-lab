@@ -1554,3 +1554,38 @@ sample point however they are placed, so the remaining lever is fewer copies/sam
   (B-18), or diagnostic logging overhead (VKD3D_DEBUG=warn / hb-memstat / HB_FAULTSTAT) now removable via release.
 - Decision: promoted run80-tile-memory to current (tagged current-2026-12-05, old current saved as
   current-2026-12-04) and added the clean release stack (B-02, no HUD or counters).
+
+## Run 82: SimConnect auto-capture of High-preset 13-16 ms gap, JFK/NYC A320, 2026-12-05 14:03
+- Built pure-Python macOS SimConnect TCP client (tools/probes/simconnect-probe.py, unprivileged local port 50500
+  added to SimConnect.xml) to auto-trigger flight-probe.sh (5 s CPU sample) + gpu-trace.sh (5 s Metal System Trace)
+  hands-free once airborne above 500 ft AGL & 60 kt IAS for 5 s.
+- Trigger fired at 14:03:06 (40.6627, -73.7992, 651 ft AGL, 242.7 kt IAS, A320neo V2, High preset, fullscreen).
+- Full flight (timeline-run82-nyc-high.tsv, 272 s in flight): avg 24.8 fps, med 27.0, p10 12.8, p90 32.0. 0 failed pipelines.
+- 5 s Metal System Trace (trace-run82-nyc-high.trace, 136 frames = 25.6 fps / 39.1 ms/fr):
+  - GPU busy (union) 55% = 21.6 ms/fr; GPU idle 45% = 17.5 ms/fr:
+    - diff_cb_cpu_starved: 1,213 ms = 8.92 ms/fr (289 of 291 >=1 ms cross-CB gaps = 1,071.6 ms were CPU-starved,
+      GPU waiting for vkd3d_queue to finish encoding/committing the next command buffer).
+    - same_cb bubbles: 1,098 ms = 8.07 ms/fr, dominated by vkCmdBeginRendering -> vkCmdBeginRendering (666.6 ms =
+      4.90 ms/fr, 2,059 gaps averaging 324 us, Fragment -> Vertex serial drain) + timestamp blits.
+    - diff_cb_queued_early: 72 ms = 0.53 ms/fr.
+- 5 s CPU sample (sample-run82-nyc-high.txt, vkd3d_queue 302/504 = 60% busy, 188/504 waiting on game):
+  - MVKDevice::encodeGPUAddressableBuffers + MVKUseResourceHelper::bindAndResetGraphics took 87/242 (36%) of all
+    MVKCommandEncoder::encode CPU time — hashing all ~450 BDA buffers into std::unordered_map (operator new) and
+    calling useResources:ReadWrite on Vertex|Fragment every render pass despite _residencySet already covering them.
+  - MVKDevice::flushDeferredReleases() inside vkQueuePresentKHR took 30/302 (10%) of vkd3d_queue synchronously
+    deallocating AGXTexture objects while holding _deferredReleaseLock (also stalling ACE: Render Thread).
+
+## Run 83: HB_MVK_UNTRACKED=1 single-variable A/B against Run 82, JFK/NYC A320, 2026-12-05 15:36
+- Identical binaries and launch line to Run 82, adding only HB_MVK_UNTRACKED=1 (MoltenVK 0021, previously untested).
+- SimConnect auto-trigger fired at 15:36:48 (40.6577, -73.7895, 744 ft AGL, 204.6 kt IAS, A320neo V2, High, fullscreen).
+- Result (0 errors, 0 failed pipelines, visually identical — zero flicker or corruption reported by user):
+  - In-flight FPS (282 s): avg 26.6 fps (was 24.8), med 29.8 (was 27.0, +10.4%), p90 36.0 (was 32.0, +12.5%).
+  - 5 s Metal trace (161 frames / 5.44 s): 29.6 fps (was 25.6, +15.6%).
+  - >=1 ms cross-CB GPU starvation gaps dropped 90%: 7 gaps = 125 ms (0.78 ms/fr) vs 291 gaps = 1,076 ms (7.91 ms/fr).
+  - Remaining bottlenecks isolated cleanly:
+    - CPU (sample-run83-untracked.txt): encodeGPUAddressableBuffers + bindAndResetGraphics is still 87/284 (31%) of
+      MVKCommandEncoder::encode, and flushDeferredReleases is 9/10 of vkQueuePresentKHR -> MoltenVK 0033 + 0034.
+    - GPU (55% busy, 2,001 ms in 100-1000 us intra-CB gaps): vkCmdBeginRendering -> vkCmdBeginRendering is still 288 us
+      avg, proving it comes from MoltenVK's explicit 7>7 MTLFence barriers (waitForFence beforeStages: Vertex) and
+      timestamp blit/copy encoders (B-18), not AGX automatic hazard tracking.
+- Decision: HB_MVK_UNTRACKED=1 added to current and release launch lines.
