@@ -1526,3 +1526,31 @@ sample point however they are placed, so the remaining lever is fewer copies/sam
   - load-in: slowest 30 s averaged 21 fps (2 fps for about 150 s in run 79); 44-45 fps in flight (36-40).
 - Visual check (user, JFK at night): looks great, nothing missing. More testing planned for 2026-12-05 before this
   becomes current.
+
+## Run 81: daylight fullscreen Medium/High validation of run80-tile-memory, JFK/Manhattan A320, 2026-12-05 13:23
+- Stack run80-tile-memory (same binaries and line as run 80), A320neo at KJFK in daytime (scattered clouds),
+  fullscreen 1512x982 throughout, starting on Medium (FSR 2 Balanced), stepping up to High mid-flight over
+  Jamaica Bay / Manhattan, then TAA at the end. 883 s followed (mem-run81-day-presets.tsv,
+  timeline-run81-day-presets.tsv).
+- Result: 0 MoltenVK/vkd3d/Wine errors, 0 failed pipeline builds, 7,105,752 faults (6,607,291 fast = 93.0%).
+  - Flight load-in burst (310-340 s, 1.06 M faults, 97.8% fast): averaged 23.2 fps (no 2-minute 2 fps stall).
+  - Memory (mem-run81-day-presets.tsv):
+    - Medium (337-523 s): footprint 15-16 GB, graphics 6.9-7.4 GB, Mac free 59-60%, swap delta 0 MB.
+    - High (554-772 s): footprint 17 GB, graphics 7.8-8.4 GB, Mac free 56-57%, swap delta 0 MB.
+    - Final step / TAA (804-866 s): footprint 17-18 GB, graphics 8.6-9.1 GB, Mac free 54%, swap delta -8 MB.
+    - hb-memstat: MTLDevice.currentAllocatedSize 7.4-8.38 GB (matches process graphics footprint closely; the
+      16 GB hidden AGX tile-buffer leak stays gone across High and mid-flight preset changes).
+  - Frame rate and Metal HUD screenshots (all fullscreen 1512x982, Direct, Game Mode On):
+    - JFK runway roll (Medium, 13:31:04): 24.81 fps, GPU 29.87 ms, interval 40.31 ms, Metal 6.89 GB, App 16.61 GB.
+    - Climb over JFK/Jamaica Bay (High, 13:32:42): 31.39 fps, GPU 18.66 ms, interval 31.86 ms, Metal 7.79 GB, App 18.17 GB.
+    - Banking over Lower Manhattan (High, 13:35:48): 26.75 fps, GPU 21.15 ms, interval 37.39 ms, Metal 8.11 GB, App 18.29 GB.
+    - 30 s averages: 30-48 fps on Medium (341-526 s), 26-36 fps steady on High over NYC (558-743 s).
+  - Visual check (user + screenshots): cockpit glass displays, clouds, shadows, sunlit water reflections, runway
+    markings, and Manhattan skyline all render cleanly with no missing elements or clipping from vkd3d-proton 0012;
+    HB_MVK_NO_LOSSLESS=0 ran the whole 15 min session with zero freezes.
+- New performance lead spotted in the High-preset HUD screenshots: GPU busy time is only 18.7-21.2 ms (47-54 fps
+  of GPU capacity), while frame interval is 31.9-37.4 ms (13-16 ms gap vs 2-3 ms on Low/Medium in runs 65-74).
+  Candidates to check next: CPU draw-call/vkd3d submission cost at High, timestamp query copy encoder bubbles
+  (B-18), or diagnostic logging overhead (VKD3D_DEBUG=warn / hb-memstat / HB_FAULTSTAT) now removable via release.
+- Decision: promoted run80-tile-memory to current (tagged current-2026-12-05, old current saved as
+  current-2026-12-04) and added the clean release stack (B-02, no HUD or counters).

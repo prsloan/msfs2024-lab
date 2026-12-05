@@ -85,12 +85,22 @@ write run63-mergefix 9e1b32ec 0b681129 b122bde0 2ddbf4ca msfs2024-launch-options
 Measured with HB_MVK_NO_GPU_TIMESTAMPS=1 (run 62b): clean 640 s, 46.9-63.8 fps (mean 54.5), GPU median 14.3 ms.
 With this exact line (timestamps on), run 63: 67.0 / 63.0 / 61.0 fps, GPU 12.2-12.8 ms, interval 14.9-16.4 ms; clean 624 s."
 
-write current ea5cb303 0b681129 b122bde0 f884df7b msfs2024-launch-options-current-2026-12-04.txt \
-"Recommended, since 2026-12-04: run74-gs-fastfail with MVK_CONFIG_LOG_LEVEL back at 1. On top of the previous current
-(now current-2026-12-03): the fault fast path (Wine 0012, HB_FAULT_FASTPATH=1), the MAP_JIT fallback fix (Wine 0013),
-MoltenVK 0025 and 0028-0030 (hb-framestat, three Highball fixes, HB_MVK_LENIENT_INTERFACES=1), and
-HB_VKD3D_GS_FASTFAIL=1. Run 74: no failed pipeline builds, 38.5 fps on an A320 climb out of LAX at FSR Balanced.
-The line still has the HUD and the once-a-second counters (B-02 is the release line)." async
+write current ea5cb303 0b681129 756ec888 74cf5497 msfs2024-launch-options-current-2026-12-05.txt \
+"Recommended diagnostic stack, since 2026-12-05: run80-tile-memory promoted after Run 80 (JFK night) and Run 81
+(JFK day, fullscreen Medium/High/TAA, 0 errors, 0 failed pipelines, 15-18 GB footprint, 0 swap growth). On top of
+current-2026-12-04: MoltenVK 0031-0032 (hb-memstat and 2^28 attachment-less pixel-layer cap) and vkd3d-proton 0012
+(viewport-bounded attachment-less renderArea), reclaiming ~16 GB of wired AGX tile memory and removing the 2-minute
+load-in stall. Keeps MTL_HUD_ENABLED and once-a-second counters for measurement; use release for clean flying." async
+
+write release ea5cb303 0b681129 756ec888 74cf5497 msfs2024-launch-options-release.txt \
+"Clean daily-driving stack (B-02), since 2026-12-05: identical binaries and performance/fidelity switches to current,
+with MTL_HUD_ENABLED, HB_MVK_BARRIERSTAT (hb-framestat/hb-memstat), and HB_FAULTSTAT turned off." async
+
+write current-2026-12-04 ea5cb303 0b681129 b122bde0 f884df7b msfs2024-launch-options-current-2026-12-04.txt \
+"Recommended until 2026-12-05: run74-gs-fastfail with MVK_CONFIG_LOG_LEVEL back at 1. On top of current-2026-12-03:
+the fault fast path (Wine 0012, HB_FAULT_FASTPATH=1), the MAP_JIT fallback fix (Wine 0013), MoltenVK 0025 and
+0028-0030 (hb-framestat, three Highball fixes, HB_MVK_LENIENT_INTERFACES=1), and HB_VKD3D_GS_FASTFAIL=1. Run 74:
+no failed pipeline builds, 38.5 fps on an A320 climb out of LAX at FSR Balanced." async
 
 write current-2026-12-03 9e1b32ec 0b681129 b122bde0 2ddbf4ca msfs2024-launch-options-run59-barriermerge.txt \
 "run63-mergefix + XInput rumble from a worker thread (Wine 0011; HB_XINPUT_SYNC=1 turns it off). current until 2026-12-04 (stacks named \"current + ...\" below mean this one).

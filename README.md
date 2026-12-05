@@ -10,8 +10,9 @@ MacGameFix later (see [Moving into MacGameFix](#moving-into-macgamefix)).
 
 ```bash
 tools/stack.sh status                  # what is installed, and which stack it matches
-tools/stack.sh install current -n      # dry run: what would change
-tools/stack.sh install current         # install (the game must be closed), then prints the Steam launch options
+tools/stack.sh install release -n      # dry run: what would change
+tools/stack.sh install release         # install clean flying stack (game must be closed), prints Steam launch options
+tools/stack.sh install current         # install diagnostic stack (same binaries + Metal HUD and 1 s counters)
 tools/stack.sh install run54-mvk-tail-v2
 tools/stack.sh stock                   # NotProton's own files back (the game cannot pass its protection on stock)
 ```
@@ -51,8 +52,10 @@ The launch options are part of a stack: paste the line `install` prints into Ste
 | `run71-fault-fastpath` | `run68-framestat` + ntdll Wine 0012, `HB_FAULT_FASTPATH=1`: plain write faults on read-only pages answered without the memory lock. `run71-fault-base` is the same files without the variable | Heaviest flight-load burst 21 s at 42 fps vs 35 s at 6 fps; start-up unchanged (one pair of runs) |
 | `run73-mvk-lenient` | `run71-fault-fastpath` + MoltenVK 0028-0030: three fixes from Highball `6d12171` and `HB_MVK_LENIENT_INTERFACES=1`. `run73-mvk-fixes` is the same files without the variable | 0 "float4 ... R32Uint" pipeline failures (25 before); resolution change and fullscreen toggle clean |
 | `run74-gs-fastfail` | `run73-mvk-lenient` + ntdll Wine 0013 (the `MAP_JIT` fallback never maps over foreign memory), `HB_VKD3D_GS_FASTFAIL=1`, and `MVK_CONFIG_LOG_LEVEL=2` for that run | 0 failed pipeline builds (19,167 in run 73); 38.5 fps A320 climb out of LAX; footprint 31 GB, graphics 2.4 GB |
-| `run80-tile-memory` | `current` + MoltenVK 0032 (`2^28` attachment-less pixel-layer cap) + vkd3d-proton 0012 (viewport bounding-box `renderArea`, including after pass suspension). Under test before replacing `current` | JFK night: footprint 15–16 GB (was 31–33), graphics 7.5 GB (was 22–23), 2-min 2 fps load-in stall gone (slowest 30 s: 21 fps), 44–45 fps in flight (was 36–40) |
-| `current` | `run74-gs-fastfail` with `MVK_CONFIG_LOG_LEVEL=1`. **Recommended, installed** | as run 74 |
+| `current-2026-12-04` | `run74-gs-fastfail` with `MVK_CONFIG_LOG_LEVEL=1`. `current` until 2026-12-05 | as run 74 |
+| `run80-tile-memory` | `current-2026-12-04` + MoltenVK 0031–0032 (`hb-memstat` and `2^28` attachment-less pixel-layer cap) + vkd3d-proton 0012 (viewport bounding-box `renderArea`, including after pass suspension), `HB_MVK_NO_LOSSLESS=0`, no `dxgi` memory override | Run 80 (JFK night): footprint 15–16 GB (was 31–33), graphics 7.5 GB (was 22–23), 2-min 2 fps stall gone (slowest 30 s: 21 fps), 44–45 fps. Run 81 (JFK/Manhattan day fullscreen, A320): Medium 15–16 GB / 30–48 fps, High 17 GB / 26–36 fps, 0 errors, 0 swap growth |
+| `current` | Promoted `run80-tile-memory` without `VKD3D_DEBUG=warn` / `log_memory_budget`; keeps Metal HUD and 1 s counters for A/B measurements. **Recommended for testing** | as runs 80–81 |
+| `release` | Identical binaries to `current`, with `MTL_HUD_ENABLED`, `HB_MVK_BARRIERSTAT`, and `HB_FAULTSTAT` off (`B-02`). **Recommended for flying** | same binaries as `current`, zero counter overhead |
 
 Each `stacks/*.stack` lists every managed file with the `bin/` file that goes there, the MoltenVK cache format, and
 the launch line. `tools/make-stacks.sh` writes them; edit the definitions there, not the outputs. Game settings for
@@ -69,9 +72,9 @@ symbols/        unstripped builds of stripped bin/ files, same name, for symboli
 stacks/         one file per rollback point
 patches/        our source changes, as git format-patch series (see Sources for what they apply to)
   wine-27.0.0.41303-arm64/  0001-0013
-  moltenvk/                 0018-0030, after Highball's 0001-0017
+  moltenvk/                 0018-0032, after Highball's 0001-0017
   spirv-cross/              0005-0006, after Highball's 0001-0004
-  vkd3d-proton/             0011, after Highball's 0001-0010
+  vkd3d-proton/             0011-0012, after Highball's 0001-0010
 tools/stack.sh  status / install / stock
 tools/history/  the one-off scripts that built the patch series from the scratch trees (record only; paths are gone)
 tools/tests/    stand-alone tests (mapjit-race.c)
