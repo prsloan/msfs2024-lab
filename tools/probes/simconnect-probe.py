@@ -285,6 +285,25 @@ def main():
                             print(r1.stdout, flush=True)
                             if r1.stderr:
                                 print(r1.stderr, flush=True)
+                            try:
+                                pid_out = subprocess.check_output(
+                                    ["pgrep", "-f", r"MSFS2024\\FlightSimulator2024\.exe"],
+                                    text=True
+                                ).strip().splitlines()
+                                if pid_out:
+                                    pid = pid_out[0]
+                                    fp_txt = os.path.join(HERE, f"footprint-{args.label}.txt")
+                                    fp_json = os.path.join(HERE, f"footprint-{args.label}.json")
+                                    print(f"Capturing footprint snapshot (pid {pid}) -> {fp_txt}...", flush=True)
+                                    r_fp = subprocess.run(
+                                        ["footprint", "-p", pid, "-j", fp_json],
+                                        capture_output=True, text=True
+                                    )
+                                    with open(fp_txt, "w") as f:
+                                        f.write(r_fp.stdout)
+                                    print("\n".join(r_fp.stdout.splitlines()[:25]), flush=True)
+                            except Exception as e:
+                                print(f"footprint snapshot skipped: {e}", flush=True)
                             if not args.no_trace:
                                 print(f"Running gpu-trace.sh ({args.trace_sec}s Metal System Trace)...", flush=True)
                                 r2 = subprocess.run(

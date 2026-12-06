@@ -85,16 +85,18 @@ write run63-mergefix 9e1b32ec 0b681129 b122bde0 2ddbf4ca msfs2024-launch-options
 Measured with HB_MVK_NO_GPU_TIMESTAMPS=1 (run 62b): clean 640 s, 46.9-63.8 fps (mean 54.5), GPU median 14.3 ms.
 With this exact line (timestamps on), run 63: 67.0 / 63.0 / 61.0 fps, GPU 12.2-12.8 ms, interval 14.9-16.4 ms; clean 624 s."
 
-write current ea5cb303 0b681129 756ec888 74cf5497 msfs2024-launch-options-current-2026-12-05.txt \
-"Recommended diagnostic stack, since 2026-12-05: run80-tile-memory promoted after Run 80 (JFK night) and Run 81
-(JFK day, fullscreen Medium/High/TAA, 0 errors, 0 failed pipelines, 15-18 GB footprint, 0 swap growth). On top of
-current-2026-12-04: MoltenVK 0031-0032 (hb-memstat and 2^28 attachment-less pixel-layer cap) and vkd3d-proton 0012
-(viewport-bounded attachment-less renderArea), reclaiming ~16 GB of wired AGX tile memory and removing the 2-minute
-load-in stall. Keeps MTL_HUD_ENABLED and once-a-second counters for measurement; use release for clean flying." async
+write current ea5cb303 0b681129 756ec888 3aa93e03 msfs2024-launch-options-current-2026-12-05.txt \
+"Recommended diagnostic stack, updated 2026-12-05 (Runs 83-86): run80-tile-memory + HB_MVK_UNTRACKED=1 (0021) +
+MoltenVK 3aa93e03 (patches 0033-0036): HB_MVK_SKIP_BDA_USE_RES=1 cuts MVKCommandEncoder::encode CPU by 43% and drops
+same-CB GPU stalls by 96% (11.7 -> 0.46-0.58 ms/fr), HB_MVK_ASYNC_DEFER_RELEASE=1 offloads deferred Metal [obj release]
+onto a P-core serial GCD queue (QOS_CLASS_USER_INITIATED), and HB_MVK_TRIM_BUFPOOL=1 shares MVKMTLBufferAllocators per
+VkDevice and evicts excess idle >=512 KiB buffers (16/8/2 idle cap, dropping bufPool 22x from 3.59 GB to ~160-250 MB
+and holding High NYC footprint at ~18 GB). Keeps MTL_HUD_ENABLED and once-a-second counters; use release for flying." async
 
-write release ea5cb303 0b681129 756ec888 74cf5497 msfs2024-launch-options-release.txt \
-"Clean daily-driving stack (B-02), since 2026-12-05: identical binaries and performance/fidelity switches to current,
-with MTL_HUD_ENABLED, HB_MVK_BARRIERSTAT (hb-framestat/hb-memstat), and HB_FAULTSTAT turned off." async
+write release ea5cb303 0b681129 756ec888 3aa93e03 msfs2024-launch-options-release.txt \
+"Clean daily-driving stack (B-02), updated 2026-12-05: identical binaries (MoltenVK 3aa93e03) and performance/memory
+switches (UNTRACKED + SKIP_BDA_USE_RES + ASYNC_DEFER_RELEASE + TRIM_BUFPOOL) to current, with MTL_HUD_ENABLED,
+HB_MVK_BARRIERSTAT (0035 counters are zero-overhead when off), and HB_FAULTSTAT turned off." async
 
 write current-2026-12-04 ea5cb303 0b681129 b122bde0 f884df7b msfs2024-launch-options-current-2026-12-04.txt \
 "Recommended until 2026-12-05: run74-gs-fastfail with MVK_CONFIG_LOG_LEVEL back at 1. On top of current-2026-12-03:
@@ -178,3 +180,21 @@ write run80-tile-memory ea5cb303 0b681129 756ec888 74cf5497 msfs2024-launch-opti
 2^28, was 2^34) + d3d12core 756ec888 (vkd3d-proton 0012: such a pass takes the bounding box of the D3D12 viewports as its
 render area, not 16384x16384; also after vkd3d interrupts the pass). The driver kept 7.4 GB of tile buffers for each of
 two render contexts for the 16384x16384x64 pass (footprint-flight.txt). Same line as run 79 (B-16)." async
+
+write run84-mvk-cpu ea5cb303 0b681129 756ec888 b89d445b msfs2024-launch-options-run84-mvk-cpu.txt \
+"current (with HB_MVK_UNTRACKED=1) + MoltenVK b89d445b (patches 0033-0034): HB_MVK_SKIP_BDA_USE_RES=1 skips redundant
+per-encoder encodeGPUAddressableBuffers() when MTLResidencySet is active (~31-36% of MVKCommandEncoder::encode CPU),
+and HB_MVK_ASYNC_DEFER_RELEASE=1 offloads expired deferred Metal [obj release] to a serial utility GCD queue (~10% of
+vkd3d_queue / ~90% of vkQueuePresentKHR). Same db660224 hb5 pipeline cache UUID (zero shader recompile)." async
+
+write run85-memhunt ea5cb303 0b681129 756ec888 0664a264 msfs2024-launch-options-run84-mvk-cpu.txt \
+"run84-mvk-cpu + MoltenVK 0664a264 (0034 bumped to QOS_CLASS_USER_INITIATED to avoid E-core unfair-lock priority
+inversion, plus 0035: under HB_MVK_BARRIERSTAT=1 tracks non-VkDeviceMemory Metal allocations—standalone textures,
+depth-stencil heap fallbacks, descriptor pools, buffer pools, deferred-release queue—and logs hb-bigalloc >=32 MB
+and hb-memjump >=256 MB jumps including render-pass descriptor details). Same launch line as run84-mvk-cpu." async
+
+write run86-trim-bufpool ea5cb303 0b681129 756ec888 bac3faa7 msfs2024-launch-options-run86-trim-bufpool.txt \
+"run85-memhunt + MoltenVK bac3faa7 (0036: HB_MVK_TRIM_BUFPOOL=1 shares the three MVKMTLBufferAllocators per VkDevice
+instead of duplicating them per VkCommandPool, and evicts excess idle >=512 KiB temporary MTLBuffers out of
+MTLResidencySet instead of pinning 3.6-11 GB of temp staging/tessellation buffers forever). Keeps 0035 memstat
+counters on to verify bufPool drops from ~3.6 GB to <150 MB." async

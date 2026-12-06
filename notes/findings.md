@@ -1589,3 +1589,67 @@ sample point however they are placed, so the remaining lever is fewer copies/sam
       avg, proving it comes from MoltenVK's explicit 7>7 MTLFence barriers (waitForFence beforeStages: Vertex) and
       timestamp blit/copy encoders (B-18), not AGX automatic hazard tracking.
 - Decision: HB_MVK_UNTRACKED=1 added to current and release launch lines.
+
+## Run 84: MoltenVK 0033-0034 (HB_MVK_SKIP_BDA_USE_RES=1, HB_MVK_ASYNC_DEFER_RELEASE=1), JFK/NYC A320 High, 2026-12-05 16:14
+- Stack run84-mvk-cpu: MoltenVK b89d445b built on db660224 (preserves the 217 MB hb5 pipeline cache UUID, zero shader
+  recompile, first frame at 21 s), adding:
+  - 0033 (`HB_MVK_SKIP_BDA_USE_RES=1`): skips `MVKDevice::encodeGPUAddressableBuffers()` when `MTLResidencySet` is
+    active (all BDA buffers/heaps are already resident via `makeResident()` and all barriers emit explicit `MTLFence`s).
+  - 0034 (`HB_MVK_ASYNC_DEFER_RELEASE=1`): extracts expired deferred Metal objects under `_deferredReleaseLock`
+    (keeping synchronous `_residencySet` removal/commit) and dispatches `[obj release]` to a per-device serial GCD
+    queue via `dispatch_async_f`, drained synchronously in `~MVKDevice()`.
+- Result (0 errors, 0 failed pipelines, visually clean):
+  - 5 s takeoff trace (164 presents / 5.35 s): **30.7 fps** (`32.6 ms/fr`, +20.0% vs Run 82's 25.6 fps). Airborne
+    CAM 2/3 FPS: avg 29.7, med 30.6, p90 37.0 (vs Run 82's 26.4 / 27.4 / 33.0).
+  - `vkd3d_queue` CPU dropped almost in half: `68.1%` (Run 82) / `65.1%` (Run 83) -> `43.3%` (`MVKCommandEncoder::encode`
+    `48.1%` -> `27.2%`, 0 BDA hits, 0 `bindAndReset` hits; `flushDeferredReleases` on `vkd3d_queue` dropped `30`/`9` -> `1`).
+  - **Major GPU surprise:** removing per-encoder `useResources:ReadWrite` on ~450 BDA buffers (`0033`) obliterated
+    intra-CB GPU serialization (`same_cb` idle dropped 96%, from `11.7 ms/fr` in Run 83 -> `0.46 ms/fr`; `Fragment -> Vertex`
+    avg `107.5 us` -> `1.8 us`; `Compute -> Vertex` avg `188.0 us` -> `7.2 us`). GPU busy rose `56.0%` -> `62.2%`
+    (`20.3 ms/fr` = ~49 fps of GPU capacity).
+  - **New bottleneck exposed:** 96% of remaining GPU idle is now `diff_cb` (`11.9 ms/fr`, 0 `ca-client-buffer-wait`
+    drawable waits). Per-frame timeline shows a ~20 ms silence on `vkd3d_queue` after the 3D scene CBs before the final
+    4 tiny UI/Present CBs arrive, leaving a 5-9 ms dead GPU hole before every Present while `ACE: WinMain_Z` (~52% busy,
+    41% `NtWaitForSingleObject`, 5.6% `NtUserPeekMessage -> wine_server_call`) and `ACE: Render Thread` (23% busy, 77%
+    `NtWaitForSingleObject`) sync.
+  - **Two follow-ups spotted:**
+    1. `com.moltenvk.deferred-release` on `QOS_CLASS_UTILITY` ran on E-cores under Game Mode, causing 126/227 samples of
+       `_os_unfair_lock` priority-inversion wakes against P-core texture creation -> bump to `QOS_CLASS_USER_INITIATED`.
+    2. Metal HUD jumped from `10.26 GB` (runway 31R) to `18.31 GB` (`App: 28.63 GB`) in two ~3.83 GB `hb-memstat` steps
+       during climb while `VkDeviceMemory` held flat (`7,777 MB`). Confirmed pre-existing in Run 82 (`Metal: 17.89 GB`,
+       `App: 27.99 GB`, trace `17.70 GiB`) on `74cf5497` (not caused by 0033/0034; `0032` + `vkd3d 0012` still holding).
+
+## Run 85: MoltenVK 0034 P-core QoS + 0035 non-VkDeviceMemory memory hunt, JFK/NYC A320 High, 2026-12-05 16:51
+- Stack run85-memhunt: MoltenVK `0664a264` (`0034` bumped to `QOS_CLASS_USER_INITIATED` + `0035` extending `hb-memstat`
+  with live standalone textures / depth-stencil fallbacks / descriptor pools / buffer pools / deferred-release queue
+  and `hb-bigalloc` / `hb-memjump` logging under `HB_MVK_BARRIERSTAT=1`). Note: first build `ac7a5eed` had a
+  use-after-free calling `getMTLDevice()` after `[mtlCmdBuff commit]` (fixed by caching `hbDev` before `commit`).
+- Result (0 errors, 0 failed pipelines, first frame at 21 s):
+  - `com.moltenvk.deferred-release` CPU dropped **20x** (`227` -> `11` samples) on `QOS_CLASS_USER_INITIATED`.
+  - **Culprit caught red-handed (94% of `currentAllocatedSize` accounted for):**
+    `VkDeviceMemory 5,153 MB (MTLHeap) + standTex 942 MB (depthFB only 14 MB) + descPool 647 MB + bufPool 3,586 MB (3,055 buffers!) = 10,328 MB vs currentAllocatedSize 10,957 MB`.
+  - `MVKMTLBufferAllocationPool` (`bufPool`) grew monotonically (`2,049 -> 3,586 MB`, including `12 x 32 MB` buffers in a
+    single 5 s burst during takeoff) and never shrank: each of vkd3d-proton's dozens of `VkCommandPool`s owned 3 private
+    `MVKMTLBufferAllocator`s, every temp tessellation/staging buffer was pinned into the queue-wide `MTLResidencySet` via
+    `makeResident()` forever, defeating `MTLPurgeableStateVolatile` until `vkDestroyCommandPool` (exit).
+
+## Run 86: MoltenVK 0036 (HB_MVK_TRIM_BUFPOOL=1) + audit & promotion to current/release, JFK/NYC A320 High, 2026-12-05 17:16
+- Stack run86-trim-bufpool: MoltenVK `bac3faa7` (`0036`: shares the 3 thread-safe `MVKMTLBufferAllocator`s on `MVKDevice`
+  instead of per `VkCommandPool`, and evicts excess idle 1-to-1 `>=512 KiB` buffers outside the pool lock via
+  `removeResidency` + `release`, reusing empty tracker slots). Also fixed `simconnect-probe.py` `footprint` PID lookup.
+- Result (788 s, 0 errors, 0 failed pipelines, first frame at 21 s):
+  - **`bufPool` dropped 22x:** `3,055` buffers (`3,586 MB`) -> **`245` buffers (`160 MB`)**, zero `32 MB` `bufPool` spikes.
+  - **Process footprint back to `18 GB`** (`footprint-run86-trim-bufpool.txt`: `6,956 MB` unmapped graphics + `2,414 MB`
+    IOAccelerator = `9.37 GB` total graphics vs `28.6 GB` App / `18.3 GB` Metal in Run 84); trace `currentAllocatedSize`
+    `9.64 GiB` median (`7.7 GB` at rest).
+  - GPU busy `61.4%` (`21.8 ms/fr`), `same_cb` still `0.58 ms/fr`, `diff_cb` `13.1 ms/fr` (the next performance target).
+  - Spotted mild churn from `maxIdle = 2/1` (`addMTLBuf = 10` on `vkd3d_queue`, `deferQ` transiently holding 2-4 GB of
+    evicted buffers across the 3 s window).
+- **Post-Run 86 audit & promotion (`MoltenVK 3aa93e03`):**
+  - Tuned `0036` idle caps to `16` (`<=2 MB`), `8` (`4-8 MB`), `2` (`>=16 MB`) (`<=248 MB` worst-case across all buckets,
+    eliminating steady-state `addMTLBuf`/`deferQ` churn).
+  - Gated all `0035` tracking behind `mvkHighballBarrierStat()` (zero overhead on `release`) and excluded aliased texture
+    views / heap sub-allocations from `mvkDeferredAllocSize` so `deferQ` reports real unshared bytes.
+  - Verified patches `0001-0036` apply cleanly from scratch on `db660224` and match `3aa93e03` byte-for-byte.
+  - Promoted `3aa93e03` + `HB_MVK_SKIP_BDA_USE_RES=1 HB_MVK_ASYNC_DEFER_RELEASE=1 HB_MVK_TRIM_BUFPOOL=1` to `current`
+    and `release`.
