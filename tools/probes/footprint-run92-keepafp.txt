@@ -1,0 +1,55 @@
+======================================================================
+wine [35763]: 64-bit    Footprint: 19 GB (4096 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+8104 MB        0 B          0 B      62645    Untagged
+7069 MB        0 B          0 B       1310    Owned physical footprint (unmapped) (graphics)
+2696 MB        0 B      3648 KB       7970    IOAccelerator (graphics)
+ 701 MB        0 B          0 B        191    Malloc Small
+ 172 MB        0 B          0 B         59    Malloc Large
+ 162 MB        0 B          0 B        332    Owned physical footprint (unmapped)
+  55 MB        0 B          0 B          1    page table
+  17 MB        0 B          0 B         13    IOSurface
+  16 MB        0 B          0 B          2    CG Image
+  14 MB     256 MB          0 B        788    mapped file
+4628 KB        0 B          0 B         21    Malloc Metadata
+2456 KB        0 B          0 B       1142    __DATA_CONST
+2080 KB        0 B          0 B         44    IOAccelerator
+1908 KB        0 B          0 B       1102    __DATA
+1181 KB        0 B          0 B       1013    __DATA_DIRTY
+ 908 KB        0 B          0 B        148    Stack
+ 400 KB        0 B          0 B         28    CoreAnimation
+ 284 KB        0 B          0 B        557    __AUTH
+ 216 KB        0 B          0 B          7    Malloc Nano
+ 212 KB        0 B          0 B          1    Malloc Tiny
+ 128 KB        0 B          0 B          1    Accelerate Framework
+ 120 KB        0 B          0 B         12    IOKit
+  85 KB        0 B          0 B       2714    unused dyld shared cache area
+  80 KB        0 B          0 B          4    __TPRO_CONST
+  72 KB        0 B          0 B          1    Dyld Private Memory
+  33 KB        0 B          0 B          2    __OBJC_RW
+  32 KB        0 B          0 B          1    Activity Tracing
+  24 KB        0 B          0 B          1    Deferred Reclaim
+  12 KB        0 B          0 B          2    OS Alloc Once
+ 8192 B        0 B          0 B          2    CoreGraphics
+ 4096 B      14 MB          0 B       1229    __TEXT
+ 4096 B        0 B          0 B          1    App-Specific Tag 2
+ 4096 B        0 B          0 B          1    Foundation
+ 4096 B        0 B          0 B          1    ColorSync
+    0 B        0 B        16 KB          8    Image IO
+    0 B     860 KB          0 B         67    __LINKEDIT
+    0 B     128 KB          0 B          2    Owned physical footprint (unmapped) (network) (nofootprint)
+    0 B        0 B          0 B          1    __GLSLBUILTINS
+    0 B        0 B          0 B          1    __OBJC_RO
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B          1    __CTF
+    0 B        0 B          0 B       1070    __AUTH_CONST
+    ---        ---          ---        ---    ---
+  19 GB     271 MB      3664 KB      82499    TOTAL
+
+Auxiliary data:
+    phys_footprint: 19 GB
+    phys_footprint_peak: 27 GB
+

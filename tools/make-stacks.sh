@@ -5,11 +5,12 @@ set -e
 LAB="$(cd "$(dirname "$0")/.." && pwd)"
 LO="$LAB/notes/launch-options"
 
-common() {
-	cat <<'EOF'
+common() { # [xtajit64 hash, default a6e116bc]
+	local xta="${1:-a6e116bc}"
+	cat <<EOF
 runner lib/wine/aarch64-windows/ntdll.dll       94da5219-ntdll.dll
-runner lib/wine/aarch64-windows/xtajit64.dll    a6e116bc-xtajit64.dll
-pfx    system32/xtajit64.dll                    a6e116bc-xtajit64.dll
+runner lib/wine/aarch64-windows/xtajit64.dll    ${xta}-xtajit64.dll
+pfx    system32/xtajit64.dll                    ${xta}-xtajit64.dll
 runner lib/wine/aarch64-unix/libarm64ecfex.so   dd84f0c5-libarm64ecfex.so
 runner lib/wine/aarch64-unix/win32u.so          923973cf-win32u.so
 runner lib/wine/aarch64-unix/winemac.so         a48f197c-winemac.so
@@ -41,13 +42,13 @@ xinput() { # stock|async
 	done
 }
 
-write() { # name ntdll.so d3d12 d3d12core moltenvk launch-file summary [xinput set, default stock]
+write() { # name ntdll.so d3d12 d3d12core moltenvk launch-file summary [xinput set, default stock] [xtajit64, default a6e116bc]
 	local f="$LAB/stacks/$1.stack"
 	{
 		echo "# $1"
 		printf '%s\n' "$7" | sed 's/^/# /'
 		echo
-		common
+		common "${9:-a6e116bc}"
 		echo "runner lib/wine/aarch64-unix/ntdll.so         $2-ntdll.so"
 		echo "runner lib/wine/aarch64-windows/d3d12.dll     $3-d3d12.dll"
 		echo "runner lib/wine/aarch64-windows/d3d12core.dll $4-d3d12core.dll"
@@ -85,18 +86,19 @@ write run63-mergefix 9e1b32ec 0b681129 b122bde0 2ddbf4ca msfs2024-launch-options
 Measured with HB_MVK_NO_GPU_TIMESTAMPS=1 (run 62b): clean 640 s, 46.9-63.8 fps (mean 54.5), GPU median 14.3 ms.
 With this exact line (timestamps on), run 63: 67.0 / 63.0 / 61.0 fps, GPU 12.2-12.8 ms, interval 14.9-16.4 ms; clean 624 s."
 
-write current ea5cb303 0b681129 756ec888 3aa93e03 msfs2024-launch-options-current-2026-12-05.txt \
-"Recommended diagnostic stack, updated 2026-12-05 (Runs 83-86): run80-tile-memory + HB_MVK_UNTRACKED=1 (0021) +
-MoltenVK 3aa93e03 (patches 0033-0036): HB_MVK_SKIP_BDA_USE_RES=1 cuts MVKCommandEncoder::encode CPU by 43% and drops
-same-CB GPU stalls by 96% (11.7 -> 0.46-0.58 ms/fr), HB_MVK_ASYNC_DEFER_RELEASE=1 offloads deferred Metal [obj release]
-onto a P-core serial GCD queue (QOS_CLASS_USER_INITIATED), and HB_MVK_TRIM_BUFPOOL=1 shares MVKMTLBufferAllocators per
-VkDevice and evicts excess idle >=512 KiB buffers (16/8/2 idle cap, dropping bufPool 22x from 3.59 GB to ~160-250 MB
-and holding High NYC footprint at ~18 GB). Keeps MTL_HUD_ENABLED and once-a-second counters; use release for flying." async
+write current de7bb972 0b681129 756ec888 e09c9152 msfs2024-launch-options-current-2026-12-05.txt \
+"Recommended diagnostic stack, updated 2026-12-05 (Runs 88-96): adds HB_MVK_NO_GPU_TIMESTAMPS=1 (0020) + MoltenVK
+e09c9152 (0037: direct CPU memcpy in encodeDirectCopyResults on unified memory, zero blit encoder breaks), FEX
+xtajit64.dll 4c9bf4ce (1-insn ExitFunctionEC keep-AFP patch: skips serializing msr fpcr on ARM64EC exit/re-entry while
+keeping full hardware FEAT_AFP in JIT), and Wine ntdll.so de7bb972 (0014: HB_LOCAL_TIMER=1 keeps ~285/s private waitable
+timers process-local off wineserver, with CrossOver 41303's NtSetTimer expire clamp). Cuts diff_cb CPU gaps 45% vs
+Run 87 (23.0 -> 8.4-12.7 ms/fr), hits 30-33 fps med / 36-42 p90 airborne on High NYC at 19-20 GB footprint. Keeps
+MTL_HUD_ENABLED and once-a-second counters; use release for flying." async 4c9bf4ce
 
-write release ea5cb303 0b681129 756ec888 3aa93e03 msfs2024-launch-options-release.txt \
-"Clean daily-driving stack (B-02), updated 2026-12-05: identical binaries (MoltenVK 3aa93e03) and performance/memory
-switches (UNTRACKED + SKIP_BDA_USE_RES + ASYNC_DEFER_RELEASE + TRIM_BUFPOOL) to current, with MTL_HUD_ENABLED,
-HB_MVK_BARRIERSTAT (0035 counters are zero-overhead when off), and HB_FAULTSTAT turned off." async
+write release de7bb972 0b681129 756ec888 e09c9152 msfs2024-launch-options-release.txt \
+"Clean daily-driving stack (B-02), updated 2026-12-05 (Run 96): identical binaries (xtajit64 4c9bf4ce, ntdll.so de7bb972,
+MoltenVK e09c9152) and performance/memory switches (UNTRACKED + SKIP_BDA_USE_RES + ASYNC_DEFER_RELEASE + TRIM_BUFPOOL +
+NO_GPU_TIMESTAMPS + LOCAL_TIMER) to current, with MTL_HUD_ENABLED, HB_MVK_BARRIERSTAT, and HB_FAULTSTAT turned off." async 4c9bf4ce
 
 write current-2026-12-04 ea5cb303 0b681129 b122bde0 f884df7b msfs2024-launch-options-current-2026-12-04.txt \
 "Recommended until 2026-12-05: run74-gs-fastfail with MVK_CONFIG_LOG_LEVEL back at 1. On top of current-2026-12-03:
@@ -198,3 +200,15 @@ write run86-trim-bufpool ea5cb303 0b681129 756ec888 bac3faa7 msfs2024-launch-opt
 instead of duplicating them per VkCommandPool, and evicts excess idle >=512 KiB temporary MTLBuffers out of
 MTLResidencySet instead of pinning 3.6-11 GB of temp staging/tessellation buffers forever). Keeps 0035 memstat
 counters on to verify bufPool drops from ~3.6 GB to <150 MB." async
+
+write run92-keepafp ea5cb303 0b681129 756ec888 3aa93e03 msfs2024-launch-options-run92-keepafp.txt \
+"run88 (HB_MVK_NO_GPU_TIMESTAMPS=1) + FEX xtajit64.dll 4c9bf4ce (1-insn ExitFunctionEC patch keeping FPCR.AH=1 across
+ARM64EC exits so both ExitFunctionEC and FillSpecialRegs skip serializing msr fpcr while retaining full hardware
+FEAT_AFP in JIT). Run 92 (JFK 22R->300): 33.41 fps trace (med 29.05 ms, p10 25.4 ms), GPU 71.3% (21.45 ms/fr),
+diff_cb 8.39 ms/fr, airborne 31-33 med / 36-41 p90 / 44 peak, 19 GB footprint." async 4c9bf4ce
+
+write run95-timers-clamped de7bb972 0b681129 756ec888 e09c9152 msfs2024-launch-options-current-2026-12-05.txt \
+"run92-keepafp + MoltenVK e09c9152 (0037: direct CPU memcpy in encodeDirectCopyResults on unified memory) + Wine
+ntdll.so de7bb972 (0014: HB_LOCAL_TIMER=1 process-local waitable timers + CrossOver 41303 NtSetTimer expire clamp).
+Run 95: wine_threadpool_timerqueue 0.0% busy (down from 12.3%/289 wineserver), ~285 timers/s offloaded (promote=0),
+airborne 31-33 med / 36-42 p90 / 45.9 max, 19 GB footprint. Run 96 (release): diff_cb 12.67 ms/fr (-45% vs Run 87)." async 4c9bf4ce

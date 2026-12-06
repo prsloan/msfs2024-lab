@@ -1653,3 +1653,77 @@ sample point however they are placed, so the remaining lever is fewer copies/sam
   - Verified patches `0001-0036` apply cleanly from scratch on `db660224` and match `3aa93e03` byte-for-byte.
   - Promoted `3aa93e03` + `HB_MVK_SKIP_BDA_USE_RES=1 HB_MVK_ASYNC_DEFER_RELEASE=1 HB_MVK_TRIM_BUFPOOL=1` to `current`
     and `release`.
+
+## Runs 87-91: Release baseline, HB_MVK_NO_GPU_TIMESTAMPS=1, staggered-submit A/B, and FEAT_AFP investigation, JFK/NYC A320 High, 2026-12-05
+- **Run 87 (`run87-release`, JFK 31L `hdg 299`):** Clean `release` stack on MoltenVK `3aa93e03` (`MTL_HUD_ENABLED=0`,
+  `HB_MVK_BARRIERSTAT=0`, `HB_FAULTSTAT=0`). Footprint `19 GB`, trace `22.14 fps` (`med dt 40.2 ms`), GPU `21.5 ms/fr`
+  (`49%` busy), `same_cb 0.38 ms`, `diff_cb 23.0 ms`, `vkd3d_enc 15.4 ms/fr` (`35.2` submits/fr), `WinMain_Z 80.4%`
+  active (`19.0 ms` pre-Present silence).
+- **Run 88 (`run88-no-gpu-ts`, JFK 31L `hdg 299`):** Added `HB_MVK_NO_GPU_TIMESTAMPS=1` (`0020`). Trace jumped to
+  `26.5 fps` (`med dt 35.8 ms`), GPU `26.1 ms/fr` (`68.9%` busy), `same_cb 0.20 ms`, `diff_cb 11.6 ms`, pre-Present
+  silence `14.61 ms`, secondary `vkd3d_queue` dropped `19-34 -> 3` samples, footprint `19 GB`. Clean win on High NYC.
+- **Run 89 (`run89-staggered-submit`):** Tested removing `,no_staggered_submit` from `VKD3D_CONFIG`. **Regressed:**
+  `vkd3d_queue` encode jumped `25.4% -> 39.2%`, `same_cb` regressed 6x (`0.20 -> 1.22 ms`), trace dropped to `23.2 fps`.
+  **Verdict: keep `no_staggered_submit`.**
+- **Runs 90 & 91 (`FEX_HOSTFEATURES=disableafp`):**
+  - CPU sampling of `ACE: WinMain_Z` (pegged `98.9-100%` during pre-Present silence) exposed its #1 and #2 hottest PCs
+    inside FEX `xtajit64.dll` (`a6e116bc`): `ExitFunctionEC+0x1c` (immediately after `msr fpcr`: 28 `WinMain_Z` / 62
+    all-thread hits) and FEX Dispatcher `FillSpecialRegs` re-entry `msr fpcr` (17 `WinMain_Z` / 34 all-thread hits) —
+    **14-20% of `WinMain_Z` active CPU** burned toggling `FPCR.AH` on every ARM64EC transition.
+  - Run 90 (`disableafp`, JFK 22R ocean `hdg 222`): `30.6 fps`, `ExitFunctionEC`/`FillSpecialRegs` `0/0`, `17 GB`.
+  - Run 91 (`disableafp` + `no-gpu-ts`, JFK 31L `hdg 299`, apples-to-apples vs Run 88): `25.6 fps` (`med 36.9 ms`, GPU
+    `25.8 ms`, `WinMain_Z 77.9%`, silence `14.33 ms`, `20 GB`) — **net wash**: disabling `FEAT_AFP` eliminated the
+    `msr fpcr` stalls but forced slower software SSE NaN/min/max fixups in JIT codegen.
+
+## Run 92: FEX xtajit64.dll keep-AFP patch (`4c9bf4ce`), JFK/NYC A320 High, 2026-12-05
+- Disassembly of `a6e116bc-xtajit64.dll` showed `FillSpecialRegs` (`0x1800b3088`) already guards `msr fpcr` with
+  `if (cur_fpcr == target_fpcr) skip`. Only `ExitFunctionEC` (`file offset 0x124688`) unconditionally clears `FPCR.AH`.
+- Built `bin/4c9bf4ce-xtajit64.dll` via `tools/patch-xtajit64-keepafp.py` (single-instruction patch at `0x124688`:
+  `0xd53b4411` `mrs x17, fpcr` -> `0x14000007` `b +0x1c`), keeping `FPCR.AH=1` across ARM64EC calls so **both** exit
+  and re-entry skip serializing `msr fpcr` while retaining full hardware `FEAT_AFP` in JIT code.
+- Result (JFK 22R -> right turn `300-312`, apples-to-apples vs Run 90, 0 crashes/glitches):
+  - **All-time high High-preset NYC trace: `33.41 fps`** (`med dt 29.05 ms`, `p10 25.4 ms = 39.4 fps`, min `22.9 ms = 43.7 fps`,
+    `p90 33.5 ms` vs `38.2 ms`), GPU `71.3%` (`21.45 ms/fr`), `same_cb 0.26 ms`, **`diff_cb 8.39 ms/fr`** (all-time low),
+    `ExitFunctionEC`/`FillSpecialRegs` `1/1`, airborne `31.0-32.8 med / 36-41 p90 / 44 peak`, footprint `19 GB`.
+  - Profile exposed two further targets: (1) 538 `wine_server_call` samples across threads (~50% from 4 `ACE` threads
+    spamming `NtCreateTimer`/`NtSetTimer`/`NtClose`, backing up `WinMain_Z` `NtUserPeekMessage` and `vkd3d_queue`
+    `NtUserGetAncestor`), and (2) 19 `vkd3d_queue` samples in `MVKTimestampQueryPool::encodeDirectCopyResults` still
+    opening a `MTLBlitCommandEncoder` under `HB_MVK_NO_GPU_TIMESTAMPS=1`.
+
+## Runs 93-96: MoltenVK 0037 (direct query copy) + Wine 0014 (`HB_LOCAL_TIMER=1`) + clean release validation, JFK/NYC A320 High, 2026-12-05
+- **MoltenVK `0037` (`e09c9152-libMoltenVK.dylib`):** Under `HB_MVK_NO_GPU_TIMESTAMPS=1`, `encodeDirectCopyResults` copies
+  `_timestamps[firstQuery..]` directly into `MTLStorageModeShared` `destBuffer.contents` (bounds-checked, falls back to
+  blit for Private buffers), avoiding encoder breaks and temp buffers while preserving the `db660224` `hb5` cache UUID.
+- **Wine `ntdll.so` `0014` (`de7bb972-ntdll.so`, `HB_LOCAL_TIMER=1`):** 512-slot generation-checked, waiter-refcounted
+  process-local waitable timer table in `ntdll.so` (`pthread_cond_timedwait_relative_np`) with lazy promotion to
+  `wineserver` (`hb_local_timer_promote`) for multi-waits, alertable waits, APCs, `NtDuplicateObject`, `NtQueryObject`,
+  and `NtSignalAndWaitForSingleObject`, plus `hb-timerstat:` under `HB_FAULTSTAT=1`.
+- **Run 93 (`run93-timers-qcopy`, JFK 31L `hdg 302-313`):** `30.38 fps` (`med 31.4 ms`, GPU `64.2%` / `21.25 ms/fr`,
+  `same_cb 0.23 ms`, `diff_cb 11.62 ms`, `vkd3d_enc 12.51 ms/fr`), `encodeDirectCopyResults = 0`, `~288` timers/s kept
+  off `wineserver`, all 4 `ACE` timer threads `0` `wineserver` hits. Caught `wine_threadpool_timerqueue` spinning at
+  `34.8%` CPU (`288` `wineserver` calls).
+- **Run 94 (`run94-timers-fixed`, JFK 31L low `513->989 ft AGL`, `hdg 302`):** Fixed `create_timer` empty
+  `object_attributes` in `hb_lt_promote_locked` and `MAXLONGLONG` overflow. Hit **all-time high GPU busy `73.8%`**
+  (`27.49 ms/fr`), `27.03 fps`, `diff_cb 9.48 ms`, `WinMain_Z` `NtUserPeekMessage` dropped `6.7% -> 4.2%`, `vkd3d_queue`
+  `NtUserGetAncestor` `10 -> 1`, `hb-timerstat` `~282/s` (`promote=2` at boot), `20 GB`. Disassembly of stock CrossOver
+  `41303` `ea5cb303-ntdll.so` found the root cause of the `wine_threadpool_timerqueue` spin: `crossover-sources-20261111`
+  (`41069`) lacked `41303`'s 1-line `NtSetTimer` floor clamp (`expire >= -0x4000000000000000LL`), causing
+  `rel_now - MAXLONGLONG` to underflow inside `41303`'s `wineserver`. Also hoisted `HANDLE resolved[MAXIMUM_WAIT_OBJECTS]`
+  to function scope in `NtWaitForMultipleObjects`.
+- **Run 95 (`run95-timers-clamped`, `de7bb972-ntdll.so`, JFK 04L/04R `hdg 30`):**
+  - **`wine_threadpool_timerqueue` busy CPU dropped `12.3% (38/309, 289 wineserver)` -> `0.0% (0/289, 9 wineserver)`**.
+  - `hb-timerstat`: `~285` create/set/wait/close per sec offloaded, **`promote=0`** steady-state; `NtCreateTimer`
+    `wineserver` hits `102 -> 0`.
+  - Airborne flying FPS (`t=390..479s`): **`med 31.0-32.6`, `p90 36.0-41.5`, `max 45.9`**. Low-AGL 5 s trace (`512->793 ft`):
+    `26.41 fps` (`28.47 fps` excl. two `208/253 ms` scenery streaming hitches), `med 34.09 ms`, `p10 29.66 ms`, footprint
+    `19 GB` (`21.9 GB` peak, down from `26.7 GB` in Run 92), `0` failed pipelines.
+- **Run 96 (`run96-release`, clean release, JFK 04L/04R `hdg 28-30`):** Zero HUD/counters (`libMTLHud = 0`,
+  `libMetalMetricsInterpose = 0`), footprint `20 GB`. Even under +28% heavier GPU load (`27.64 ms/fr`, `67.6%` busy) and
+  +47% more submits/fr (`51.8` vs `35.2` over Jamaica Bay/Queens terrain+water tessellation), trace hit `24.46 fps`
+  (`26.04 fps` excl. two streaming hitches, `med 37.62 ms`) and cut **`diff_cb` CPU gaps by 45% vs Run 87**
+  (`23.0 -> 12.67 ms/fr`).
+- **Remaining High NYC bottleneck noted:** M5 Pro GPU active time is now `21.5-27.6 ms/fr` (`36-46 fps` hardware ceiling
+  at High preset, fed `60-74%` busy vs `49%` in Run 87). On `vkd3d_queue`, terrain/water tessellation in
+  `MVKCmdDrawIndexed::encode` (`kMVKGraphicsStageTessControl`: compute encoder + `getTempMTLBuffer` + render-pass restart)
+  accounts for up to `33%` of `vkd3d_queue` over heavy water/terrain scenes.
+- **Promoted `4c9bf4ce-xtajit64.dll` + `e09c9152-libMoltenVK.dylib` + `de7bb972-ntdll.so` (`HB_MVK_NO_GPU_TIMESTAMPS=1 HB_LOCAL_TIMER=1`) to `current` and `release`.**

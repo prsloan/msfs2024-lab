@@ -1,14 +1,15 @@
 # current
-# Recommended diagnostic stack, updated 2026-12-05 (Runs 83-86): run80-tile-memory + HB_MVK_UNTRACKED=1 (0021) +
-# MoltenVK 3aa93e03 (patches 0033-0036): HB_MVK_SKIP_BDA_USE_RES=1 cuts MVKCommandEncoder::encode CPU by 43% and drops
-# same-CB GPU stalls by 96% (11.7 -> 0.46-0.58 ms/fr), HB_MVK_ASYNC_DEFER_RELEASE=1 offloads deferred Metal [obj release]
-# onto a P-core serial GCD queue (QOS_CLASS_USER_INITIATED), and HB_MVK_TRIM_BUFPOOL=1 shares MVKMTLBufferAllocators per
-# VkDevice and evicts excess idle >=512 KiB buffers (16/8/2 idle cap, dropping bufPool 22x from 3.59 GB to ~160-250 MB
-# and holding High NYC footprint at ~18 GB). Keeps MTL_HUD_ENABLED and once-a-second counters; use release for flying.
+# Recommended diagnostic stack, updated 2026-12-05 (Runs 88-96): adds HB_MVK_NO_GPU_TIMESTAMPS=1 (0020) + MoltenVK
+# e09c9152 (0037: direct CPU memcpy in encodeDirectCopyResults on unified memory, zero blit encoder breaks), FEX
+# xtajit64.dll 4c9bf4ce (1-insn ExitFunctionEC keep-AFP patch: skips serializing msr fpcr on ARM64EC exit/re-entry while
+# keeping full hardware FEAT_AFP in JIT), and Wine ntdll.so de7bb972 (0014: HB_LOCAL_TIMER=1 keeps ~285/s private waitable
+# timers process-local off wineserver, with CrossOver 41303's NtSetTimer expire clamp). Cuts diff_cb CPU gaps 45% vs
+# Run 87 (23.0 -> 8.4-12.7 ms/fr), hits 30-33 fps med / 36-42 p90 airborne on High NYC at 19-20 GB footprint. Keeps
+# MTL_HUD_ENABLED and once-a-second counters; use release for flying.
 
 runner lib/wine/aarch64-windows/ntdll.dll       94da5219-ntdll.dll
-runner lib/wine/aarch64-windows/xtajit64.dll    a6e116bc-xtajit64.dll
-pfx    system32/xtajit64.dll                    a6e116bc-xtajit64.dll
+runner lib/wine/aarch64-windows/xtajit64.dll    4c9bf4ce-xtajit64.dll
+pfx    system32/xtajit64.dll                    4c9bf4ce-xtajit64.dll
 runner lib/wine/aarch64-unix/libarm64ecfex.so   dd84f0c5-libarm64ecfex.so
 runner lib/wine/aarch64-unix/win32u.so          923973cf-win32u.so
 runner lib/wine/aarch64-unix/winemac.so         a48f197c-winemac.so
@@ -21,10 +22,10 @@ pfx    system32/msvproc.dll                     3ce1ee29-msvproc.dll
 runner lib/wine/aarch64-windows/dxgi.dll        ba660deb-dxgi.dll
 runner lib/wine/aarch64-windows/d3d11.dll       ed664a7c-d3d11.dll
 runner lib/wine/aarch64-windows/d3d10core.dll   0bf40cc4-d3d10core.dll
-runner lib/wine/aarch64-unix/ntdll.so         ea5cb303-ntdll.so
+runner lib/wine/aarch64-unix/ntdll.so         de7bb972-ntdll.so
 runner lib/wine/aarch64-windows/d3d12.dll     0b681129-d3d12.dll
 runner lib/wine/aarch64-windows/d3d12core.dll 756ec888-d3d12core.dll
-runner lib/aarch64/libMoltenVK.dylib         3aa93e03-libMoltenVK.dylib
+runner lib/aarch64/libMoltenVK.dylib         e09c9152-libMoltenVK.dylib
 runner lib/wine/aarch64-windows/xinput1_1.dll   869b483e-xinput1_1.dll
 pfx    system32/xinput1_1.dll                   869b483e-xinput1_1.dll
 runner lib/wine/aarch64-windows/xinput1_2.dll   e981095f-xinput1_2.dll
@@ -37,4 +38,4 @@ runner lib/wine/aarch64-windows/xinputuap.dll   57b5ba93-xinputuap.dll
 pfx    system32/xinputuap.dll                   57b5ba93-xinputuap.dll
 mvkcache hb5
 
-launch MTL_HUD_ENABLED=1 WINEDLLOVERRIDES="d3d12,d3d12core,dxgi,d3d11,d3d10core=n,b;gameoverlayrenderer64,gameoverlayrenderer=d" DXVK_RELAX_FEATURES=1 VKD3D_DISABLE_EXTENSIONS=VK_KHR_maintenance7 VKD3D_FEATURE_LEVEL=12_1 VKD3D_SHADER_MODEL=6_7 VKD3D_CONFIG=force_native_fp16,no_staggered_submit HB_MVK_TEXTURE_2D_AS_ARRAY=1 HB_MVK_NO_LOSSLESS=0 HB_MVK_UNTRACKED=1 HB_MVK_SKIP_BDA_USE_RES=1 HB_MVK_ASYNC_DEFER_RELEASE=1 HB_MVK_TRIM_BUFPOOL=1 HB_MVK_AB_TAIL_ARRAY_LIMIT=65536 HB_MVK_BARRIERSTAT=1 HB_MVK_SKIP_HOST_WALK=1 HB_MVK_COMPUTE_BARRIER_MERGE=1 HB_MVK_LENIENT_INTERFACES=1 HB_VKD3D_GS_FASTFAIL=1 HB_FEX_SMC_SKIP_SAME=1 HB_FEX_SMC_RETIRE=1 HB_FEX_SMC_HOT_MAXINST=64 HB_FEX_VM_FASTPATH=1 HB_FEX_SMC_DEFER_CALLRET=1 FEX_DYNAMICL1CACHE=0 HB_FAULTSTAT=1 HB_FAULT_FASTPATH=1 WINEMSYNC=1 HB_FEX_MAPJIT=1 MVK_CONFIG_LOG_LEVEL=1 NOTPROTON_ENV_WINEDEBUG=-all %command%
+launch MTL_HUD_ENABLED=1 WINEDLLOVERRIDES="d3d12,d3d12core,dxgi,d3d11,d3d10core=n,b;gameoverlayrenderer64,gameoverlayrenderer=d" DXVK_RELAX_FEATURES=1 VKD3D_DISABLE_EXTENSIONS=VK_KHR_maintenance7 VKD3D_FEATURE_LEVEL=12_1 VKD3D_SHADER_MODEL=6_7 VKD3D_CONFIG=force_native_fp16,no_staggered_submit HB_MVK_TEXTURE_2D_AS_ARRAY=1 HB_MVK_NO_LOSSLESS=0 HB_MVK_UNTRACKED=1 HB_MVK_SKIP_BDA_USE_RES=1 HB_MVK_ASYNC_DEFER_RELEASE=1 HB_MVK_TRIM_BUFPOOL=1 HB_MVK_NO_GPU_TIMESTAMPS=1 HB_MVK_AB_TAIL_ARRAY_LIMIT=65536 HB_MVK_BARRIERSTAT=1 HB_MVK_SKIP_HOST_WALK=1 HB_MVK_COMPUTE_BARRIER_MERGE=1 HB_MVK_LENIENT_INTERFACES=1 HB_VKD3D_GS_FASTFAIL=1 HB_FEX_SMC_SKIP_SAME=1 HB_FEX_SMC_RETIRE=1 HB_FEX_SMC_HOT_MAXINST=64 HB_FEX_VM_FASTPATH=1 HB_FEX_SMC_DEFER_CALLRET=1 FEX_DYNAMICL1CACHE=0 HB_FAULTSTAT=1 HB_FAULT_FASTPATH=1 HB_LOCAL_TIMER=1 WINEMSYNC=1 HB_FEX_MAPJIT=1 MVK_CONFIG_LOG_LEVEL=1 NOTPROTON_ENV_WINEDEBUG=-all %command%

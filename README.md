@@ -56,8 +56,10 @@ The launch options are part of a stack: paste the line `install` prints into Ste
 | `run80-tile-memory` | `current-2026-12-04` + MoltenVK 0031–0032 (`hb-memstat` and `2^28` attachment-less pixel-layer cap) + vkd3d-proton 0012 (viewport bounding-box `renderArea`, including after pass suspension), `HB_MVK_NO_LOSSLESS=0`, no `dxgi` memory override | Run 80 (JFK night): footprint 15–16 GB (was 31–33), graphics 7.5 GB (was 22–23), 2-min 2 fps stall gone (slowest 30 s: 21 fps), 44–45 fps. Run 81 (JFK/Manhattan day fullscreen, A320): Medium 15–16 GB / 30–48 fps, High 17 GB / 26–36 fps, 0 errors, 0 swap growth |
 | `run84-mvk-cpu` | `run80-tile-memory` + `HB_MVK_UNTRACKED=1` + MoltenVK 0033–0034 (`HB_MVK_SKIP_BDA_USE_RES=1`, `HB_MVK_ASYNC_DEFER_RELEASE=1`) | JFK/NYC High: trace 30.7 fps (+20% vs Run 82's 25.6), GPU busy 62.2%, `same_cb` stalls −96% (`11.7 → 0.46 ms/fr`), `vkd3d_queue` encode CPU −43% (`48% → 27%`) |
 | `run86-trim-bufpool` | `run84-mvk-cpu` + MoltenVK 0034 P-core QoS (`QOS_CLASS_USER_INITIATED`) + 0035 (`hb-memstat` non-`VkDeviceMemory` breakdown) + 0036 (`HB_MVK_TRIM_BUFPOOL=1`) | `bufPool` dropped 22× (`3,586 → 160 MB`), `deferred-release` GCD samples 20× lower (`227 → 11`), High NYC footprint back to `18 GB` (`9.37 GB` graphics) |
-| `current` | Promoted `run86-trim-bufpool` with tuned `0036` idle caps (`16/8/2`) and zero-overhead `0035` gating (MoltenVK `3aa93e03`); keeps Metal HUD and 1 s counters for A/B measurements. **Recommended for testing** | as runs 83–86 (High NYC ~30–37 fps, GPU 20–22 ms, 18 GB footprint) |
-| `release` | Identical binaries and performance/memory switches to `current` (MoltenVK `3aa93e03`), with `MTL_HUD_ENABLED`, `HB_MVK_BARRIERSTAT`, and `HB_FAULTSTAT` off (`B-02`). **Recommended for flying** | same binaries as `current`, zero counter overhead |
+| `run92-keepafp` | `run86` + `HB_MVK_NO_GPU_TIMESTAMPS=1` + FEX `xtajit64.dll` `4c9bf4ce` (1-insn `ExitFunctionEC` keep-AFP patch: skips serializing `msr fpcr` on exit/re-entry while keeping hardware `FEAT_AFP` in JIT) | JFK 22R→300 High: **33.41 fps** trace (`med 29.05 ms`, `p10 25.4 ms`), GPU `71.3%` (`21.45 ms/fr`), `diff_cb` `8.39 ms/fr`, airborne `31–33 med / 36–41 p90 / 44 peak`, `19 GB` |
+| `run95-timers-clamped` | `run92-keepafp` + MoltenVK `e09c9152` (0037: direct CPU copy in `encodeDirectCopyResults` on unified memory) + Wine `ntdll.so` `de7bb972` (0014: `HB_LOCAL_TIMER=1` process-local private timers + CrossOver `41303` `NtSetTimer` clamp) | `~285` timers/s off `wineserver` (`promote=0`, `timerqueue` `0.0%` busy), airborne `31–33 med / 36–42 p90 / 45.9 max`, `19 GB` (`21.9 GB` peak); Run 96 release `diff_cb` `12.67 ms/fr` (−45% vs Run 87) |
+| `current` | Promoted `run95-timers-clamped` (`xtajit64` `4c9bf4ce`, `ntdll.so` `de7bb972`, MoltenVK `e09c9152`); keeps Metal HUD and 1 s counters for A/B measurements. **Recommended for testing** | as runs 92–96 (High NYC `~30–33 med / 36–42 p90`, GPU `60–74%`, `19–20 GB` footprint) |
+| `release` | Identical binaries and performance/memory switches to `current` (`xtajit64` `4c9bf4ce`, `ntdll.so` `de7bb972`, MoltenVK `e09c9152`), with `MTL_HUD_ENABLED`, `HB_MVK_BARRIERSTAT`, and `HB_FAULTSTAT` off (`B-02`). **Recommended for flying** | Run 96 clean release: `diff_cb` −45% vs Run 87 (`23.0 → 12.67 ms/fr`), GPU `67.6%`, `20 GB` |
 
 Each `stacks/*.stack` lists every managed file with the `bin/` file that goes there, the MoltenVK cache format, and
 the launch line. `tools/make-stacks.sh` writes them; edit the definitions there, not the outputs. Game settings for
@@ -73,11 +75,12 @@ bin/            built binaries, named <sha1 first 8>-<file>; bin.sha256 has thei
 symbols/        unstripped builds of stripped bin/ files, same name, for symbolizing samples (atos, nm)
 stacks/         one file per rollback point
 patches/        our source changes, as git format-patch series (see Sources for what they apply to)
-  wine-27.0.0.41303-arm64/  0001-0013
-  moltenvk/                 0018-0032, after Highball's 0001-0017
+  wine-27.0.0.41303-arm64/  0001-0014
+  moltenvk/                 0018-0037, after Highball's 0001-0017
   spirv-cross/              0005-0006, after Highball's 0001-0004
   vkd3d-proton/             0011-0012, after Highball's 0001-0010
 tools/stack.sh  status / install / stock
+tools/patch-xtajit64-keepafp.py  reproducible 1-insn ExitFunctionEC keep-AFP patch (a6e116bc -> 4c9bf4ce)
 tools/history/  the one-off scripts that built the patch series from the scratch trees (record only; paths are gone)
 tools/tests/    stand-alone tests (mapjit-race.c)
 tools/probes/   in-flight probes and Metal System Trace analysis (flight-probe.sh, gpu-trace.sh, load-timeline.py, an55*.py, ...)
@@ -95,8 +98,9 @@ Each series applies on top of a base that is not copied here:
 | `patches/spirv-cross` | KhronosGroup/SPIRV-Cross `6c09849f` (MoltenVK 1.4.2's pin) + Highball `moltenvk-arm64/spirv-cross/0001-0004` |
 | `patches/vkd3d-proton` | HansKristian-Work/vkd3d-proton `3b10bd7a` (v3.0.1) + Highball `renderers-arm64/vkd3d-proton/0001-0010`; dxil-spirv `62dbb07f` + Highball `renderers-arm64/dxil-spirv/0001` |
 
-Not built here, taken as shipped: Highball's FEX (`xtajit64.dll`, `libarm64ecfex.so`, FEX 2610 + Highball FEX
-patches 0001-0023, needed for patch 0017's x86 debug registers) and Highball's DXVK (`dxgi`, `d3d11`, `d3d10core`).
+Not built here, taken as shipped: Highball's FEX (`xtajit64.dll` `a6e116bc`, patched to `4c9bf4ce` via
+`tools/patch-xtajit64-keepafp.py` to keep `FPCR.AH=1` across ARM64EC exits, plus `libarm64ecfex.so`, FEX 2610 + Highball
+FEX patches 0001-0023, needed for patch 0017's x86 debug registers) and Highball's DXVK (`dxgi`, `d3d11`, `d3d10core`).
 
 `ntdll.dll` additionally carries NotProton's Steam-bridge detour, applied after the build with NotProton's own
 `ntdll-patch` tool (resolve.py, build64.sh, apply.py). Without it Steam fails with "CreateSteamPipe failed"
